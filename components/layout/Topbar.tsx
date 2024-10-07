@@ -1,14 +1,14 @@
 "use client";
 
-import { UserButton, useAuth } from "@clerk/nextjs";
-import { Menu, Search } from "lucide-react";
+
+import {  Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 
 
 const Topbar = () => {
-  const { isSignedIn } = useAuth();
+
  
 
   const topRoutes = [
@@ -16,13 +16,7 @@ const Topbar = () => {
     { label: "Learning", path: "/learning" },
   ];
 
-  const sidebarRoutes = [
-    { label: "Courses", path: "/instructor/courses" },
-    {
-      label: "Performance",
-      path: "/instructor/performance",
-    },
-  ];
+ 
 
   
 
