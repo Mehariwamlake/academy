@@ -1,14 +1,14 @@
 "use client";
 
-
+import {UserButton,  useAuth } from "@clerk/nextjs";
 import {  Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-
+import { Button } from "@/components/ui/button";
 
 
 const Topbar = () => {
-
+  const { isSignedIn } = useAuth();
  
 
   const topRoutes = [
@@ -51,8 +51,15 @@ const Topbar = () => {
               {route.label}
             </Link>
           ))}
-        </div>
 
+        </div>
+        {isSignedIn ? (
+          <UserButton afterSignOutUrl="/sign-in" />
+        ) : (
+          <Link href="/sign-in">
+            <Button>Sign In</Button>
+          </Link>
+        )}
       
 
         
