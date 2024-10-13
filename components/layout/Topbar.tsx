@@ -6,15 +6,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { isTeacher } from "@/lib/teacher";
+
 
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
+ 
   SheetTrigger,
 } from "@/components/ui/sheet";
 
@@ -22,7 +20,7 @@ const Topbar = () => {
   const { isSignedIn } = useAuth();
   const router = useRouter();
   const pathName = usePathname();
-  const {userId} = useAuth();
+
 
   const topRoutes = [
     { label: "Instructor", path: "/instructor/courses" },

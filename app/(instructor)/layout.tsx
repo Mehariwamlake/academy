@@ -1,4 +1,4 @@
-import { auth, currentUser } from "@clerk/nextjs/server";
+import { auth} from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 
 import Topbar from "@/components/layout/Topbar";
@@ -7,7 +7,7 @@ import { isTeacher } from "@/lib/teacher";
 
 const InstructorLayout = ({ children }: { children: React.ReactNode }) => {
   const { userId } = auth()
-  console.log(userId)
+  
   if (!userId) {
     return redirect("/sign-in")
   }

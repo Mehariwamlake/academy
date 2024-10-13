@@ -22,7 +22,8 @@ import Link from "next/link";
 import axios from "axios";
 import { usePathname, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import { Delete, Loader2, Trash } from "lucide-react";
+import { Loader2, } from "lucide-react";
+import Delete from "../custom/Delete";
 import RichEditor from "../custom/RichEditor";
 import FileUpload from "../custom/FileUpload";
 import PublishButton from "../custom/PublishButton";
@@ -116,6 +117,7 @@ const EditCourseForm = ({course, categories, levels, isCompleted}: EditCourseFor
             isPublished={course.isPublished}
             page="Course"
           />
+          <Delete item="course" courseId={course.id} />
           
           
         </div>
