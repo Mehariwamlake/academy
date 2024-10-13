@@ -1,3 +1,4 @@
+
 import EditCourseForm from "@/components/courses/EditCourseForm";
 import AlertBanner from "@/components/custom/AlertBanner";
 import { db } from "@/lib/db";
@@ -38,7 +39,6 @@ const CourseBasics = async ({ params }: { params: { courseId: string } }) => {
 
   const requiredFields = [
     course.title,
-    course.subtitle,
     course.description,
     course.categoryId,
     course.subCategoryId,

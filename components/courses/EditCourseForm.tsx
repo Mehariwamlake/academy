@@ -15,52 +15,49 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import RichEditor from "@/components/custom/RichEditor";
+
 import { ComboBox } from "../custom/ComboBox";
-import FileUpload from "../custom/FileUpload";
+
 import Link from "next/link";
 import axios from "axios";
 import { usePathname, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import { Loader2, Trash } from "lucide-react";
-import Delete from "../custom/Delete";
+import { Delete, Loader2, Trash } from "lucide-react";
+import RichEditor from "../custom/RichEditor";
+import FileUpload from "../custom/FileUpload";
 import PublishButton from "../custom/PublishButton";
 
+
+
 const formSchema = z.object({
-  title: z.string().min(2, {
-    message: "Title is required and must be at least 2 characters long",
-  }),
-  subtitle: z.string().optional(),
-  description: z.string().optional(),
-  categoryId: z.string().min(1, {
-    message: "Category is required",
-  }),
-  subCategoryId: z.string().min(1, {
-    message: "Subcategory is required",
-  }),
-  levelId: z.string().optional(),
-  imageUrl: z.string().optional(),
-  price: z.coerce.number().optional(),
-});
-
-interface EditCourseFormProps {
-  course: Course;
-  categories: {
-    label: string; // name of category
-    value: string; // categoryId
-    subCategories: { label: string; value: string }[];
-  }[];
-  levels: { label: string; value: string }[];
-  isCompleted: boolean;
-}
-
-const EditCourseForm = ({
-  course,
-  categories,
-  levels,
-  isCompleted,
-}: EditCourseFormProps) => {
-  const router = useRouter();
+    title: z.string().min(2, {
+      message: "Title is required and must be at least 2 characters long",
+    }),
+    subtitle: z.string().optional(),
+    description: z.string().optional(),
+    categoryId: z.string().min(1, {
+      message: "Category is required",
+    }),
+    subCategoryId: z.string().min(1, {
+      message: "Subcategory is required",
+    }),
+    levelId: z.string().optional(),
+    imageUrl: z.string().optional(),
+    price: z.coerce.number().optional(),
+  });
+  
+  interface EditCourseFormProps {
+    course: Course;
+    categories: {
+      label: string; // name of category
+      value: string; // categoryId
+      subCategories: { label: string; value: string }[];
+    }[];
+    levels: { label: string; value: string }[];
+    isCompleted: boolean;
+  }
+const EditCourseForm = ({course, categories, levels, isCompleted}: EditCourseFormProps) => {
+    const router = useRouter();
   const pathname = usePathname();
 
   // 1. Define your form.
@@ -99,10 +96,9 @@ const EditCourseForm = ({
     },
     { label: "Curriculum", path: `/instructor/courses/${course.id}/sections` },
   ];
-
   return (
     <>
-      <div className="flex flex-col gap-2 sm:flex-row sm:justify-between mb-7">
+    <div className="flex flex-col gap-2 sm:flex-row sm:justify-between mb-7">
         <div className="flex gap-5">
           {routes.map((route) => (
             <Link key={route.path} href={route.path}>
@@ -120,49 +116,47 @@ const EditCourseForm = ({
             isPublished={course.isPublished}
             page="Course"
           />
-          <Delete item="course" courseId={course.id} />
+          
+          
         </div>
       </div>
-
-      <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-          <FormField
-            control={form.control}
-            name="title"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>
-                  Title <span className="text-red-500">*</span>
-                </FormLabel>
-                <FormControl>
-                  <Input
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <FormField
+          control={form.control}
+          name="title"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>title</FormLabel>
+              <FormControl>
+              <Input
                     placeholder="Ex: Web Development for Beginners"
                     {...field}
                   />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="subtitle"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Subtitle</FormLabel>
-                <FormControl>
-                  <Input
+              </FormControl>
+              
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="subtitle"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>subtitle</FormLabel>
+              <FormControl>
+              <Input
                     placeholder="Ex: Become a Full-stack Developer with just ONE course. HTML, CSS, Javascript, Node, React, MongoDB and more!"
                     {...field}
                   />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-
-          <FormField
+              </FormControl>
+              
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
             control={form.control}
             name="description"
             render={({ field }) => (
@@ -180,7 +174,6 @@ const EditCourseForm = ({
               </FormItem>
             )}
           />
-
           <div className="flex flex-wrap gap-10">
             <FormField
               control={form.control}
@@ -280,8 +273,7 @@ const EditCourseForm = ({
               </FormItem>
             )}
           />
-
-          <div className="flex gap-5">
+        <div className="flex gap-5">
             <Link href="/instructor/courses">
               <Button variant="outline" type="button">
                 Cancel
@@ -295,10 +287,10 @@ const EditCourseForm = ({
               )}
             </Button>
           </div>
-        </form>
-      </Form>
+      </form>
+    </Form>
     </>
-  );
-};
+  )
+}
 
-export default EditCourseForm;
+export default EditCourseForm
