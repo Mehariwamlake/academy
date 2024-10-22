@@ -26,23 +26,11 @@ export const POST = async (
       return new NextResponse("Course Not Found", { status: 404 });
     }
 
-    const section = await db.section.findUnique({
-      where: {
-        id: sectionId,
-        courseId,
-      },
-    });
+   
 
-    const muxData = await db.muxData.findUnique({
-      where: {
-        sectionId,
-      },
-    });
+    
 
-    if (!section || !muxData || !section.title || !section.description || !section.videoUrl) {
-      return new NextResponse("Missing required fields", { status: 400 });
-    }
-
+   
     const publishedSection = await db.section.update({
       where: {
         id: sectionId,

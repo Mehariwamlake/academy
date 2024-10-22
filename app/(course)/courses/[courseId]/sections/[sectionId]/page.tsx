@@ -55,16 +55,10 @@ const SectionDetailsPage = async ({
     },
   });
 
-  let muxData = null;
+  
   let resources: Resource[] = [];
 
-  if (section.isFree || purchase) {
-    muxData = await db.muxData.findUnique({
-      where: {
-        sectionId,
-      },
-    });
-  }
+  
 
   if (purchase) {
     resources = await db.resource.findMany({
@@ -88,7 +82,7 @@ const SectionDetailsPage = async ({
       course={course}
       section={section}
       purchase={purchase}
-      muxData={muxData}
+      
       resources={resources}
       progress={progress}
     />

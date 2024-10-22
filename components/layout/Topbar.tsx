@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-
+import { useTheme } from "next-themes";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/sheet";
 
 const Topbar = () => {
+  const {  setTheme } = useTheme();
   const { isSignedIn } = useAuth();
   const router = useRouter();
   const pathName = usePathname();
@@ -65,8 +66,11 @@ const Topbar = () => {
           <Search className="h-4 w-4" />
         </button>
       </div>
-
+      
       <div className="flex gap-6 items-center">
+      <span>
+        <span onClick={()=> setTheme('light')}>Light</span> | <span onClick={()=> setTheme('dark')}>Dark</span>
+      </span>
         <div className="max-sm:hidden flex gap-6">
           {topRoutes.map((route) => (
             <Link
@@ -122,6 +126,8 @@ const Topbar = () => {
           </Link>
         )}
       </div>
+      
+      
     </div>
   );
 };

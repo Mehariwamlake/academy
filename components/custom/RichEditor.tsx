@@ -11,7 +11,10 @@ interface RichEditorProps {
   value?: string;
 }
 
+
 const RichEditor = ({ placeholder, onChange, value }: RichEditorProps) => {
+  
+
   const toolbarOptions = [
     ['bold', 'italic', 'underline', 'strike'],        // toggled buttons
     ['blockquote', 'code-block'],
@@ -33,6 +36,7 @@ const RichEditor = ({ placeholder, onChange, value }: RichEditorProps) => {
     ['clean']                                         // remove formatting button
   ];
   
+  
   const module ={
     toolbar: toolbarOptions,
   }
@@ -40,6 +44,7 @@ const RichEditor = ({ placeholder, onChange, value }: RichEditorProps) => {
     () => dynamic(() => import("react-quill"), { ssr: false }),
     []
   );
+
 
   return (
     <ReactQuill

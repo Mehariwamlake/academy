@@ -2,7 +2,7 @@
 
 import {
   Course,
-  MuxData,
+  
   Progress,
   Purchase,
   Resource,
@@ -15,7 +15,7 @@ import { File, Loader2, Lock } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import ReadText from "@/components/custom/ReadText";
-import MuxPlayer from "@mux/mux-player-react";
+
 import Link from "next/link";
 import ProgressButton from "./ProgressButton";
 import SectionMenu from "../layout/SectionMenu";
@@ -24,7 +24,7 @@ interface SectionsDetailsProps {
   course: Course & { sections: Section[] };
   section: Section;
   purchase: Purchase | null;
-  muxData: MuxData | null;
+  
   resources: Resource[] | [];
   progress: Progress | null;
 }
@@ -33,7 +33,7 @@ const SectionsDetails = ({
   course,
   section,
   purchase,
-  muxData,
+ 
   resources,
   progress,
 }: SectionsDetailsProps) => {
@@ -83,19 +83,16 @@ const SectionsDetails = ({
       {isLocked ? (
         <div className="px-10 flex flex-col gap-5 items-center bg-[#FFF8EB]">
           <Lock className="h-8 w-8" />
-          <p className="text-sm font-bold">
+          <p className="text-sm font-bold dark:text-slate-400 ">
             Video for this section is locked!. Please buy the course to access
           </p>
         </div>
       ) : (
-        <MuxPlayer
-          playbackId={muxData?.playbackId || ""}
-          className="md:max-w-[600px]"
-        />
+        <div></div>
       )}
 
       <div>
-        <h2 className="text-xl font-bold mb-5">Resources</h2>
+        <h2 className="text-xl font-bold mb-5 dark:text-white">Resources</h2>
         {resources.map((resource) => (
           <Link
             key={resource.id}

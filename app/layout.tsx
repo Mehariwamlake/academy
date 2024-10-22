@@ -5,6 +5,8 @@ import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
 import ToasterProvider from "@/components/providers/ToasterProvider";
 
+import { ThemeProvider } from "next-themes";
+
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -21,8 +23,12 @@ export default function RootLayout({
     <ClerkProvider>
       <html lang="en">
         <body className={inter.className}>
+        <ThemeProvider attribute='class' defaultTheme='system' enableSystem>
+            
+          
           <ToasterProvider />
           {children}
+          </ThemeProvider>
           </body>
       </html>
     </ClerkProvider>
