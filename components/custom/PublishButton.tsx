@@ -33,9 +33,12 @@ const PublishButton = ({
 
     try {
       setIsLoading(true);
-      isPublished
-        ? await axios.post(`${url}/unpublish`)
-        : await axios.post(`${url}/publish`);
+      // Separate the calls to avoid using the ternary directly in await
+      if (isPublished) {
+        await axios.post(`${url}/unpublish`);
+      } else {
+        await axios.post(`${url}/publish`);
+      }
 
       toast.success(`${page} ${isPublished ? "unpublished" : "published"}`);
       router.refresh();
