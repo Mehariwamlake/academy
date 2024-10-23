@@ -22,8 +22,11 @@ const Sidebar = () => {
         <Link
           href={route.path}
           key={route.path}
-          className={`flex items-center gap-4 p-3 rounded-lg hover:bg-[#FFF8EB] dark:md:hover:bg-[#695d3c]
-          ${pathname.startsWith(route.path) && "bg-[#FDAB04] hover:bg-[#FDAB04]/80"}
+          className={`flex items-center gap-4 p-3 rounded-lg 
+          transition-all duration-300
+          ${pathname.startsWith(route.path) ? "bg-[#FDAB04] text-white dark:bg-[#fdab04] dark:text-black"
+            : "hover:bg-[#FFF8EB] dark:hover:bg-[#2f3b47] text-gray-900 dark:text-gray-300"
+          }
           `}
         >
           {route.icon} {route.label}

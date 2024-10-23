@@ -9,6 +9,9 @@ interface SectionMenuProps {
 }
 
 const SectionMenu = ({ course }: SectionMenuProps) => {
+  // Sort sections by position or any other property that determines order
+  const sortedSections = [...course.sections].sort((a, b) => a.position - b.position);
+
   return (
     <div className="z-60 md:hidden">
       <Sheet>
@@ -22,7 +25,7 @@ const SectionMenu = ({ course }: SectionMenuProps) => {
           >
             Overview
           </Link>
-          {course.sections.map((section) => (
+          {sortedSections.map((section) => (
             <Link
               key={section.id}
               href={`/courses/${course.id}/sections/${section.id}`}

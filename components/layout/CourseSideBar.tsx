@@ -44,16 +44,20 @@ const CourseSideBar = async ({ course, studentId }: CourseSideBarProps) => {
 
   return (
     <div className="hidden md:flex flex-col w-64 border-r shadow-md px-3 my-4 text-sm font-medium">
-      <h1 className="text-lg font-bold text-center mb-4">{course.title}</h1>
+      <h1 className="text-lg font-bold text-center mb-4 text-gray-900 dark:text-white">
+        {course.title}
+      </h1>
       {purchase && (
         <div>
-          <Progress value={progressPercentage} className="h-2" />
-          <p className="text-xs">{Math.round(progressPercentage)}% completed</p>
+          <Progress value={progressPercentage} className="h-2 bg-gray-200 dark:bg-[#2f3b47]" />
+          <p className="text-xs text-gray-600 dark:text-gray-400">
+            {Math.round(progressPercentage)}% completed
+          </p>
         </div>
       )}
       <Link
         href={`/courses/${course.id}/overview`}
-        className={`p-3 rounded-lg hover:bg-[#FFF8EB] mt-4`}
+        className="p-3 rounded-lg hover:bg-[#FFF8EB] dark:hover:bg-[#2f3b47] mt-4 text-gray-900 dark:text-gray-300"
       >
         Overview
       </Link>
@@ -61,7 +65,7 @@ const CourseSideBar = async ({ course, studentId }: CourseSideBarProps) => {
         <Link
           key={section.id}
           href={`/courses/${course.id}/sections/${section.id}`}
-          className="p-3 rounded-lg hover:bg-[#FFF8EB] mt-4"
+          className="p-3 rounded-lg hover:bg-[#FFF8EB] dark:hover:bg-[#2f3b47] mt-4 text-gray-900 dark:text-gray-300"
         >
           {section.title}
         </Link>
