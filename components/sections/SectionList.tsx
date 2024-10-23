@@ -71,15 +71,15 @@ const SectionList = ({ items, onReorder, onEdit }: SectionListProps) => {
                   <div
                     {...provided.draggableProps}
                     ref={provided.innerRef}
-                    className="flex items-center bg-[#FFF8EB] rounded-lg text-sm font-medium p-3"
+                    className="flex items-center bg-gray-100 dark:bg-gray-800 rounded-lg text-sm font-medium p-3 transition-colors duration-200"
                   >
                     <div {...provided.dragHandleProps}>
-                      <Grip className="h-4 w-4 cursor-pointer mr-4 hover:text-[#FDAB04]" />
+                      <Grip className="h-4 w-4 cursor-pointer mr-4 text-gray-600 dark:text-gray-400 hover:text-[#FDAB04] transition-colors duration-200" />
                     </div>
-                    {section.title}
+                    <span className="text-gray-800 dark:text-gray-200">{section.title}</span>
                     <div className="ml-auto">
                       <Pencil
-                        className="h-4 w-4 cursor-pointer hover:text-[#FDAB04]"
+                        className="h-4 w-4 cursor-pointer text-gray-600 dark:text-gray-400 hover:text-[#FDAB04] transition-colors duration-200"
                         onClick={() => onEdit(section.id)}
                       />
                     </div>

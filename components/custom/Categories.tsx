@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { Category } from "@prisma/client";
 import { Button } from "@/components/ui/button";
@@ -17,10 +17,15 @@ const Categories = ({ categories, selectedCategory }: CategoriesProps) => {
   };
 
   return (
-    <div className="flex flex-wrap px-4 gap-7 justify-center my-10 ">
+    <div className="flex flex-wrap px-4 gap-5 justify-center my-10">
       <Button
         variant={selectedCategory === null ? "default" : "outline"}
         onClick={() => onClick(null)}
+        className={`transition duration-300 ease-in-out ${
+          selectedCategory === null
+            ? "bg-gray-800 text-white"
+            : "bg-transparent text-gray-400 border-gray-600 hover:bg-gray-700 hover:text-white"
+        }`}
       >
         All Categories
       </Button>
@@ -29,6 +34,11 @@ const Categories = ({ categories, selectedCategory }: CategoriesProps) => {
           key={category.id}
           variant={selectedCategory === category.id ? "default" : "outline"}
           onClick={() => onClick(category.id)}
+          className={`transition duration-300 ease-in-out ${
+            selectedCategory === category.id
+              ? "bg-gray-800 text-white"
+              : "bg-transparent text-gray-400 border-gray-600 hover:bg-gray-700 hover:text-white"
+          }`}
         >
           {category.name}
         </Button>

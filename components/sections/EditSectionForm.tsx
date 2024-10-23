@@ -101,8 +101,8 @@ const EditSectionForm = ({
         </div>
       </div>
 
-      <h1 className="text-xl font-bold">Section Details</h1>
-      <p className="text-sm font-medium mt-2">
+      <h1 className="text-xl font-bold text-gray-800 dark:text-white">Section Details</h1>
+      <p className="text-sm font-medium mt-2 text-gray-600 dark:text-gray-400">
         Complete this section with detailed information, good video and
         resources to give your students the best learning experience
       </p>
@@ -114,13 +114,14 @@ const EditSectionForm = ({
             name="title"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>
+                <FormLabel className="text-gray-700 dark:text-gray-300">
                   Title <span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
                   <Input
                     placeholder="Ex: Introduction to Web Development"
                     {...field}
+                    className="dark:bg-gray-700 dark:text-white"
                   />
                 </FormControl>
                 <FormMessage />
@@ -133,7 +134,7 @@ const EditSectionForm = ({
             name="description"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>
+                <FormLabel className="text-gray-700 dark:text-gray-300">
                   Description <span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
@@ -160,7 +161,7 @@ const EditSectionForm = ({
             name="videoUrl"
             render={({ field }) => (
               <FormItem className="flex flex-col">
-                <FormLabel>
+                <FormLabel className="text-gray-700 dark:text-gray-300">
                   Video <span className="text-red-500">*</span>
                 </FormLabel>
                 <FormControl>
@@ -180,10 +181,10 @@ const EditSectionForm = ({
             control={form.control}
             name="isFree"
             render={({ field }) => (
-              <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
+              <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm dark:bg-gray-800">
                 <div className="space-y-0.5">
-                  <FormLabel>Accessibility</FormLabel>
-                  <FormDescription>
+                  <FormLabel className="text-gray-700 dark:text-gray-300">Accessibility</FormLabel>
+                  <FormDescription className="text-gray-600 dark:text-gray-400">
                     Everyone can access this section for FREE
                   </FormDescription>
                 </div>
