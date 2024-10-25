@@ -10,7 +10,6 @@ on:
             - main
 
 jobs:
-
     Test:
         runs-on: ubuntu-latest
         steps:
@@ -23,11 +22,12 @@ jobs:
 
             - run: npm ci
 
-            - run: npm run test:prod
+            - run: npm run test
 
     Deploy-Preview:
         needs: [Test]
         runs-on: ubuntu-latest
+        continue-on-error: true
         steps:
 
             - uses: actions/checkout@v3
