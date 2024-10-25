@@ -8,6 +8,7 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 
 interface PublishButtonProps {
+  className?: string;
   disabled: boolean;
   courseId: string;
   sectionId?: string;
@@ -16,6 +17,7 @@ interface PublishButtonProps {
 }
 
 const PublishButton = ({
+  className,
   disabled,
   courseId,
   sectionId,
@@ -55,6 +57,7 @@ const PublishButton = ({
 
   return (
     <Button
+      className={className}
       variant="outline"
       disabled={disabled || isLoading}
       onClick={onClick}

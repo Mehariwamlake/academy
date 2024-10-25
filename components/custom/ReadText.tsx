@@ -1,9 +1,9 @@
-"use client"
+"use client";
 
 import dynamic from "next/dynamic";
 import { useMemo } from "react";
 import "react-quill/dist/quill.bubble.css";
-
+import styles from "./ReadText.module.css";
 
 const ReadText = ({ value }: { value: string }) => {
   const ReactQuill = useMemo(
@@ -12,11 +12,9 @@ const ReadText = ({ value }: { value: string }) => {
   );
 
   return (
-    <ReactQuill
-      theme="bubble"
-      value={value}
-      readOnly
-    />
+    <div className={styles.container}>
+      <ReactQuill theme="bubble" value={value} readOnly />
+    </div>
   );
 };
 

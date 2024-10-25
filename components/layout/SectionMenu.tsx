@@ -21,7 +21,7 @@ const SectionMenu = ({ course }: SectionMenuProps) => {
         <SheetContent className="flex flex-col">
           <Link
             href={`/courses/${course.id}/overview`}
-            className={`p-3 rounded-lg hover:bg-[#FFF8EB] mt-4`}
+            className={`p-3 rounded-lg hover:bg-[#FFF8EB] dark:hover:bg-[#2f3b47] mt-4`}
           >
             Overview
           </Link>
@@ -29,7 +29,7 @@ const SectionMenu = ({ course }: SectionMenuProps) => {
             <Link
               key={section.id}
               href={`/courses/${course.id}/sections/${section.id}`}
-              className="p-3 rounded-lg hover:bg-[#FFF8EB] mt-4"
+              className="p-3 rounded-lg hover:bg-[#FFF8EB] dark:hover:bg-[#2f3b47] mt-4"
             >
               {section.title}
             </Link>

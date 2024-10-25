@@ -9,12 +9,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 
 import { Button } from "@/components/ui/button";
-import {
-  Sheet,
-  SheetContent,
-
-  SheetTrigger,
-} from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const Topbar = () => {
   const { theme, setTheme } = useTheme();
@@ -25,6 +20,7 @@ const Topbar = () => {
   const toggleTheme = () => {
     setTheme(theme === "light" ? "dark" : "light");
   };
+
   const topRoutes = [
     { label: "Instructor", path: "/instructor/courses" },
     { label: "Learning", path: "/learning" },
@@ -32,10 +28,7 @@ const Topbar = () => {
 
   const sidebarRoutes = [
     { label: "Courses", path: "/instructor/courses" },
-    {
-      label: "Performance",
-      path: "/instructor/performance",
-    },
+    { label: "Performance", path: "/instructor/performance" },
   ];
 
   const [searchInput, setSearchInput] = useState("");
@@ -49,19 +42,21 @@ const Topbar = () => {
 
   return (
     <div className="flex justify-between items-center p-4">
+      {/* Logo */}
       <Link href="/">
-        <Image src="/logo.png" height={100} width={200} alt="logo" />
+        <Image src="/logo.png" height={50} width={120} alt="logo" />
       </Link>
 
-      <div className="max-md:hidden w-[400px] rounded-full flex">
+      {/* Search Bar (Hidden on smaller screens) */}
+      <div className="hidden md:flex w-[400px] rounded-full">
         <input
-          className="flex-grow bg-[#FFF8EB] dark:bg-gray-800 rounded-l-full border-none outline-none text-sm pl-4 py-3 text-gray-900 dark:text-gray-300"
+          className="flex-grow bg-[#FFF8EB] dark:bg-gray-800 rounded-l-full border-none outline-none text-sm pl-4 py-2 text-gray-900 dark:text-gray-300"
           placeholder="Search for courses"
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
         />
         <button
-          className="bg-[#FDAB04] rounded-r-full border-none outline-none cursor-pointer px-4 py-3 hover:bg-[#FDAB04]/80"
+          className="bg-[#FDAB04] rounded-r-full border-none outline-none cursor-pointer px-4 py-2 hover:bg-[#FDAB04]/80"
           disabled={searchInput.trim() === ""}
           onClick={handleSearch}
         >
@@ -69,21 +64,24 @@ const Topbar = () => {
         </button>
       </div>
 
-      <div className="flex gap-6 items-center">
+      {/* Right Side Icons and Menu */}
+      <div className="flex items-center gap-4">
+        {/* Theme Toggle */}
         <button
           onClick={toggleTheme}
-          className={`flex items-center px-4 py-2 rounded-full transition-colors duration-300 ${theme === "light" ? "bg-yellow-500 text-white" : "bg-gray-800 text-white"
-            } hover:opacity-80 focus:outline-none`}
+          className={`flex items-center p-2 rounded-full transition-colors duration-300 ${
+            theme === "light" ? "bg-yellow-500 text-white" : "bg-gray-800 text-white"
+          } hover:opacity-80 focus:outline-none`}
         >
           {theme === "light" ? (
-            <Sun className="w-5 h-5 mr-2" />
+            <Sun className="w-5 h-5" />
           ) : (
-            <Moon className="w-5 h-5 mr-2" />
+            <Moon className="w-5 h-5" />
           )}
-          <span>{theme === "light" ? "Light" : "Dark"}</span>
         </button>
-        
-        <div className="max-sm:hidden flex gap-6">
+
+        {/* Desktop Links (Hidden on mobile) */}
+        <div className="hidden sm:flex gap-4">
           {topRoutes.map((route) => (
             <Link
               href={route.path}
@@ -95,12 +93,14 @@ const Topbar = () => {
           ))}
         </div>
 
-        <div className="z-20 sm:hidden">
+        {/* Mobile Menu */}
+        <div className="sm:hidden">
           <Sheet>
             <SheetTrigger>
               <Menu className="w-5 h-5 text-gray-900 dark:text-gray-300" />
             </SheetTrigger>
             <SheetContent className="flex flex-col gap-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-300">
+              {/* Top Routes */}
               <div className="flex flex-col gap-4">
                 {topRoutes.map((route) => (
                   <Link
@@ -113,6 +113,7 @@ const Topbar = () => {
                 ))}
               </div>
 
+              {/* Sidebar Routes */}
               {pathName.startsWith("/instructor") && (
                 <div className="flex flex-col gap-4">
                   {sidebarRoutes.map((route) => (
@@ -130,16 +131,15 @@ const Topbar = () => {
           </Sheet>
         </div>
 
+        {/* Auth Button */}
         {isSignedIn ? (
           <UserButton afterSignOutUrl="/sign-in" />
         ) : (
           <Link href="/sign-in">
-            <Button>Sign In</Button>
+            <Button className="text-sm">Sign In</Button>
           </Link>
         )}
       </div>
-
-
     </div>
   );
 };

@@ -22,18 +22,17 @@ const CoursesPage = async () => {
       createdAt: "desc",
     },
   });
-  
-  
 
   return (
-    <div className="px-6 py-4">
+    <div className="px-4 sm:px-6 py-4"> {/* Adjusted padding for mobile */}
       <Link href="/instructor/create-course">
-        <Button>Create New Course</Button>
+        <Button className="mb-4"> {/* Margin bottom for spacing */}
+          Create New Course
+        </Button>
       </Link>
-      <div className="mt-5">
+      <div className="mt-5 overflow-x-auto"> {/* Allow horizontal scroll on small screens */}
         <DataTable columns={columns} data={courses} />
       </div>
-   
     </div>
   );
 };

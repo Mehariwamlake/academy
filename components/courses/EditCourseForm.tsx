@@ -99,19 +99,20 @@ const EditCourseForm = ({course, categories, levels, isCompleted}: EditCourseFor
   ];
   return (
     <>
-    <div className="flex flex-col gap-2 sm:flex-row sm:justify-between mb-7">
-        <div className="flex gap-5">
+    <div className="flex flex-col gap-2 sm:flex-row sm:justify-between mb-7 ">
+        <div className="flex gap-5 ">
           {routes.map((route) => (
             <Link key={route.path} href={route.path}>
-              <Button variant={pathname === route.path ? "default" : "outline"}>
+              <Button className="dark:hover:bg-[#2f3b47]" variant={pathname === route.path ? "default" : "outline"}>
                 {route.label}
               </Button>
             </Link>
           ))}
         </div>
 
-        <div className="flex gap-5 items-start">
+        <div className="flex gap-5 items-start ">
           <PublishButton
+            className="dark:hover:bg-[#2f3b47]"
             disabled={!isCompleted}
             courseId={course.id}
             isPublished={course.isPublished}

@@ -17,7 +17,7 @@ const Categories = ({ categories, selectedCategory }: CategoriesProps) => {
   };
 
   return (
-    <div className="flex flex-wrap px-4 gap-5 justify-center my-10">
+    <div className="flex flex-wrap gap-3 justify-center px-2 md:px-4 my-6 md:my-10">
       <Button
         variant={selectedCategory === null ? "default" : "outline"}
         onClick={() => onClick(null)}
@@ -25,7 +25,7 @@ const Categories = ({ categories, selectedCategory }: CategoriesProps) => {
           selectedCategory === null
             ? "bg-gray-800 text-white"
             : "bg-transparent text-gray-400 border-gray-600 hover:bg-gray-700 hover:text-white"
-        }`}
+        } px-3 py-2 text-sm md:text-base`}
       >
         All Categories
       </Button>
@@ -38,7 +38,7 @@ const Categories = ({ categories, selectedCategory }: CategoriesProps) => {
             selectedCategory === category.id
               ? "bg-gray-800 text-white"
               : "bg-transparent text-gray-400 border-gray-600 hover:bg-gray-700 hover:text-white"
-          }`}
+          } px-3 py-2 text-sm md:text-base`}
         >
           {category.name}
         </Button>
