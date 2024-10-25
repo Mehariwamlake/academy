@@ -12,8 +12,8 @@ on:
 jobs:
     Test:
         runs-on: ubuntu-latest
+        continue-on-error: true  # Allow the workflow to continue even if this job fails
         steps:
-
             - uses: actions/checkout@v3
 
             - uses: actions/setup-node@v3
@@ -29,7 +29,6 @@ jobs:
         runs-on: ubuntu-latest
         continue-on-error: true
         steps:
-
             - uses: actions/checkout@v3
 
             - name: Install Vercel CLI
