@@ -8,10 +8,12 @@ import ToasterProvider from "@/components/providers/ToasterProvider";
 import { ThemeProvider } from "next-themes";
 
 const inter = Inter({ subsets: ["latin"] });
-
+verification: { google: "<meta  />" }
 export const metadata: Metadata = {
-  title: "Tech Vision Academy",
+  title: "Tech Vision",
   description: "Empowering minds, shaping future",
+  verification: { google: "XhpJSBzY9kvONBvn_remUPHFqPOlkDrOFqVbkP66wD0" },
+  
 };
 
 export default function RootLayout({
