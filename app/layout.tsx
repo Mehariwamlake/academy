@@ -8,7 +8,6 @@ import ToasterProvider from "@/components/providers/ToasterProvider";
 import { ThemeProvider } from "next-themes";
 
 const inter = Inter({ subsets: ["latin"] });
-verification: { google: "<meta  />" }
 export const metadata: Metadata = {
   title: "Tech Vision",
   description: "Empowering minds, shaping future",
