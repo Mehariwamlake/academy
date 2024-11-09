@@ -9,8 +9,8 @@ import { ThemeProvider } from "next-themes";
 
 const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
-  title: "Tech Vision",
-  description: "Empowering minds, shaping future",
+  title: "Tech Vision - Computer Science Bootcamp",
+  description: "Tech Vision is a computer science Bootcamp founded in Addis abeba to address the gap in the education system for aspiring software engineers.",
   verification: { google: "XhpJSBzY9kvONBvn_remUPHFqPOlkDrOFqVbkP66wD0" },
   
 };

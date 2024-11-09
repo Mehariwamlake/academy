@@ -13,12 +13,12 @@ const SectionMenu = ({ course }: SectionMenuProps) => {
   const sortedSections = [...course.sections].sort((a, b) => a.position - b.position);
 
   return (
-    <div className="z-60 md:hidden">
+    <div className="z-60 md:hidden ">
       <Sheet>
         <SheetTrigger>
           <Button>Sections</Button>
         </SheetTrigger>
-        <SheetContent className="flex flex-col">
+        <SheetContent className="flex flex-col h-full max-h-screen overflow-y-auto">
           <Link
             href={`/courses/${course.id}/overview`}
             className={`p-3 rounded-lg hover:bg-[#FFF8EB] dark:hover:bg-[#2f3b47] mt-4`}
@@ -37,6 +37,8 @@ const SectionMenu = ({ course }: SectionMenuProps) => {
         </SheetContent>
       </Sheet>
     </div>
+    
+    
   );
 };
 
