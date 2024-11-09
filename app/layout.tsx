@@ -4,7 +4,7 @@ import { ClerkProvider } from "@clerk/nextjs";
 
 import "./globals.css";
 import ToasterProvider from "@/components/providers/ToasterProvider";
-
+import { Analytics } from "@vercel/analytics/react"
 import { ThemeProvider } from "next-themes";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -30,6 +30,7 @@ export default function RootLayout({
           <ToasterProvider />
           {children}
           </ThemeProvider>
+          <Analytics />
           </body>
       </html>
     </ClerkProvider>

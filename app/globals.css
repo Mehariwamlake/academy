@@ -89,6 +89,9 @@ body,
 .cl-formButtonPrimary:hover {
   background-color: rgba(253, 171, 4, 0.8);
 }
-
+.cta-btn {
+  min-width: 48px;
+  min-height: 48px;
+}
 
 @import "@uploadthing/react/styles.css";

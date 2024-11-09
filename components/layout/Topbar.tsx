@@ -59,6 +59,7 @@ const Topbar = () => {
           className="bg-[#FDAB04] rounded-r-full border-none outline-none cursor-pointer px-4 py-2 hover:bg-[#FDAB04]/80"
           disabled={searchInput.trim() === ""}
           onClick={handleSearch}
+          aria-label="Search"
         >
           <Search className="h-4 w-4 text-white" />
         </button>
@@ -68,6 +69,7 @@ const Topbar = () => {
       <div className="flex items-center gap-4">
         {/* Theme Toggle */}
         <button
+          aria-label="Toggle Theme"
           onClick={toggleTheme}
           className={`flex items-center p-2 rounded-full transition-colors duration-300 ${
             theme === "light" ? "bg-yellow-500 text-white" : "bg-gray-800 text-white"

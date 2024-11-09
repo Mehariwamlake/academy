@@ -1,9 +1,11 @@
 import { db } from "@/lib/db";
 import getCoursesByCategory from "../actions/getCourses";
-import Categories from "@/components/custom/Categories";
-import CourseCard from "@/components/courses/CourseCard";
-import CategoryButton from "@/components/custom/CategoryButton";
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
+const Categories = dynamic(() => import('@/components/custom/Categories'), { ssr: false });
+const CourseCard = dynamic(() => import('@/components/courses/CourseCard'), { ssr: false });
+const CategoryButton = dynamic(() => import('@/components/custom/CategoryButton'), { ssr: false });
+
 
 export default async function Home() {
   // Fetch categories and courses concurrently
@@ -21,24 +23,32 @@ export default async function Home() {
     <>
       <section className="hero flex flex-col md:flex-row items-center justify-between px-6 py-12 md:px-16 space-y-6 md:space-y-6">
         <div className="text-content text-center md:text-left md:max-w-lg">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-gray-800 dark:text-white mb-4">
+          <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-gray-100 mb-4">
             Become a Software Engineer.
-          </h1>
-          <p className="text-lg md:text-xl text-gray-700 dark:text-gray-300 mb-6">
+          </h2>
+          <p className="text-lg md:text-xl text-gray-800 dark:text-gray-200 mb-6">
             Discover courses that will lead you toward expertise in programming, development, and software engineering.
           </p>
           <a
             href="#courses"
-            className="cta-btn bg-yellow-600 text-white px-6 py-3 rounded-full text-lg font-semibold shadow-lg hover:bg-yellow-700 transition"
+            className="cta-btn bg-yellow-700 text-white px-8 py-4 rounded-full text-lg font-semibold shadow-lg hover:bg-yellow-800 transition"
           >
             Start Learning Today
           </a>
         </div>
         <div className="image-content flex justify-center">
-          <Image src="/coding.png" height={300} width={300} alt="logo" priority className="rounded-lg shadow-lg w-full max-w-md" />
+          <Image
+            src="/coding.png"
+            height={300}
+            width={300}
+            alt="logo"
+            
+            priority
+            className="rounded-lg shadow-lg w-full max-w-md"
+          />
         </div>
       </section>
-    
+
 
       <div className="flex flex-col items-center px-6 py-12 text-center space-y-6 md:space-y-12">
         <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-800 dark:text-white mb-4">
