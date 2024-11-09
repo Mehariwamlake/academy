@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 const CourseCard = async ({ course }: { course: Course }) => {
-  const instructor = await clerkClient.users.getUser(course.instructorId);
+  const instructor = await clerkClient().users.getUser(course.instructorId);
 
   let level;
 
@@ -28,6 +28,7 @@ const CourseCard = async ({ course }: { course: Course }) => {
         alt={course.title}
         width={500}
         height={300}
+        loading="lazy"
         className="rounded-t-xl w-full h-[180px] object-cover"
       />
       <div className="px-4 py-4 flex flex-col gap-2">
@@ -41,6 +42,7 @@ const CourseCard = async ({ course }: { course: Course }) => {
                 width={30}
                 height={30}
                 className="rounded-full"
+                loading="lazy"
               />
               <p className="truncate">{instructor.fullName}</p>
             </div>

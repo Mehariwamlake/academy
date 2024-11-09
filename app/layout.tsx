@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
-
+// import { GoogleAnalytics } from '@next/third-parties/google'
 import "./globals.css";
 import ToasterProvider from "@/components/providers/ToasterProvider";
 import { Analytics } from "@vercel/analytics/react"
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "Tech Vision - Computer Science Bootcamp",
   description: "Tech Vision is a computer science Bootcamp founded in Addis abeba to address the gap in the education system for aspiring software engineers.",
   verification: { google: "XhpJSBzY9kvONBvn_remUPHFqPOlkDrOFqVbkP66wD0" },
-  
+
 };
 
 export default function RootLayout({
@@ -23,15 +23,20 @@ export default function RootLayout({
   return (
     <ClerkProvider>
       <html lang="en">
+        <head>
+          <meta name="google-adsense-account" content="ca-pub-6080997488157974"></meta>
+        </head>
+
+
         <body className={inter.className}>
-        <ThemeProvider attribute='class' defaultTheme='system' enableSystem>
-            
-          
-          <ToasterProvider />
-          {children}
+          <ThemeProvider attribute='class' defaultTheme='system' enableSystem>
+
+
+            <ToasterProvider />
+            {children}
           </ThemeProvider>
           <Analytics />
-          </body>
+        </body>
       </html>
     </ClerkProvider>
   );

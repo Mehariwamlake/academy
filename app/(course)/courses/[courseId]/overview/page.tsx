@@ -25,7 +25,7 @@ const CourseOverview = async ({ params }: { params: { courseId: string } }) => {
     return redirect("/");
   }
 
-  const instructor = await clerkClient.users.getUser(course.instructorId);
+  const instructor = await clerkClient().users.getUser(course.instructorId);
 
   let level;
 

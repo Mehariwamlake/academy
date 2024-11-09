@@ -42,7 +42,7 @@ export default async function Home() {
             height={300}
             width={300}
             alt="logo"
-            
+
             priority
             className="rounded-lg shadow-lg w-full max-w-md"
           />
@@ -59,6 +59,7 @@ export default async function Home() {
           Our collaborative, project-based environment makes every student real-world ready after graduating.
         </p>
       </div>
+
 
       <div id="courses" className="md:mt-5 md:px-10 xl:px-16 pb-16">
         <Categories categories={categories} selectedCategory={null} />
