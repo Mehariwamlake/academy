@@ -1,10 +1,9 @@
 import { clerkClient } from "@clerk/nextjs/server";
 import Image from "next/image";
 import { redirect } from "next/navigation";
-
 import { db } from "@/lib/db";
 import ReadText from "@/components/custom/ReadText";
-import SectionMenu from "@/components/layout/SectionMenu";
+
 
 const CourseOverview = async ({ params }: { params: { courseId: string } }) => {
   const course = await db.course.findUnique({
@@ -39,10 +38,7 @@ const CourseOverview = async ({ params }: { params: { courseId: string } }) => {
 
   return (
     <div className="px-6 py-4 flex flex-col gap-5 text-sm">
-      <div className="flex justify-between">
-        <h1 className="text-2xl font-bold">{course.title}</h1>
-        <SectionMenu course={course} />
-      </div>
+    
 
       <p className="font-medium">{course.subtitle}</p>
 

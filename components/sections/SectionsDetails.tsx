@@ -2,7 +2,7 @@
 
 import {
   Course,
-  
+
   Progress,
   Purchase,
   Resource,
@@ -11,7 +11,7 @@ import {
 import toast from "react-hot-toast";
 import { useState } from "react";
 import axios from "axios";
-import { File, Loader2, Lock } from "lucide-react";
+import { File, Loader2} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import ReadText from "@/components/custom/ReadText";
@@ -19,12 +19,13 @@ import ReadText from "@/components/custom/ReadText";
 import Link from "next/link";
 import ProgressButton from "./ProgressButton";
 import SectionMenu from "../layout/SectionMenu";
+import VideoPlayer from "./VideoPlayer";
 
 interface SectionsDetailsProps {
   course: Course & { sections: Section[] };
   section: Section;
   purchase: Purchase | null;
-  
+
   resources: Resource[] | [];
   progress: Progress | null;
 }
@@ -33,12 +34,13 @@ const SectionsDetails = ({
   course,
   section,
   purchase,
- 
+
   resources,
   progress,
 }: SectionsDetailsProps) => {
   const [isLoading, setIsLoading] = useState(false);
   const isLocked = !purchase && !section.isFree;
+  const completeOnEnd = !!purchase && !progress?.isCompleted;
 
   const buyCourse = async () => {
     try {
@@ -77,19 +79,19 @@ const SectionsDetails = ({
           )}
         </div>
       </div>
+      <VideoPlayer
+        url={section.videoUrl || ""}
+        isLocked={isLocked}
 
+        chapterId={section.id}
+        completeOnEnd={completeOnEnd}
+        courseId={course.id}
+
+      />
       <ReadText value={section.description!} />
-
-      {isLocked ? (
-        <div className="px-10 flex flex-col gap-5 items-center bg-[#FFF8EB]">
-          <Lock className="h-8 w-8" />
-          <p className="text-sm font-bold dark:text-slate-400 ">
-            Video for this section is locked!. Please buy the course to access
-          </p>
-        </div>
-      ) : (
-        <div></div>
-      )}
+      
+      
+      
 
       <div>
         <h2 className="text-xl font-bold mb-5 dark:text-white">Resources</h2>

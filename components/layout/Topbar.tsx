@@ -22,8 +22,8 @@ const Topbar = () => {
   };
 
   const topRoutes = [
-    { label: "Instructor", path: "/instructor/courses" },
-    { label: "Learning", path: "/learning" },
+    
+    { label: "Learning", path: "/learning/dashboard" },
   ];
 
   const sidebarRoutes = [

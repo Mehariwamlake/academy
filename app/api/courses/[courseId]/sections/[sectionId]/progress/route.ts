@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import { auth } from "@clerk/nextjs/server";
+import { auth, clerkClient } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse } from "next/server";
 
 export const POST = async (
@@ -74,3 +74,53 @@ export const POST = async (
     return new NextResponse("Internal Server Error", { status: 500 });
   }
 };
+export async function PUT(req: Request, { params }:{ params: { courseId: string, sectionId: string }}) {
+  try {
+    const { userId } = auth();
+    const { isCompleted } = await req.json();
+
+    if (!userId) {
+      return new NextResponse("Unauthorized", { status: 401 })
+    }
+
+    const user = await clerkClient.users.getUser(userId);
+    const xp = user.publicMetadata.xp as number || 0;
+
+    const userProgress = await db.progress.upsert({
+      where: {
+        studentId_sectionId: {
+          studentId: userId,
+          sectionId: params.sectionId
+        }
+      },
+      update: {
+        isCompleted
+      },
+      create: {
+        studentId: userId,
+        sectionId: params.sectionId,
+        isCompleted
+      }
+    })
+
+    if (isCompleted === true) {
+      await clerkClient.users.updateUserMetadata(userId, {
+        publicMetadata: {
+          xp: xp+10
+        }
+      })
+    } else if(isCompleted === false) {
+      await clerkClient.users.updateUserMetadata(userId, {
+        publicMetadata: {
+          xp: xp-10
+        }
+      })
+    }
+
+    return NextResponse.json(userProgress);
+  } catch (error) {
+    console.log("[CHAPTER_ID_PROGRESS]", error);
+    return new NextResponse("Internal Error", { status: 500 })
+
+  }
+}

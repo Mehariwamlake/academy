@@ -9,7 +9,6 @@ import axios from "axios";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { ArrowLeft, Loader2 } from "lucide-react";
-import MuxPlayer from "@mux/mux-player-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -23,11 +22,11 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import RichEditor from "@/components/custom/RichEditor";
-import FileUpload from "../custom/FileUpload";
 import { Switch } from "@/components/ui/switch";
 import ResourceForm from "@/components/sections/ResourceForm";
 import Delete from "@/components/custom/Delete";
 import PublishButton from "@/components/custom/PublishButton";
+import { FaVideo } from "react-icons/fa";
 
 const formSchema = z.object({
   title: z.string().min(2, {
@@ -147,35 +146,12 @@ const EditSectionForm = ({
               </FormItem>
             )}
           />
-
-          {section.videoUrl && (
-            <div className="my-5">
-              <MuxPlayer
-                playbackId={section.muxData?.playbackId || ""}
-                className="md:max-w-[600px]"
-              />
+            <div className="flex items-center gap-x-2">
+              <FaVideo className="w-8 h-8 p-2 bg-accent rounded-lg text-primary" />
+              <h2 className="text-xl">Add video</h2>
             </div>
-          )}
-          <FormField
-            control={form.control}
-            name="videoUrl"
-            render={({ field }) => (
-              <FormItem className="flex flex-col">
-                <FormLabel className="text-gray-700 dark:text-gray-300">
-                  Video <span className="text-red-500">*</span>
-                </FormLabel>
-                <FormControl>
-                  <FileUpload
-                    value={field.value || ""}
-                    onChange={(url) => field.onChange(url)}
-                    endpoint="sectionVideo"
-                    page="Edit Section"
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+            
+          
 
           <FormField
             control={form.control}
