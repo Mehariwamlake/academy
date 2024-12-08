@@ -35,7 +35,7 @@ export const POST = async (req: NextRequest) => {
       .createHmac("sha256", chapawebhook)
       .update(JSON.stringify(event)) // Ensure the body content matches Chapa's expectations
       .digest("hex");
-
+    console.log("Computed hash:", hash);
     // If the signature doesn't match, reject the request
     if (hash !== signature) {
       console.error("Invalid signature");
