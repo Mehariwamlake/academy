@@ -55,8 +55,8 @@ export const POST = async (req: NextRequest, { params }: { params: { courseId: s
       amount: Math.round(course.price ?? 0).toString(),
       currency: "ETB",
       email: user.emailAddresses[0].emailAddress,
-      first_name: "Test",
-      last_name: 'use',
+      first_name: user.firstName,
+      last_name: user.lastName,
       customization: {
         title: 'java',
         description:  user.id,
