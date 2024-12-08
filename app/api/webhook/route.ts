@@ -38,9 +38,9 @@ export const POST = async (req: NextRequest) => {
     if (event.status === "success") {
       const purchase = await db.purchase.create({
         data: {
-          customerId: event.data.customization.description, // Make sure `event.data.customization.description` is correct
+          customerId: event.customization.description, // Make sure `event.data.customization.description` is correct
           courseId: courseId , // Make sure `event.data.customization.title` is correct
-          reference: event.data.reference,
+          reference: event.reference,
           
         },
       });
