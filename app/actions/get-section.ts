@@ -22,6 +22,7 @@ export const getSection = async ({
                 },
             },
         });
+        console.log("Purchase:", purchase);
         const Course = await db.course.findUnique({
             where: {
                 id: courseId,

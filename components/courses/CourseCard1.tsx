@@ -42,7 +42,7 @@ const CourseCard1 = ({
         className="rounded-t-xl w-full h-[180px] object-cover"
       />
       </div>
-      <div className="p-3 pt-0 !duration-300 bg-accent/25 group-hover:bg-accent/50 pt-1">
+      <div className="p-3 !duration-300 bg-accent/25 group-hover:bg-accent/50 pt-1">
         <Badge
           variant={"outline"}
           className="absolute top-2 left-2 transition-all duration-200 group-hover:top-0 group-hover:left-0  group-hover:rounded-l-none group-hover:rounded-t-none bg-accent group-hover:border-0 group-hover:pl-1 group-hover:px-3 group-hover:py-[4px] group-hover:rounded-br-xl"

@@ -18,8 +18,10 @@ const CourseEnrollButton = ({courseId, price}: CourseEnrollButtonProps) => {
       setIsloading(true);
       
       const response = await axios.post(`/api/courses/${courseId}/checkout`);
-
-      window.location.assign(response.data.url)
+      const data = response.data;
+      
+      console.log(data);
+      window.location.assign(response.data.checkout_url)
     
      
   }

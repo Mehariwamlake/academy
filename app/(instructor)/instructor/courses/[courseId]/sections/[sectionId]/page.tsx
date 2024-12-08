@@ -79,7 +79,7 @@ const page = async ({params}: {params: { courseId: string; sectionId: string };}
             <ChapterTitleForm
               initialData={chapter}
               courseId={params.courseId}
-              chapterId={params.sectionId}
+              sectionId={params.sectionId}
             />
             <ChapterDescriptionForm
                 initialData={chapter}

@@ -215,7 +215,7 @@ const ChapterVideoForm = ({
         </Form>
       )}
       {!isEditing && initialData.videoUrl && (
-        <div className="relative aspect-video mt-2 !aspect-video">
+        <div className="relative aspect-video mt-2">
           <ReactPlayer
             url={initialData.videoUrl}
             controls

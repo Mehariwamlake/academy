@@ -1,8 +1,10 @@
 import { FaInstagram, FaLinkedinIn, FaTelegram, FaYoutube } from 'react-icons/fa';
 
 export default function Footer() {
+
   return (
     <footer className="py-8 border-t border-gray-200 dark:border-gray-700">
+
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
         {/* Logo and Social Icons */}
         <div className="flex flex-col md:flex-row md:justify-between items-center md:items-start space-y-6 md:space-y-0">

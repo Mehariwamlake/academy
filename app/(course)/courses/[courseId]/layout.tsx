@@ -6,6 +6,7 @@ import getProgress from "@/app/actions/get-progress";
 import CourseNavbar from "./_components/CourseNavbar";
 import Navbar from "@/app/(learning)/learning/_components/Navbar";
 
+
 const CourseDetailsLayout = async ({
   children,
   params,
@@ -56,6 +57,7 @@ const CourseDetailsLayout = async ({
   };
 
   return (
+    
     <div className="h-full flex flex-col">
       <div className="h-[80px] md:pl-[250px] w-full z-50">
         <Navbar />
@@ -69,7 +71,7 @@ const CourseDetailsLayout = async ({
       </div>
       <div className="lg:pl-[350px] h-full">{children}</div>
     </div>
-
+    
   );
 };
 

@@ -7,6 +7,7 @@ import { Banner } from "@/components/ui/banner";
 import Preview from "@/components/Preview";
 import CourseEnrollButton from "./_components/CourseEnrollButton";
 import CourseProgressButton from "./_components/CourseProgressButton";
+import CodeEditor from "./editor/_components/codeEditor";
 
 interface ChapterProps {
   params: {
@@ -78,6 +79,7 @@ const page = async ({ params }: ChapterProps) => {
             )}
           </div>
           <Preview value={section.description!} />
+          <CodeEditor />
         </div>
       </div>
     </div>

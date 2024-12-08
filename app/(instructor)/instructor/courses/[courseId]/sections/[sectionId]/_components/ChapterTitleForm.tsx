@@ -19,14 +19,14 @@ interface ChapterTitleFormProps {
     title: string;
   };
   courseId: string;
-  chapterId: string;
+  sectionId: string;
 }
 
 const formSchema = z.object({
   title: z.string().min(1),
 });
 
-const ChapterTitleForm = ({ initialData, courseId, chapterId }: ChapterTitleFormProps) => {
+const ChapterTitleForm = ({ initialData, courseId, sectionId }: ChapterTitleFormProps) => {
   const [isEditing, setIsEditing] = useState(false);
   const toggleEdit = () => setIsEditing((current) => !current);
   const router = useRouter();
@@ -40,7 +40,7 @@ const ChapterTitleForm = ({ initialData, courseId, chapterId }: ChapterTitleForm
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
    
-      await axios.patch(`/api/courses/${courseId}/chapters/${chapterId}`, values)
+      await axios.patch(`/api/courses/${courseId}/sections/${sectionId}`, values)
       toast.success("Chapter Updated!");
       toggleEdit();
       router.refresh();

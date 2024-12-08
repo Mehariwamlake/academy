@@ -138,6 +138,7 @@ model Progress {
 model Purchase {
   id         String @id @default(uuid())
   customerId String 
+  reference String
 
   courseId String
   course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
