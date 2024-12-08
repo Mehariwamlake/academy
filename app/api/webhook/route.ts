@@ -30,7 +30,7 @@ export const POST = async (req: NextRequest) => {
 
     console.log("Received valid webhook:", event);
 
-    const tx_ref = event.data.tx_ref;
+    const tx_ref = event.tx_ref;
     const [tx, courseId] = tx_ref.split("_");
     console.log("Transaction Reference:", tx);
 
