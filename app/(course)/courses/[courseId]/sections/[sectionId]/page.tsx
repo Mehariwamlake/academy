@@ -36,7 +36,7 @@ const page = async ({ params }: ChapterProps) => {
   const completeOnEnd = !!purchase && !userprogress?.isCompleted;
   
   return (
-    <div className="h-full w-full md:container">
+    <div className="h-full w-full md:container overflow-auto">
       {userprogress?.isCompleted && (
         <Banner label="You already completed this chapter" variant="success" />
       )}

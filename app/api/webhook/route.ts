@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
-import { headers } from "next/headers";
+import crypto from "crypto";
 
 
-
+const chapawebhook = process.env.CHAPA_WEBHOOK_SECRET;
+if (!chapawebhook) {
+  throw new Error("Missing CHAPA_WEBHOOK_SECRET environment variable");
+}
 const SECRET_KEY = process.env.CHAPA_SECRET_KEY;
 if (!SECRET_KEY) {
   throw new Error("Missing SECRET_KEY environment variable");
@@ -14,17 +17,33 @@ export const POST = async (req: NextRequest) => {
 
   try {
     
-    console.log("Headers:", req.headers);
+    const event = await req.json();
+    console.log("Event:", event);
 
-    // Retrieve the event data from the request body
-    const signature = headers().get("x-chapa-signature");
+    // Access headers using string indexing (works for NextRequest)
+    const signature =
+      req.headers.get('chapa-signature') || req.headers.get('x-chapa-signature');
     console.log("Signature:", signature);
 
-    const event_text = await req.text();
-    const event = JSON.parse(event_text);
-   
+    if (!signature) {
+      console.error("Missing signature header");
+      return new NextResponse("Missing signature header", { status: 400 });
+    }
 
-    console.log("Event:", event);
+    // Verify the signature using HMAC SHA256 and the secret key
+    const hash = crypto
+      .createHmac("sha256", chapawebhook)
+      .update(JSON.stringify(event)) // Ensure the body content matches Chapa's expectations
+      .digest("hex");
+
+    // If the signature doesn't match, reject the request
+    if (hash !== signature) {
+      console.error("Invalid signature");
+      return new NextResponse("Invalid signature", { status: 400 });
+    }
+
+    console.log("Received valid webhook:", event);
+
     const tx_ref = event.data.tx_ref;
     const [tx, courseId] = tx_ref.split("_");
     console.log("Transaction Reference:", tx);
