@@ -15,16 +15,25 @@ const Output: React.FC<OutputProps> = ({ editorRef, language }) => {
     const sourceCode = editorRef.current?.getValue();
     if (!sourceCode) return;
 
-  
-      setIsLoading(true);
+    setIsLoading(true);
+    setIsError(false); // Reset error state before starting
+    try {
       const { run: result } = await executeCode(language, sourceCode);
-      setOutput(result.output.split("\n"));
+
+      // Set output and handle errors if any
+      setOutput(result.output ? result.output.split("\n") : ["No output"]);
       setIsError(!!result.stderr);
-  
+    } catch {
+      // Handle any errors from executeCode
+      setOutput(["An error occurred while running the code."]);
+      setIsError(true);
+    } finally {
+      setIsLoading(false); // Ensure loading state is reset
+    }
   };
 
   return (
-    <div >
+    <div>
       <p style={{ marginBottom: "8px", fontSize: "18px" }}>Output</p>
       <button
         onClick={runCode}

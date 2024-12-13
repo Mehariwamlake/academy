@@ -26,6 +26,7 @@ const VideoPlayer = ({
   chapterId,
   courseId,
   completeOnEnd,
+  
 }: VideoPlayerProps) => {
   const ReactPlayer = useMemo(
     () => dynamic(() => import("react-player/lazy"), { ssr: false }),
@@ -67,7 +68,7 @@ const VideoPlayer = ({
       }
     
   };
-
+  
   return (
     <div className="relative h-full w-full flex items-center justify-center !aspect-video">
       {!isReady && !isLocked && (
@@ -92,7 +93,8 @@ const VideoPlayer = ({
           onReady={() => setIsReady(true)}
           onEnded={onEnd}
           controls
-          autoplay
+          autoPlay
+          playsinline
         />
       )}
     </div>

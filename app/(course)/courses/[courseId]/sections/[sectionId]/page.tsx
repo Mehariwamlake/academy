@@ -17,7 +17,7 @@ interface ChapterProps {
   };
 }
 
-const page = async ({ params }: ChapterProps) => {
+const Page = async ({ params }: ChapterProps) => {
   const { userId } = auth();
   if (!userId) {
     return redirect("/");
@@ -29,13 +29,14 @@ const page = async ({ params }: ChapterProps) => {
       sectionId: params.sectionId,
       courseId: params.courseId,
     });
+
   if (!section || !Course) {
     return redirect("/");
   }
 
   const isLocked = !section.isFree && !purchase;
   const completeOnEnd = !!purchase && !userprogress?.isCompleted;
-  
+
   return (
     <div className="h-full w-full md:container overflow-auto">
       {userprogress?.isCompleted && (
@@ -47,12 +48,9 @@ const page = async ({ params }: ChapterProps) => {
           variant="warning"
         />
       )}
-      <div>
-      
-      </div>
+
       <div className="flex flex-col mx-auto !pb-10">
         <div className="pb-4 md:pb-6 w-full">
-          
           <VideoPlayer
             url={section.videoUrl || ""}
             isLocked={isLocked}
@@ -67,7 +65,7 @@ const page = async ({ params }: ChapterProps) => {
             <h2 className="text-2xl font-semibold">{section.title}</h2>
             {purchase ? (
               <CourseProgressButton
-              sectionId={params.sectionId}
+                sectionId={params.sectionId}
                 courseId={params.courseId}
                 nextSectionId={nextSection?.id}
                 isCompleted={!!userprogress?.isCompleted}
@@ -88,4 +86,4 @@ const page = async ({ params }: ChapterProps) => {
   );
 };
 
-export default page;
+export default Page;
