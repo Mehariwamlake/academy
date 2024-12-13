@@ -5,9 +5,11 @@ import { Gem } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-const CourseCard = async ({ course }: { course: Course }) => {
+const CourseCard: React.FC<{ course: Course }> = async ({ course }: { course: Course }) => {
+  const user = await clerkClient().users.getUser(course.instructorId);
+  console.log(user);
   const instructor = await clerkClient().users.getUser(course.instructorId);
-
+  console.log(course.instructorId);
   let level;
 
   if (course.levelId) {

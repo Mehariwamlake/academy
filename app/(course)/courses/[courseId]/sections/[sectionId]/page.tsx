@@ -8,6 +8,7 @@ import Preview from "@/components/Preview";
 import CourseEnrollButton from "./_components/CourseEnrollButton";
 import CourseProgressButton from "./_components/CourseProgressButton";
 import CodeEditor from "./editor/_components/codeEditor";
+import Chatbot from "@/components/Chatbot/chatbot";
 
 interface ChapterProps {
   params: {
@@ -80,6 +81,7 @@ const page = async ({ params }: ChapterProps) => {
           </div>
           <Preview value={section.description!} />
           <CodeEditor />
+          <Chatbot />
         </div>
       </div>
     </div>

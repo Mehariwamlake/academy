@@ -1,8 +1,10 @@
 import { authMiddleware, clerkMiddleware } from "@clerk/nextjs/server";
 
 
-export default clerkMiddleware();
-
+export default clerkMiddleware(
+  
+);
+console.log("Middleware applied");
 export const auth = authMiddleware({
   publicRoutes: ["/api/webhook"],
 });

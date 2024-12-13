@@ -116,7 +116,7 @@ export default async function Home() {
   }
   const CourseImage = ({ course }: { course: courseProps }) => {
     return (
-      <div className="w-full !w-[410px] h-[260px] rounded-xl border-2 !mx-4 group relative overflow-hidden">
+      <div className="w-full h-[260px] rounded-xl border-2 !mx-4 group relative overflow-hidden">
         <span className="opacity-0 duration-300 group-hover:opacity-100 absolute z-50 bottom-0 left-0 text-foreground bg-background px-4 py-2 text-lg rounded-tr-xl">
           {course.title}
         </span>
