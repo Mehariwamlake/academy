@@ -2,12 +2,13 @@
 
 import Editor from '@monaco-editor/react';
 import LanguageSelector from "./LanguageSelector";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import * as monaco from 'monaco-editor';
 import Output from './output';
+import { Splitter, SplitterPanel } from 'primereact/splitter'; // Import PrimeReact Splitter components
 
 const CodeEditor: React.FC = () => {
-    const editorRef = useRef<{ getValue: () => string } | null>(null); // Ref for the editor instance
+    const editorRef = useRef<monaco.editor.IStandaloneCodeEditor | null>(null); // Ref for the editor instance
     const [value, setValue] = useState<string>(""); // Code editor value
     const [language, setLanguage] = useState<string>("python"); // Current language
 
@@ -15,35 +16,71 @@ const CodeEditor: React.FC = () => {
         editorRef.current = editor;
     };
 
-    
-    return (
-        <>
-            <div>
-                <LanguageSelector language={language} onselect={setLanguage} />
-            </div>
-            <div className='flex flex-auto space-x-4'>
-                <div className='mt-6' style={{ width: "100%" }}>
-                    <Editor
-                        options={{
-                            minimap: {
-                                enabled: false,
-                            },
-                        }}
-                        height="75vh"
-                        theme="vs-dark"
-                        language={language}
-                        defaultValue='print("Hello World")'
-                        onMount={onMount}
-                        value={value}
-                        onChange={(val) => setValue(val || "")} // Handle null value gracefully
-                    />
-                </div>
-                <div style={{ width: "50%" }} className='mb-2'>
-                    <Output language={language} editorRef={editorRef} />
+    // Resize the Monaco Editor when the Splitter is resized
+    useEffect(() => {
+        const handleResize = () => {
+            if (editorRef.current) {
+                editorRef.current.layout(); // Correctly call layout method on the editor instance
+            }
+        };
 
+        window.addEventListener("resize", handleResize);
+
+        return () => {
+            window.removeEventListener("resize", handleResize);
+        };
+    }, []);
+
+    return (
+        <div className="container mx-auto p-4">
+            <div className="flex flex-col md:flex-row gap-4">
+                {/* Language Selector */}
+
+
+                {/* Code Editor and Output */}
+                <div className="w-full">
+                    {/* PrimeReact Splitter */}
+                    <Splitter
+                        style={{ height: '75vh' }} // Define the height of the splitter container
+                        gutterSize={10} // Size of the gutter (resize handle)
+                        className="p-splitter"
+                    >
+                        {/* Code Editor Panel */}
+                        <SplitterPanel className="flex align-items-center justify-content-center" size={75}>
+                            <div className="w-full md:w-11/12">
+                                <div className="mb-4 md:mb-0">
+                                    <LanguageSelector language={language} onselect={setLanguage} />
+                                </div>
+                                <Editor
+                                    options={{
+                                        minimap: { enabled: false },
+                                        fontSize: 14,
+                                        padding: { top: 10, bottom: 10 },
+                                        wordWrap: "on",
+                                        lineNumbers: "on",
+                                    }}
+                                    height="500px"
+                                    theme="vs-dark"
+                                    language={language}
+                                    defaultValue='print("Hello World")'
+                                    onMount={onMount}
+                                    value={value}
+                                    onChange={(val) => setValue(val || "")} // Handle null value gracefully
+                                />
+                            </div>
+                        </SplitterPanel>
+
+                        {/* Output Panel */}
+                        <SplitterPanel className="flex align-items-center justify-content-center" size={25}>
+                            <div className="w-full">
+                                <Output language={language} editorRef={editorRef} />
+                            </div>
+                        </SplitterPanel>
+                    </Splitter>
                 </div>
             </div>
-        </>
+        </div>
     );
-}
+};
+
 export default CodeEditor;

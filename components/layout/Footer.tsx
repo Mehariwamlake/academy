@@ -1,63 +1,109 @@
-import { FaInstagram, FaLinkedinIn, FaTelegram, FaYoutube } from 'react-icons/fa';
+'use client';
+import { FaInstagram, FaLinkedinIn, FaTelegram, FaYoutube } from "react-icons/fa";
+import { motion } from "framer-motion";
 
 export default function Footer() {
+  const socialIconVariants = {
+    hover: {
+      scale: 1.2,
+      rotate: 10,
+      transition: { type: "spring", stiffness: 300 },
+    },
+    rest: { scale: 1, rotate: 0, transition: { duration: 0.3 } },
+  };
+
+  const linkVariants = {
+    initial: { opacity: 0, y: 20 },
+    animate: { opacity: 1, y: 0, transition: { delay: 0.3, duration: 0.5 } },
+  };
 
   return (
-    <footer className="py-8 border-t border-gray-200 dark:border-gray-700">
-
+    <motion.footer
+      className="py-8 border-t border-gray-200 dark:border-gray-700"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 1 }}
+    >
       <div className="max-w-6xl mx-auto px-6 lg:px-8">
         {/* Logo and Social Icons */}
         <div className="flex flex-col md:flex-row md:justify-between items-center md:items-start space-y-6 md:space-y-0">
-          <div>
-            <h2 className="text-3xl font-semibold text-yellow-600 dark:text-yellow-400">Tech Vision</h2>
-          </div>
-          <div className="flex space-x-4 text-red-600 dark:text-red-400">
-            <a href="https://t.me/+QoSDOH2wTlZlNGZk" aria-label="Telegram">
-              <FaTelegram />
-            </a>
-            <a href="https://www.youtube.com/@eyohat223" aria-label="YouTube">
-              <FaYoutube />
-            </a>
-            <a href="#" aria-label="Instagram">
-              <FaInstagram />
-            </a>
-            <a href="#" aria-label="LinkedIn">
-              <FaLinkedinIn />
-            </a>
-          </div>
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.2, duration: 0.5 }}
+          >
+            <h2 className="text-3xl font-semibold text-yellow-600 dark:text-yellow-400">
+              Tech Vision
+            </h2>
+          </motion.div>
+          <motion.div
+            className="flex space-x-4 text-red-600 dark:text-red-400"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.6 }}
+          >
+            {[
+              { href: "https://t.me/+QoSDOH2wTlZlNGZk", label: "Telegram", icon: <FaTelegram /> },
+              { href: "https://www.youtube.com/@eyohat223", label: "YouTube", icon: <FaYoutube /> },
+              { href: "#", label: "Instagram", icon: <FaInstagram /> },
+              { href: "#", label: "LinkedIn", icon: <FaLinkedinIn /> },
+            ].map((social, index) => (
+              <motion.a
+                key={index}
+                href={social.href}
+                aria-label={social.label}
+                variants={socialIconVariants}
+                whileHover="hover"
+                initial="rest"
+                className="cursor-pointer"
+              >
+                {social.icon}
+              </motion.a>
+            ))}
+          </motion.div>
         </div>
 
         {/* Links */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8 text-gray-700 dark:text-gray-300 text-sm">
-          <div className="space-y-2">
-            <a href="#" className="hover:underline">Home</a><br />
-            <a href="/about-us" className="hover:underline">About us</a><br />
-            <a href="#" className="hover:underline">Programs</a><br />
-            <a href="#" className="hover:underline">Methodology</a><br />
-          </div>
-          <div className="space-y-2">
-            <a href="#" className="hover:underline">Campuses</a><br />
-            <a href="#" className="hover:underline">Application</a><br />
-            <a href="#" className="hover:underline">Blog</a><br />
-            <a href="#" className="hover:underline">Press</a><br />
-          </div>
-          <div className="space-y-2">
-            <a href="#" className="hover:underline">Open a School</a><br />
-            <a href="#" className="hover:underline">Hire our Students</a><br />
-            <a href="#" className="hover:underline">Careers</a><br />
-            <a href="#" className="hover:underline">Tech Vision, Inc.</a><br />
-          </div>
-        </div>
+        <motion.div
+          className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8 text-gray-700 dark:text-gray-300 text-sm"
+          initial="initial"
+          animate="animate"
+        >
+          {[
+            ["Home", "/", "About Us", "/about-us", "Contact Us", "/contact-us", "Methodology", "#"],
+            ["Campuses", "#", "Application", "#", "Blog", "#", "Press", "#"],
+            ["Open a School", "#", "Hire our Students", "#", "Careers", "#", "Tech Vision, Inc.", "#"],
+          ].map((column, index) => (
+            <motion.div key={index} className="space-y-2" variants={linkVariants}>
+              {column.map((text, idx) =>
+                idx % 2 === 0 ? (
+                  <a key={idx} href={column[idx + 1]} className="hover:underline block">
+                    {text}
+                  </a>
+                ) : null
+              )}
+            </motion.div>
+          ))}
+        </motion.div>
 
         {/* Bottom Section */}
-        <div className="mt-8 flex flex-col md:flex-row items-center justify-between text-gray-500 dark:text-gray-400 text-xs">
+        <motion.div
+          className="mt-8 flex flex-col md:flex-row items-center justify-between text-gray-500 dark:text-gray-400 text-xs"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.6, duration: 0.6 }}
+        >
           <p>© 2024 TV All rights reserved.</p>
           <div className="flex space-x-4 mt-4 md:mt-0">
-            <a href="/terms-of-use" className="hover:underline">Terms of Use</a>
-            <a href="/privacy-policy" className="hover:underline">Privacy Policy</a>
+            <a href="/terms-of-use" className="hover:underline">
+              Terms of Use
+            </a>
+            <a href="/privacy-policy" className="hover:underline">
+              Privacy Policy
+            </a>
           </div>
-        </div>
+        </motion.div>
       </div>
-    </footer>
+    </motion.footer>
   );
 }

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 921.02 178.3">
+  <defs>
+    <style>
+      .cls-1 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-2 {
+        letter-spacing: -.01em;
+      }
+
+      .cls-3 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-4 {
+        letter-spacing: -.03em;
+      }
+
+      .cls-5 {
+        stroke-width: 0px;
+      }
+
+      .cls-5, .cls-6 {
+        fill: #00d38d;
+      }
+
+      .cls-7 {
+        letter-spacing: 0em;
+      }
+
+      .cls-8 {
+        letter-spacing: -.12em;
+      }
+
+      .cls-9 {
+        letter-spacing: -.03em;
+      }
+
+      .cls-6 {
+        font-family: Roboto-Regular, Roboto;
+        font-size: 143.03px;
+      }
+
+      .cls-10 {
+        letter-spacing: -.01em;
+      }
+
+      .cls-11 {
+        letter-spacing: -.01em;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <text class="cls-6" transform="translate(212.65 139.54)"><tspan class="cls-8" x="0" y="0">T</tspan><tspan class="cls-2" x="68.61" y="0">e</tspan><tspan class="cls-10" x="142.34" y="0">c</tspan><tspan x="215.06" y="0">h </tspan><tspan class="cls-11" x="329.25" y="0">V</tspan><tspan class="cls-4" x="418.69" y="0">i</tspan><tspan class="cls-9" x="449.42" y="0">s</tspan><tspan class="cls-3" x="519.48" y="0">i</tspan><tspan class="cls-1" x="550.69" y="0">o</tspan><tspan class="cls-7" x="629.44" y="0">n</tspan></text>
+      <path class="cls-5" d="m151.12,69v69.87c0,6.76-5.48,12.24-12.24,12.24h-41.07c-3.13,0-5.68-2.54-5.68-5.68v-71.91h9.57c15.96,0,28.79-13.16,28.37-29.12H21.8v.09c-.42,15.91,12.36,29.04,28.28,29.04h9.46s29.85,0,29.85,0c-13.65,0-21.67,8.8-26.29,20.69-2.44,6.29-3.56,13.03-3.56,19.78v29.62c0,3.69-3.46,6.39-7.04,5.52C22.36,141.74,0,114.54,0,82.12V9.57C0,4.29,4.29,0,9.57,0h72.54c38.11,0,69,30.89,69,69Z"/>
+    </g>
+  </g>
+</svg>

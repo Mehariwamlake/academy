@@ -22,7 +22,6 @@ const Topbar = () => {
   };
 
   const topRoutes = [
-    
     { label: "Learning", path: "/learning/dashboard" },
   ];
 
@@ -41,10 +40,12 @@ const Topbar = () => {
   };
 
   return (
-    <div className="flex justify-between items-center p-4">
+    <div
+      className={`flex justify-between items-center p-4 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 dark:from-gray-900 dark:via-gray-800 dark:to-gray-700`}
+    >
       {/* Logo */}
       <Link href="/">
-        <Image src="/logo.png" height={50} width={120} alt="logo" />
+        <Image src="/logo.png" height={80} width={160} alt="logo" />
       </Link>
 
       {/* Search Bar (Hidden on smaller screens) */}

@@ -8,21 +8,30 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import Image from "next/image";
+import Link from "next/link";
 
 interface CourseCardProps {
+  id: string;
   image: string;
-  teacher: string;
-  rank: string;
-  description: string;
-  hours?: number;
-  lessons?: number;
+  subtitle: string;
+  title: string;
+
+  instructor: string;
+
+
+  price: number;
+
+  updatedAt: Date;
+
 }
 
-const Home_CourseCard = ({ image, teacher, rank, description, hours, lessons }: CourseCardProps) => {
+
+const Home_CourseCard = ({ image, price, id, title,subtitle }: CourseCardProps) => {
   return (
+    <Link href={`/courses/${id}/overview`}>
     <Dialog>
-      <div className="overflow-hidden rounded-2xl border group cursor-pointer w-[400px]">
-        <div className="w-[400px] h-[260px] overflow-hidden">
+      <div className="overflow-hidden rounded-2xl border group cursor-pointer w-[375px]">
+        <div className="w-[375px] h-[260px] overflow-hidden">
           <Image
             height={540}
             width={960}
@@ -32,10 +41,10 @@ const Home_CourseCard = ({ image, teacher, rank, description, hours, lessons }: 
           />
         </div>
         <div className="p-4 bg-accent/50">
-          <h1 className="font-semibold text-xl">{teacher}</h1>
-          <h2 className="text-sm text-foreground/90">{rank}</h2>
+          <h1 className="font-semibold text-xl">{title}</h1>
+          <h2 className="text-sm text-foreground/90">21</h2>
           <p className="text-sm text-muted-foreground mt-1 font-light">
-            {description}
+            {subtitle}
           </p>
           <div className="flex mt-4 gap-2 items-center">
             <DialogTrigger asChild>
@@ -47,26 +56,27 @@ const Home_CourseCard = ({ image, teacher, rank, description, hours, lessons }: 
                 <FaPlay className="text-xl xl:text-[12px]" />
               </Button>
             </DialogTrigger>
-            <Button
-              variant="secondary"
-              size={"default"}
+            <Link
+              href={`/courses/${id}/overview`}
+              
               className="rounded-xl hover:bg-accent/50 hover:text-muted-foreground"
             >
               View Course
-            </Button>
+            </Link>
             <p className="text-muted-foreground font-light text-sm">
-              {lessons} Lessons
+              12 Lessons
             </p>
-            <p className="text-muted-foreground font-light text-sm">{hours} hrs.</p>
+            <p className="text-muted-foreground font-light text-sm">{price} birr</p>
           </div>
         </div>
       </div>
       <DialogContent className="p-0 max-w-none h-[80vh] w-[80vw] overflow-hidden">
         <DialogHeader>
           <iframe
+          
             width="560"
             height="315"
-            src="https://www.youtube-nocookie.com/embed/bNyUyrR0PHo?si=nyO0n0GUNuHKQdz0"
+            src="https://www.youtube.com/watch?v=CwnrLa_qMfE"
             title="YouTube video player"
             frameBorder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -76,6 +86,7 @@ const Home_CourseCard = ({ image, teacher, rank, description, hours, lessons }: 
         </DialogHeader>
       </DialogContent>
     </Dialog>
+    </Link>
   );
 };
 

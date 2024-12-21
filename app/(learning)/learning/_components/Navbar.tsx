@@ -6,7 +6,7 @@ const Navbar = () => {
   return (
     <div className="p-6 h-full flex items-center md:bg-background bg-secondary">
       <MobileSidebar />
-      <SearchInput className="w-full md:max-w-[500px] max-w-none" />
+      <SearchInput className="ml-52 w-full md:max-w-[500px] max-w-none" />
       <NavbarRoutes />
     </div>
   );

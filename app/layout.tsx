@@ -7,6 +7,10 @@ import ToasterProvider from "@/components/providers/ToasterProvider";
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { ThemeProvider } from "next-themes";
+// Make sure to add these imports in your main file (e.g., _app.tsx or index.tsx)
+import 'primereact/resources/themes/lara-light-indigo/theme.css'; // PrimeReact theme CSS
+import 'primereact/resources/primereact.min.css'; // PrimeReact core CSS
+import 'primeicons/primeicons.css'; // PrimeIcons CSS
 
 const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {

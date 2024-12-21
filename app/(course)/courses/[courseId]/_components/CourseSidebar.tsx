@@ -32,7 +32,7 @@ const CourseSidebar = async ({ course, progressCount }: CourseSidebarProps) => {
   });
 
   return (
-    <div className="mt-16 w-full h-full flex flex-col gap-y-4 overflow-y-auto bg-secondary m-4 rounded-3xl border">
+    <div className="w-full h-full flex flex-col gap-y-4 overflow-y-auto bg-secondary m-4 rounded-3xl border">
       <div className="p-6 pb-2">
       
         <h1
@@ -64,7 +64,7 @@ const CourseSidebar = async ({ course, progressCount }: CourseSidebarProps) => {
           </>
         )}
       </div>
-      <div className="flex flex-col w-full pb-6 gap-2 w-full">
+      <div className="flex flex-col w-full pb-6 gap-2 ">
       <Link
             href={`/courses/${course.id}/overview`}
             className={`pl-6 pb-3 gap-2`}

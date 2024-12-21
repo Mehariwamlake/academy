@@ -1,8 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     images: {
+      
       remotePatterns: [
         { hostname: 'utfs.io'},
+        { hostname: 'images.pexels.com'},
         
         {
           protocol: 'https',
@@ -22,6 +24,20 @@ const nextConfig = {
           port: '',
           pathname: '/*',
         },
+        {
+          protocol: 'https',
+          hostname: 'plus.unsplash.com',
+          port: '',
+          pathname: '/*',
+        },
+        {
+          protocol: 'https',
+          hostname: 'images.pexels.com',
+          port: '',
+          pathname: '/*',
+        },
+        
+      
       ]
     }
   };

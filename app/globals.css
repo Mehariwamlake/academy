@@ -95,3 +95,16 @@ body,
 }
 
 @import "@uploadthing/react/styles.css";
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .p-splitter {
+      flex-direction: column !important; /* Stack the panels vertically */
+      height: auto !important; /* Let the height adjust to content */
+  }
+
+  .p-splitter-panel {
+      width: 100% !important; /* Ensure panels take full width */
+      height: auto !important; /* Allow flexibility for height */
+  }
+}
