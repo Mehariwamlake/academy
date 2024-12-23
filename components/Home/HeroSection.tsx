@@ -29,7 +29,7 @@ export default function ClientComponent({}) {
       animate={{ y: "0%" }}
       transition={{ duration: 1 }}
     >
-      <div className="h-full flex flex-col-reverse lg:flex-row px-4 sm:px-6 md:px-8 lg:px-16 xl:px-24 gap-6">
+      <div className="h-full flex flex-col-reverse lg:flex-row px-4 sm:px-6 md:px-8 lg:px-16 xl:px-24 gap-6 ">
         {/* TEXT CONTAINER */}
         <div className="w-full lg:w-3/4 xl:w-3/4 flex flex-col gap-6 md:gap-8 justify-center text-center lg:text-left">
           <motion.h1
@@ -41,7 +41,7 @@ export default function ClientComponent({}) {
             The Coding Bootcamp
           </motion.h1>
           <motion.h2
-            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-[#231f20]"
+            className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-[#231f20] dark:text-[#F2F0EF]"
             initial={{ opacity: 0, x: 100 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7, delay: 0.4 }}
@@ -54,16 +54,9 @@ export default function ClientComponent({}) {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.6 }}
           >
-            We have helped hundreds of graduates build new careers and futures.
+            Learn web development basics like HTML, CSS, and JavaScript. Discover courses to become an expert in programming and software engineering.
           </motion.p>
-          <motion.p
-            className="text-base md:text-lg lg:text-xl leading-relaxed"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-          >
-            Build your first website and get ready for the next step.
-          </motion.p>
+          
           <motion.ul
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -76,7 +69,7 @@ export default function ClientComponent({}) {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.2 }}
-                className="flex items-start gap-2 sm:gap-4 p-2 sm:p-4 rounded-lg dark:bg-gray-800 shadow-sm hover:shadow-md transition-shadow"
+                className="flex items-start gap-2 sm:gap-4 p-2 sm:p-4 rounded-lg  shadow-sm hover:shadow-md transition-shadow"
               >
                 <span className="text-lg sm:text-2xl">{item.icon}</span>
                 <span className="leading-relaxed">{item.text}</span>

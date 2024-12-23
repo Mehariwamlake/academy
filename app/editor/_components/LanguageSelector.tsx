@@ -29,7 +29,7 @@ const LanguageSelector = ({ language, onselect }: LanguageSelectorProps) => {
           onClick={toggleMenu}
           style={{
             padding: "8px 12px",
-            backgroundColor: "#1A202C",
+            backgroundColor: "#00d38d",
             color: "#FFF",
             border: "1px solid #4A5568",
             borderRadius: "4px",

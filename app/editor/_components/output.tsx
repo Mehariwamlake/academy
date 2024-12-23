@@ -41,7 +41,7 @@ const Output: React.FC<OutputProps> = ({ editorRef, language }) => {
         style={{
           marginBottom: "16px",
           padding: "8px 16px",
-          backgroundColor: "green",
+          backgroundColor: "#00d38d",
           color: "white",
           border: "none",
           borderRadius: "4px",
@@ -52,7 +52,7 @@ const Output: React.FC<OutputProps> = ({ editorRef, language }) => {
       </button>
       <div
         style={{
-          height: "70vh",
+          height: "55vh",
           padding: "8px",
           color: isError ? "red" : "black",
           border: `1px solid ${isError ? "red" : "#333"}`,

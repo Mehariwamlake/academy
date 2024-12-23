@@ -61,7 +61,7 @@ export default function FaqList() {
         <CategoryButton
           text="Do I have to know how to code before I apply?"
           icon={<FaHeart className="text-2xl" />}
-          description="The short answer is “no”. ... but it’s always a good sign if somebody has made some strides towards learning the craft on their own. A lot of our students start teaching themselves online and decide to take the next steps with our program. What we really care about is your natural aptitude because when we have the right raw materials, we can make a great programmer."
+          description="The short answer is “no”. ... but it is always a good sign if somebody has made some strides towards learning the craft on their own. A lot of our students start teaching themselves online and decide to take the next steps with our program. What we really care about is your natural aptitude because when we have the right raw materials, we can make a great programmer."
         />
         <CategoryButton
           text="Do I need to provide my own computer?"
@@ -74,14 +74,14 @@ export default function FaqList() {
           description="For online 1000 birr per month, for in-person 1500 birr per month. Scholarships are available."
         />
         <CategoryButton
-          text="If I don’t get accepted, can I reapply?"
+          text="If I do not get accepted, can I reapply?"
           icon={<FaRedo className="text-2xl" />}
           description="Yes, you may apply again."
         />
         <CategoryButton
           text="How quickly will I know if I have been accepted to the program?"
           icon={<FaRedo className="text-2xl" />}
-          description="You’ll be notified in 7-10 business days whether or not you’ve been accepted."
+          description="You will be notified in 7-10 business days whether or not you have been accepted."
         />
       </motion.div>
     </div>

@@ -7,8 +7,8 @@ import { Banner } from "@/components/ui/banner";
 import Preview from "@/components/Preview";
 import CourseEnrollButton from "./_components/CourseEnrollButton";
 import CourseProgressButton from "./_components/CourseProgressButton";
-import CodeEditor from "./editor/_components/codeEditor";
 import Chatbot from "@/components/Chatbot/chatbot";
+import CodeEditor from "@/app/editor/_components/codeEditor";
 
 interface ChapterProps {
   params: {
@@ -38,7 +38,7 @@ const Page = async ({ params }: ChapterProps) => {
   const completeOnEnd = !!purchase && !userprogress?.isCompleted;
 
   return (
-    <div className="h-full w-full md:container overflow-auto">
+    <div className="h-full w-full md:container overflow-auto md:mt-20">
       {userprogress?.isCompleted && (
         <Banner label="You already completed this chapter" variant="success" />
       )}

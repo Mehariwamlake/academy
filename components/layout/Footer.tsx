@@ -77,8 +77,8 @@ export default function Footer() {
           >
             {[
               { href: "https://t.me/+QoSDOH2wTlZlNGZk", label: "Telegram", icon: <FaTelegram /> },
-              { href: "https://www.youtube.com/@eyohat223", label: "YouTube", icon: <FaYoutube /> },
-              { href: "#", label: "Instagram", icon: <FaInstagram /> },
+              { href: "https://www.youtube.com/@Techvision9772", label: "YouTube", icon: <FaYoutube /> },
+              { href: "https://www.instagram.com/techvision9772/", label: "Instagram", icon: <FaInstagram /> },
               { href: "#", label: "LinkedIn", icon: <FaLinkedinIn /> },
             ].map((social, index) => (
               <motion.a

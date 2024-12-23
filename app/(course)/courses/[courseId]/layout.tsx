@@ -57,21 +57,21 @@ const CourseDetailsLayout = async ({
   };
 
   return (
-    
-    <div className="h-full flex flex-col">
-      <div className="h-[80px]  w-full z-50 md:fixed">
+
+    <div className="">
+      <div className="md:fixed md:top-0 md:w-full ">
         <Navbar />
       </div>
-      <div className="h-[80px] lg:pl-[350px] inset-y-0 w-full z-50">
+
+      <div className="w-full z-50">
         <CourseNavbar course={courseWithChapters} progressCount={progressCount} />
       </div>
-
-      <div className="hidden lg:flex h-full w-[300px] inset-y-0 z-50 fixed top-16 left-0">
+      <div className="hidden lg:flex h-full w-[350px] inset-y-0 z-50 fixed top-11 left-0">
         <CourseSidebar course={courseWithChapters} progressCount={progressCount} />
       </div>
-      <div className="lg:pl-[300px] h-fit">{children}</div>
+      <main className="lg:pl-[350px] h-full">{children}</main>
     </div>
-    
+
   );
 };
 

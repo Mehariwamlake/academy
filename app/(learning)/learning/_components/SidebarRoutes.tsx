@@ -7,8 +7,14 @@ import { MdOutlineLeaderboard } from "react-icons/md";
 import { PiStudent } from "react-icons/pi";
 import { cn } from "@/lib/utils";
 import { BiShoppingBag } from "react-icons/bi";
+import { BiHome } from "react-icons/bi";
 
 const guestRoutes = [
+  {
+    icon: BiHome,
+    label: "Home",
+    href: "/"
+  },
   {
     icon: PiStudent,
     label: "Dashboard",

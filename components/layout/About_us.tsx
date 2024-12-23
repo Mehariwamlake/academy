@@ -14,7 +14,7 @@ export default function AboutUsComponent() {
   };
 
   return (
-    <div className="bg-gray-50 py-12 px-6 lg:px-16">
+    <div className="bg-gray-50 dark:bg-gray-900 py-12 px-6 lg:px-16 text-gray-900 dark:text-gray-100">
       {/* Header Section */}
       <motion.section
         className="text-center mb-12"
@@ -24,8 +24,10 @@ export default function AboutUsComponent() {
         variants={fadeIn}
         transition={{ duration: 0.8 }}
       >
-        <h1 className="text-4xl font-bold text-gray-800 mb-4">About Us</h1>
-        <p className="text-gray-600 max-w-2xl mx-auto">
+        <h1 className="text-4xl font-bold text-gray-800 dark:text-gray-100 mb-4">
+          About Us
+        </h1>
+        <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
           Welcome to our e-learning platform, where we are committed to empowering aspiring software engineers with the knowledge and skills they need to succeed. Our mission is to bridge the gap between education and industry needs.
         </p>
       </motion.section>
@@ -39,8 +41,10 @@ export default function AboutUsComponent() {
         variants={fadeIn}
         transition={{ duration: 0.8, delay: 0.2 }}
       >
-        <h2 className="text-3xl font-semibold text-gray-800 mb-4">Our Mission</h2>
-        <p className="text-gray-600">
+        <h2 className="text-3xl font-semibold text-gray-800 dark:text-gray-100 mb-4">
+          Our Mission
+        </h2>
+        <p className="text-gray-600 dark:text-gray-300">
           Our mission is to make high-quality software engineering education accessible to everyone, regardless of background or location. We believe in a practical, hands-on approach to learning that prepares our students for real-world challenges.
         </p>
       </motion.section>
@@ -54,8 +58,10 @@ export default function AboutUsComponent() {
         variants={fadeIn}
         transition={{ duration: 0.8, delay: 0.4 }}
       >
-        <h2 className="text-3xl font-semibold text-gray-800 mb-4">Our Values</h2>
-        <ul className="list-disc list-inside text-gray-600 space-y-2">
+        <h2 className="text-3xl font-semibold text-gray-800 dark:text-gray-100 mb-4">
+          Our Values
+        </h2>
+        <ul className="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-2">
           <motion.li whileHover={{ scale: 1.05 }}>
             <strong>Innovation:</strong> We strive to continuously improve and innovate in the field of education.
           </motion.li>
@@ -80,8 +86,10 @@ export default function AboutUsComponent() {
         variants={fadeIn}
         transition={{ duration: 0.8, delay: 0.6 }}
       >
-        <h2 className="text-3xl font-semibold text-gray-800 mb-4">Meet the Team</h2>
-        <p className="text-gray-600 mb-8">
+        <h2 className="text-3xl font-semibold text-gray-800 dark:text-gray-100 mb-4">
+          Meet the Team
+        </h2>
+        <p className="text-gray-600 dark:text-gray-300 mb-8">
           Our team is made up of passionate educators, software engineers, and industry experts who are dedicated to delivering the best learning experience.
         </p>
 
@@ -107,13 +115,15 @@ interface TeamMemberProps {
 function TeamMember({ name, role, image, hoverEffect }: TeamMemberProps) {
   return (
     <motion.div
-      className="text-center bg-white shadow-lg rounded-lg p-4"
+      className="text-center bg-white dark:bg-gray-800 shadow-lg rounded-lg p-4"
       variants={hoverEffect}
       whileHover="hover"
     >
       <Image src={image} alt={name} width={100} height={100} className="rounded-full mx-auto mb-4" />
-      <h3 className="text-lg font-semibold text-gray-800">{name}</h3>
-      <p className="text-gray-500">{role}</p>
+      <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">
+        {name}
+      </h3>
+      <p className="text-gray-500 dark:text-gray-400">{role}</p>
     </motion.div>
   );
 }

@@ -28,7 +28,7 @@ export default async function Home() {
 
   return (
     <>
-      <div className="flex flex-col bg-[#F2F0EF] dark:from-gray-900 dark:via-gray-800 dark:to-gray-700">
+      <div className="flex flex-col bg-[#F2F0EF] dark:bg-gray-900 dark:from-gray-900 dark:via-gray-800 dark:to-gray-700">
         <div className="pt-20">
           <Hero/>
         </div>

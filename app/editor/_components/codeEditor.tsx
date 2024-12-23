@@ -38,7 +38,7 @@ const CodeEditor: React.FC = () => {
 
 
                 {/* Code Editor and Output */}
-                <div className="w-full">
+                <div className="w-full ">
                     {/* PrimeReact Splitter */}
                     <Splitter
                         style={{ height: '75vh' }} // Define the height of the splitter container
@@ -46,8 +46,8 @@ const CodeEditor: React.FC = () => {
                         className="p-splitter"
                     >
                         {/* Code Editor Panel */}
-                        <SplitterPanel className="flex align-items-center justify-content-center" size={75}>
-                            <div className="w-full md:w-11/12">
+                        <SplitterPanel className="flex align-items-center justify-content-center bg-[#F2F0EF] dark:bg-gray-900" size={75}>
+                            <div className="w-full md:w-11/12 bg-[#F2F0EF] dark:bg-gray-900">
                                 <div className="mb-4 md:mb-0">
                                     <LanguageSelector language={language} onselect={setLanguage} />
                                 </div>
@@ -71,8 +71,8 @@ const CodeEditor: React.FC = () => {
                         </SplitterPanel>
 
                         {/* Output Panel */}
-                        <SplitterPanel className="flex align-items-center justify-content-center" size={25}>
-                            <div className="w-full">
+                        <SplitterPanel className="flex align-items-center justify-content-center bg-[#F2F0EF] dark:bg-gray-900" size={25}>
+                            <div className="w-full bg-[#F2F0EF] dark:bg-gray-900">
                                 <Output language={language} editorRef={editorRef} />
                             </div>
                         </SplitterPanel>

@@ -106,7 +106,7 @@ const ContactPage = () => {
             id="user_message"
             name="user_message"
             rows={6}
-            className="w-full bg-gray-50 dark:bg-gray-800 border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            className="w-full bg-gray-50 dark:bg-gray-800 border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#00d38d]"
             placeholder="Write your message here..."
           />
 
@@ -117,7 +117,7 @@ const ContactPage = () => {
             id="user_email"
             name="user_email"
             type="email"
-            className="w-full bg-gray-50 dark:bg-gray-800 border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            className="w-full bg-gray-50 dark:bg-gray-800 border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#00d38d]"
             placeholder="Enter your email address"
           />
           {emailError && (
@@ -128,7 +128,7 @@ const ContactPage = () => {
 
           <button
             type="submit"
-            className="w-full bg-purple-600 text-white font-semibold py-3 rounded-lg hover:bg-purple-700 transition duration-300"
+            className="w-full bg-[#00d38d] text-white font-semibold py-3 rounded-lg hover:bg-green transition duration-300"
           >
             Send Message
           </button>
