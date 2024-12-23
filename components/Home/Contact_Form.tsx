@@ -6,15 +6,30 @@ import emailjs from "@emailjs/browser";
 const ContactPage = () => {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState(false);
+  const [emailError, setEmailError] = useState(false); // New state for email validation
   const text = "Say Hello";
 
   const form = useRef<HTMLFormElement>(null);
   const template = process.env.NEXT_PUBLIC_TEMPLATE_ID || "";
 
-  const sendEmail = (e: { preventDefault: () => void }) => {
+  // Email Validation Function
+  const validateEmail = (email: string): boolean => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  };
+
+  const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(false);
     setSuccess(false);
+
+    const emailInput = form.current?.elements.namedItem("user_email") as HTMLInputElement;
+
+    if (!validateEmail(emailInput.value)) {
+      setEmailError(true); // Set email validation error
+      return;
+    }
+    setEmailError(false); // Clear email validation error
 
     emailjs
       .sendForm("service_bg1i3hs", template, form.current!, "blXx3o1nsRGktMsZ9")
@@ -36,9 +51,9 @@ const ContactPage = () => {
       animate={{ y: "0%" }}
       transition={{ duration: 1 }}
     >
-      <div className="h-full flex flex-col lg:flex-row px-4 sm:px-8 md:px-12 lg:px-20 xl:px-48">
+      <div className="min-h-screen flex flex-col lg:flex-row px-4 sm:px-8 md:px-12 lg:px-20 xl:px-48">
         {/* TEXT CONTAINER */}
-        <div className="h-1/2 lg:h-full lg:w-1/2 flex items-center justify-center text-6xl">
+        <div className="lg:w-1/2 flex items-center justify-center text-4xl sm:text-5xl lg:text-6xl font-bold text-center lg:text-left text-gray-800 dark:text-gray-200">
           <div>
             {text.split("").map((letter, index) => (
               <motion.span
@@ -69,37 +84,64 @@ const ContactPage = () => {
             </motion.span>
           </div>
         </div>
+
         {/* FORM CONTAINER */}
         <form
           onSubmit={sendEmail}
           ref={form}
-          className="h-1/2 lg:h-full lg:w-1/2 bg-red-50 dark:bg-gray-800 rounded-xl text-xl flex flex-col gap-8 justify-center p-24"
+          className="lg:w-1/2 bg-white dark:bg-gray-900 rounded-xl shadow-lg p-8 md:p-12 flex flex-col gap-6"
         >
-          <span className="dark:text-white">Dear Mehariw,</span>
+          <h2 className="text-2xl font-semibold text-gray-800 dark:text-gray-200 text-center">
+            Contact Me
+          </h2>
+          <p className="text-gray-600 dark:text-gray-400 text-center">
+            I’d love to hear from you! Please fill out the form below and I’ll
+            get back to you as soon as possible.
+          </p>
+
+          <label htmlFor="user_message" className="text-gray-700 dark:text-gray-300">
+            Your Message
+          </label>
           <textarea
-            rows={6}
-            className="bg-transparent border-b-2 border-b-black outline-none resize-none"
+            id="user_message"
             name="user_message"
+            rows={6}
+            className="w-full bg-gray-50 dark:bg-gray-800 border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            placeholder="Write your message here..."
           />
-          <span>My Email address is:</span>
+
+          <label htmlFor="user_email" className="text-gray-700 dark:text-gray-300">
+            Your Email
+          </label>
           <input
+            id="user_email"
             name="user_email"
-            type="text"
-            className="bg-transparent border-b-2 border-b-black outline-none"
+            type="email"
+            className="w-full bg-gray-50 dark:bg-gray-800 border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            placeholder="Enter your email address"
           />
-          <span>Regards</span>
-          <button className="bg-purple-200 rounded font-semibold text-gray-600 p-4">
-            Send
+          {emailError && (
+            <p className="text-red-600 text-sm mt-1">
+              Please enter a valid email address.
+            </p>
+          )}
+
+          <button
+            type="submit"
+            className="w-full bg-purple-600 text-white font-semibold py-3 rounded-lg hover:bg-purple-700 transition duration-300"
+          >
+            Send Message
           </button>
+
           {success && (
-            <span className="text-green-600 font-semibold">
+            <p className="text-green-600 text-center mt-4">
               Your message has been sent successfully!
-            </span>
+            </p>
           )}
           {error && (
-            <span className="text-red-600 font-semibold">
-              Something went wrong!
-            </span>
+            <p className="text-red-600 text-center mt-4">
+              Something went wrong. Please try again.
+            </p>
           )}
         </form>
       </div>

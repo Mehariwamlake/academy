@@ -26,8 +26,8 @@ const guestRoutes = [
   },
   {
     icon: BiShoppingBag,
-    label: "Shop",
-    href: "/learning/shop"
+    label: "Workspaces",
+    href: "/learning/workspaces"
   },
 ]
 const teacherRoutes = [

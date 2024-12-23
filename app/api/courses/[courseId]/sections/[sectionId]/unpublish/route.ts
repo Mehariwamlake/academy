@@ -2,7 +2,7 @@ import { db } from "@/lib/db";
 import { auth } from "@clerk/nextjs/server";
 import { NextRequest, NextResponse } from "next/server";
 
-export const POST = async (
+export const PATCH = async (
   req: NextRequest,
   { params }: { params: { courseId: string; sectionId: string } }
 ) => {

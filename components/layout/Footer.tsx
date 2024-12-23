@@ -1,6 +1,8 @@
 'use client';
 import { FaInstagram, FaLinkedinIn, FaTelegram, FaYoutube } from "react-icons/fa";
 import { motion } from "framer-motion";
+import Image from 'next/image';
+import Link from "next/link";
 
 export default function Footer() {
   const socialIconVariants = {
@@ -24,20 +26,51 @@ export default function Footer() {
       animate={{ opacity: 1 }}
       transition={{ duration: 1 }}
     >
-      <div className="max-w-6xl mx-auto px-6 lg:px-8">
+      <div className="max-w-full mx-auto px-6 lg:px-20 md:px-10">
         {/* Logo and Social Icons */}
-        <div className="flex flex-col md:flex-row md:justify-between items-center md:items-start space-y-6 md:space-y-0">
+        <div className="flex flex-col md:flex-row md:gap-48 lg:gap-72 xl:gap-80 items-center md:items-start space-y-6 md:space-y-0">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2, duration: 0.5 }}
           >
-            <h2 className="text-3xl font-semibold text-yellow-600 dark:text-yellow-400">
-              Tech Vision
-            </h2>
+            <Link href="/">
+            
+              <Image src="/logo.png" width={300} height={150} alt="Logo" />
+           
+            </Link>
+            
           </motion.div>
-          <motion.div
-            className="flex space-x-4 text-red-600 dark:text-red-400"
+
+          
+          {/* Links */}
+        <motion.div
+          className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8 text-gray-700 dark:text-gray-300 text-sm 2xl:text-lg "
+          initial="initial"
+          animate="animate"
+        >
+          {[
+            ["Home", "/", "About Us", "/about-us", "Contact Us", "/contact-us", "Methodology", "#"],
+            ["Campuses", "#", "Application", "#", "Blog", "#", "Press", "#"],
+            ["Open a Learing platform", "#", "Hire our Students", "#", "Careers", "#", "Tech Vision, Inc.", "#"],
+          ].map((column, index) => (
+            <motion.div key={index} className="space-y-2" variants={linkVariants}>
+              {column.map((text, idx) =>
+                idx % 2 === 0 ? (
+                  <a key={idx} href={column[idx + 1]} className="hover:underline block">
+                    {text}
+                  </a>
+                ) : null
+              )}
+            </motion.div>
+          ))}
+        </motion.div>
+          
+          
+        </div>
+
+        <motion.div
+            className="flex space-x-4 text-[#00d38d] text-2xl"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.6 }}
@@ -58,33 +91,14 @@ export default function Footer() {
                 className="cursor-pointer"
               >
                 {social.icon}
+              
               </motion.a>
             ))}
+            
           </motion.div>
-        </div>
-
-        {/* Links */}
-        <motion.div
-          className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-8 text-gray-700 dark:text-gray-300 text-sm"
-          initial="initial"
-          animate="animate"
-        >
-          {[
-            ["Home", "/", "About Us", "/about-us", "Contact Us", "/contact-us", "Methodology", "#"],
-            ["Campuses", "#", "Application", "#", "Blog", "#", "Press", "#"],
-            ["Open a School", "#", "Hire our Students", "#", "Careers", "#", "Tech Vision, Inc.", "#"],
-          ].map((column, index) => (
-            <motion.div key={index} className="space-y-2" variants={linkVariants}>
-              {column.map((text, idx) =>
-                idx % 2 === 0 ? (
-                  <a key={idx} href={column[idx + 1]} className="hover:underline block">
-                    {text}
-                  </a>
-                ) : null
-              )}
-            </motion.div>
-          ))}
-        </motion.div>
+          <h1 className="text-gray-500 dark:text-white text-sm mt-4 2xl:text-lg">
+            Follow us for the latest updates and insights around Tech Vision.
+          </h1>
 
         {/* Bottom Section */}
         <motion.div
@@ -93,8 +107,10 @@ export default function Footer() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 0.6 }}
         >
-          <p>© 2024 TV All rights reserved.</p>
-          <div className="flex space-x-4 mt-4 md:mt-0">
+          <p className="text-base">
+            © 2024 TV All rights reserved.
+          </p>
+          <div className="flex space-x-4 mt-4 md:mt-0 text-base">
             <a href="/terms-of-use" className="hover:underline">
               Terms of Use
             </a>

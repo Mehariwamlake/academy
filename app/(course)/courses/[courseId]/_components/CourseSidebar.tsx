@@ -32,9 +32,9 @@ const CourseSidebar = async ({ course, progressCount }: CourseSidebarProps) => {
   });
 
   return (
-    <div className="w-full h-full flex flex-col gap-y-4 overflow-y-auto bg-secondary m-4 rounded-3xl border">
+    <div className="w-full h-full flex flex-col gap-y-4 overflow-y-auto bg-secondary m-4 rounded-3xl border ">
+      {/* Adding space for the top bar with lg:mt-[100px] */}
       <div className="p-6 pb-2">
-      
         <h1
           className={cn(
             "font-semibold",
@@ -42,14 +42,13 @@ const CourseSidebar = async ({ course, progressCount }: CourseSidebarProps) => {
             course.title.length <= 20 && "text-xl"
           )}
         >
-          
           {course.title}
         </h1>
         {purchase && (
           <>
             <div className="mt-2 rounded-full bg-primary/10">
               <div
-                className={`h-[4px] w-${progressCount} bg-primary rounded-full`}
+                className={`h-[4px] bg-primary rounded-full`}
                 style={{ width: `${progressCount}%` }}
               ></div>
             </div>
@@ -65,12 +64,12 @@ const CourseSidebar = async ({ course, progressCount }: CourseSidebarProps) => {
         )}
       </div>
       <div className="flex flex-col w-full pb-6 gap-2 ">
-      <Link
-            href={`/courses/${course.id}/overview`}
-            className={`pl-6 pb-3 gap-2`}
-          >
-            Overview
-          </Link>
+        <Link
+          href={`/courses/${course.id}/overview`}
+          className={`pl-6 pb-3 gap-2`}
+        >
+          Overview
+        </Link>
         {course.chapters.map((chapter) => (
           <CourseSidebarItem
             key={chapter.id}

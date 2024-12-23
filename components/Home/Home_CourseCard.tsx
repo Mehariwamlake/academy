@@ -30,7 +30,7 @@ const Home_CourseCard = ({ image, price, id, title,subtitle }: CourseCardProps) 
   return (
     <Link href={`/courses/${id}/overview`}>
     <Dialog>
-      <div className="overflow-hidden rounded-2xl border group cursor-pointer w-[375px]">
+      <div className="overflow-hidden rounded-2xl border group cursor-pointer w-[375px] bg-[#00d38d]">
         <div className="w-[375px] h-[260px] overflow-hidden">
           <Image
             height={540}
