@@ -108,3 +108,32 @@ body,
       height: auto !important; /* Allow flexibility for height */
   }
 }
+
+.markdown-preview pre {
+  background-color: #2d3748; /* Dark background for code blocks */
+  color: #e2e8f0; /* Light text color for better contrast */
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+}
+
+.markdown-preview pre code {
+  background-color: transparent; /* Ensures code inside pre stays transparent */
+  color: inherit; /* Inherits text color */
+}
+
+.markdown-preview pre.dark {
+  background-color: #1a202c; /* Even darker background for dark mode */
+}
+
+.markdown-preview code {
+  background-color: #edf2f7; /* Light background for inline code */
+  color: #2d3748; /* Dark text color */
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.3rem;
+}
+
+.dark .markdown-preview code {
+  background-color: #2d3748; /* Dark background for inline code */
+  color: #e2e8f0; /* Light text color */
+}

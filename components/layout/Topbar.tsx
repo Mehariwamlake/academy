@@ -1,6 +1,6 @@
 "use client";
 
-import { UserButton, useAuth } from "@clerk/nextjs";
+import { useAuth } from "@clerk/nextjs";
 import { Menu } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -100,9 +100,7 @@ const Topbar = () => {
                 Get Started
               </Button>
             </Link>
-            <div className="hidden sm:flex">
-              <UserButton afterSignOutUrl="/sign-in"/>
-            </div>
+            
             
           </>
         ) : (

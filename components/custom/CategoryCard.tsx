@@ -25,7 +25,7 @@ const CategoryCard = ({ title, icon, description }: CategoryCardProps) => {
           onClick={toggleDescription}
           className="text-sm text-[#00d38d] hover:text-[#00b07a] focus:outline-none"
         >
-          {isDescriptionVisible ? "Hide Details" : "Show Details"}
+          {isDescriptionVisible ? "Hide" : "Show"}
         </button>
       </div>
       {isDescriptionVisible && (

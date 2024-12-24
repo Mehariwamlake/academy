@@ -13,7 +13,6 @@ const Preview = ({ value }: PreviewProps) => {
   const [activeSection, setActiveSection] = useState<string | null>(null);
 
   useEffect(() => {
-    // Parse Markdown into sections based on H1 (#) headings
     const parseSections = () => {
       const lines = value.split("\n");
       const parsedSections: { id: string; title: string; content: string }[] = [];
@@ -22,11 +21,9 @@ const Preview = ({ value }: PreviewProps) => {
       lines.forEach((line) => {
         const headingMatch = line.match(/^#\s+(.*)/); // Match H1 headings only
         if (headingMatch) {
-          // Push the current section to the list if it exists
           if (currentSection.title) {
             parsedSections.push(currentSection);
           }
-          // Start a new section
           const id = headingMatch[1].toLowerCase().replace(/\s+/g, "-");
           currentSection = { id, title: headingMatch[1], content: "" };
         } else {
@@ -34,7 +31,6 @@ const Preview = ({ value }: PreviewProps) => {
         }
       });
 
-      // Add the last section
       if (currentSection.title) {
         parsedSections.push(currentSection);
       }
@@ -59,8 +55,10 @@ const Preview = ({ value }: PreviewProps) => {
             key={section.id}
             onClick={() => setActiveSection(section.id === activeSection ? null : section.id)}
             className={`cursor-pointer hover:underline whitespace-nowrap ${
-              section.id === activeSection ? "font-bold text-blue-600" : ""
+              section.id === activeSection ? "font-bold text-[#00d38d]" : ""
             }`}
+            aria-controls={section.id}
+            aria-expanded={section.id === activeSection}
           >
             {section.title}
           </button>
@@ -80,9 +78,23 @@ const Preview = ({ value }: PreviewProps) => {
             className={`p-4 border-b border-gray-300 dark:border-gray-600 ${
               activeSection === section.id || activeSection === null ? "block" : "hidden"
             }`}
+            id={section.id}
           >
-            <h2 className="text-xl font-bold mb-2">{section.title}</h2>
-            <MarkdownPreview source={section.content.trim()} />
+            <h2 className="text-xl font-bold mb-2 text-gray-800 dark:text-gray-200">{section.title}</h2>
+            {/* MarkdownPreview with dark mode styling */}
+            <div
+              data-color-mode="dark"
+              className="markdown-preview bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 rounded-lg p-4"
+            >
+              <MarkdownPreview
+                source={section.content.trim()}
+                style={{
+                  backgroundColor: "transparent",
+                  color: "inherit",
+                }}
+                className="markdown-code-block"
+              />
+            </div>
           </motion.div>
         ))}
       </div>

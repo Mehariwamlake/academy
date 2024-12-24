@@ -6,6 +6,7 @@ import dynamic from 'next/dynamic';
 import Home_CoursesList from "@/components/Home/Home_CourseList";
 import Skill_gain from "@/components/Home/skill_gain";
 import LearingPlatform from "@/components/Home/learing-platform";
+import JoinOver from "@/components/Home/Join-over";
 const FaqList = dynamic(() => import('@/components/Home/faq'), { ssr: false });
 
 export default async function Home() {
@@ -41,6 +42,7 @@ export default async function Home() {
         <LearingPlatform />
 
         <FaqList />
+        <JoinOver />
       </div>
     </>
   );

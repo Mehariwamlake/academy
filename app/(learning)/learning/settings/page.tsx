@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { isTeacher } from "@/lib/teacher";
-import { SignOutButton, useAuth } from "@clerk/nextjs";
+import { SignOutButton, useAuth, UserButton } from "@clerk/nextjs";
 import { useTheme } from "next-themes";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -44,12 +44,18 @@ function Page() {
             </div>
           </div>
         )}
+         <h1 className="text-xl">Edit user profile</h1>
+          <div className="flex pt-4 gap-4 items-center flex-wrap">
+            
+            <UserButton afterSignOutUrl="/sign-in"/>
+          </div>
         <div className="py-4">
           <h3 className="text-lg font-medium">Appearance</h3>
           <p className="text-sm text-muted-foreground">
             Customize the appearance of the app. Automatically switch between
             day and night themes.
           </p>
+         
           <div className="flex pt-4 gap-4 items-center flex-wrap">
             <button
               disabled={theme === "light"}
@@ -103,7 +109,7 @@ function Page() {
               disabled={theme === "system"}
               onClick={() => setTheme("system")}
             >
-              <div className="items-center rounded-md border-2 border-muted bg-popover p-1 hover:bg-accent hover:text-accent-foreground h-full !h-[148px] w-[168px] text-3xl font-bold cursor-pointer flex items-center justify-center">
+              <div className=" rounded-md border-2 border-muted bg-popover p-1 hover:bg-accent hover:text-accent-foreground w-[168px] text-3xl font-bold cursor-pointer flex items-center justify-center">
                 ?
               </div>
               <span className="block w-full p-2 text-center font-normal">
