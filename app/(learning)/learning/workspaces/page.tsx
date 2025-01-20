@@ -1,13 +1,18 @@
 import React from 'react'
+import EditorPanel from './_components/EditorPanel'
+import OutputPanel from './_components/OutputPanel'
 
 function page() {
   return (
-    <div className='min-h-[calc(100vh-80px)] md:min-h-screen flex items-center justify-center flex-col'>
-      <h1 className='font-bold text-2xl md:text-3xl lg:text-4xl xl:text-5xl text-muted-foreground'>
-        workspace
-      </h1>
-      <p className='text-muted-foreground md:text-lg mt-2'>workspace system in development...</p>
-      
+    <div className="min-h-screen">
+      <div className="max-w-[1800px] mx-auto p-4">
+        
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <EditorPanel />
+          <OutputPanel />
+        </div>
+      </div>
     </div>
   )
 }
