@@ -2,7 +2,7 @@ import React from 'react'
 import EditorPanel from './_components/EditorPanel'
 import OutputPanel from './_components/OutputPanel'
 
-function page() {
+function WorkSpacePage() {
   return (
     <div className="min-h-screen">
       <div className="max-w-[1800px] mx-auto p-4">
@@ -17,4 +17,4 @@ function page() {
   )
 }
 
-export default page
+export default WorkSpacePage
