@@ -8,6 +8,7 @@ export const streamTokenProvider = async () => {
  
   
   const user = await currentUser();
+  console.log(user)
   if (!user) throw new Error("User not authenticated");
 
   const streamClient = new StreamClient(

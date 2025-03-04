@@ -45,23 +45,23 @@ export default defineSchema({
     .index("by_snippet_id", ["snippetId"])
     .index("by_user_id_and_snippet_id", ["userId", "snippetId"]),
   
-    interviews: defineTable({
-      title: v.string(),
-      description: v.optional(v.string()),
-      startTime: v.number(),
-      endTime: v.optional(v.number()),
-      status: v.string(),
-      streamCallId: v.string(),
-      candidateId: v.string(),
-      interviewerIds: v.array(v.string()),
-    })
-      .index("by_candidate_id", ["candidateId"])
-      .index("by_stream_call_id", ["streamCallId"]),
-  
-    comments: defineTable({
-      content: v.string(),
-      rating: v.number(),
-      interviewerId: v.string(),
-      interviewId: v.id("interviews"),
-    }).index("by_interview_id", ["interviewId"]),
+  interviews: defineTable({
+    title: v.string(),
+    description: v.optional(v.string()),
+    startTime: v.number(),
+    endTime: v.optional(v.number()),
+    status: v.string(),
+    streamCallId: v.string(),
+    candidateId: v.string(),
+    interviewerIds: v.array(v.string()),
+  })
+    .index("by_candidate_id", ["candidateId"])
+    .index("by_stream_call_id", ["streamCallId"]),
+
+  comments: defineTable({
+    content: v.string(),
+    rating: v.number(),
+    interviewerId: v.string(),
+    interviewId: v.id("interviews"),
+  }).index("by_interview_id", ["interviewId"]),
 });
