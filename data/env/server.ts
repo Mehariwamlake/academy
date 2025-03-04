@@ -16,7 +16,7 @@ export const env = createEnv({
         CHAPA_SECRET_KEY: z.string().min(1),
         STRIPE_WEBHOOK_SECRET: z.string().min(1),
         STREAM_SECRET_KEY: z.string().min(1),
-        CONVEX_DEPLOYMENT: z.string().min(1),
+        CONVEX_DEPLOY_KEY: z.string().min(1),
        
         
      
