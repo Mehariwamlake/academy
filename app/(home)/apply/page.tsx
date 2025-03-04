@@ -1,4 +1,4 @@
-import ApplyPage from '@/components/Home/Application_Form'
+import ApplyPage from '@/features/home/components/Application_Form'
 import React from 'react'
 
 function Apply() {

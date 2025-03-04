@@ -1,49 +1,60 @@
-import { db } from "@/lib/db";
-import getCoursesByCategory from "../actions/getCourses";
-import Hero from "@/components/Home/HeroSection";
-import SlidesPerView from "@/components/Home/slide_events";
-import dynamic from 'next/dynamic';
-import Home_CoursesList from "@/components/Home/Home_CourseList";
-import Skill_gain from "@/components/Home/skill_gain";
-import LearingPlatform from "@/components/Home/learing-platform";
-import JoinOver from "@/components/Home/Join-over";
-const FaqList = dynamic(() => import('@/components/Home/faq'), { ssr: false });
+import Hero from "@/features/home/components/HeroSection";
+import SlidesPerView from "@/features/home/components/slide_events";
+import Skill_gain from "@/features/home/components/skill_gain";
+import JoinOver from "@/features/home/components/Join-over";
+import FaqList from "@/features/home/components/faq";
+
+import { db } from "@/drizzle/db"
+import { ProductTable } from "@/drizzle/schema"
+import { ProductCard } from "@/features/products/components/ProductCard"
+
+import { wherePublicProducts } from "@/features/products/permissions/products"
+import { asc } from "drizzle-orm"
+
+
 
 export default async function Home() {
   // Fetch categories and courses concurrently
-  const [courses] = await Promise.all([
-    db.category.findMany({
-      orderBy: { name: "asc" },
-      
-      include: {
-        subCategories: {
-          orderBy: { name: "asc" },
-          include: { courses: true },  // Include courses inside subCategories
-        },
-      },
-    }),
-    getCoursesByCategory(null),
-  ]);
-
-
+  const products = await getPublicProducts()
 
   return (
     <>
       <div className="flex flex-col bg-[#F2F0EF] dark:bg-gray-900 dark:from-gray-900 dark:via-gray-800 dark:to-gray-700">
         <div className="pt-20">
-          <Hero/>
+         
+          <Hero />
         </div>
 
         <SlidesPerView />
         <Skill_gain />
 
         {/* Pass the courses data to LetestCourse */}
-        <Home_CoursesList courses={courses} />
-        <LearingPlatform />
+        <div className="container my-6">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4">
+            {products.map(product => (
+              <ProductCard priceInDollars={0} key={product.id} {...product} />
+            ))}
+          </div>
+        </div>
 
         <FaqList />
         <JoinOver />
       </div>
     </>
   );
+}
+async function getPublicProducts() {
+
+
+  return db.query.ProductTable.findMany({
+    columns: {
+      id: true,
+      name: true,
+      description: true,
+
+      imageUrl: true,
+    },
+    where: wherePublicProducts,
+    orderBy: asc(ProductTable.name),
+  })
 }

@@ -10,7 +10,7 @@ interface PreviewProps {
 
 const Preview = ({ value }: PreviewProps) => {
   const [sections, setSections] = useState<{ id: string; title: string; content: string }[]>([]);
-  const [activeSection, setActiveSection] = useState<string | null>(null);
+  const [activeSection] = useState<string | null>(null);
 
   useEffect(() => {
     const parseSections = () => {
@@ -24,8 +24,8 @@ const Preview = ({ value }: PreviewProps) => {
           if (currentSection.title) {
             parsedSections.push(currentSection);
           }
-          const id = headingMatch[1].toLowerCase().replace(/\s+/g, "-");
-          currentSection = { id, title: headingMatch[1], content: "" };
+          const id = headingMatch ? headingMatch[1]?.toLowerCase().replace(/\s+/g, "-") : "";
+          currentSection = { id: id || "", title: headingMatch[1] ?? "", content: "" };
         } else {
           currentSection.content += `${line}\n`;
         }
@@ -48,22 +48,7 @@ const Preview = ({ value }: PreviewProps) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
     >
-      {/* Navigation Links */}
-      <div className="flex space-x-4 mb-6 overflow-x-auto text-sm font-medium text-gray-800 dark:text-gray-200">
-        {sections.map((section) => (
-          <button
-            key={section.id}
-            onClick={() => setActiveSection(section.id === activeSection ? null : section.id)}
-            className={`cursor-pointer hover:underline whitespace-nowrap ${
-              section.id === activeSection ? "font-bold text-[#00d38d]" : ""
-            }`}
-            aria-controls={section.id}
-            aria-expanded={section.id === activeSection}
-          >
-            {section.title}
-          </button>
-        ))}
-      </div>
+      
 
       {/* Render Sections */}
       <div className="space-y-8">

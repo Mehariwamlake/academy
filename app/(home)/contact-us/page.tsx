@@ -1,4 +1,4 @@
-import ContactPage from '@/components/Home/Contact_Form'
+import ContactPage from '@/features/home/components/contact-us/Contact_Form'
 import React from 'react'
 
 function Contact_Form() {

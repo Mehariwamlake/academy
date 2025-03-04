@@ -6,6 +6,7 @@ export const syncUser = mutation({
     userId: v.string(),
     email: v.string(),
     name: v.string(),
+    image: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     const existingUser = await ctx.db
@@ -13,17 +14,28 @@ export const syncUser = mutation({
       .filter((q) => q.eq(q.field("userId"), args.userId))
       .first();
 
-    if (!existingUser) {
-      await ctx.db.insert("users", {
+    if (existingUser) return;
+      return  await ctx.db.insert("users", {
+        ...args,
         userId: args.userId,
         email: args.email,
         name: args.name,
         isPro: false,
+        role: "candidate"
       });
-    }
+    
   },
 });
+export const getUsers = query({
+  handler: async (ctx) => {
+    const identity = await ctx.auth.getUserIdentity();
+    if (!identity) throw new Error("User is not authenticated");
 
+    const users = await ctx.db.query("users").collect();
+
+    return users;
+  },
+});
 export const getUser = query({
   args: { userId: v.string() },
 

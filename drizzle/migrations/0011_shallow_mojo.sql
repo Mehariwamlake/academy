@@ -1,0 +1,1 @@
+ALTER TYPE "public"."interstedProgram" RENAME TO "intersted_Program";

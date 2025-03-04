@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "noUncheckedIndexedAccess": true,
     "allowSyntheticDefaultImports": true,
     "lib": [
       "dom",
@@ -33,10 +34,10 @@
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
-    ".next/types/**/*.ts",
-    "app/api/courses/[courseId]/checkout/r.ts",
-    "lib/jwks.js"
-  ],
+    ".next/types/**/*.ts"
+    
+   
+, "next.config.js"  ],
   "exclude": [
     "node_modules"
   ]

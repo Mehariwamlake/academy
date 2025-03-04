@@ -1,4 +1,4 @@
-import HeaderProfileBtn from "@/app/(learning)/learning/workspaces/_components/HeaderProfileBtn";
+import HeaderProfileBtn from "@/features/workspace/components/HeaderProfileBtn";
 import { SignedOut } from "@clerk/nextjs";
 import { Blocks, Code2, Sparkles } from "lucide-react";
 import Link from "next/link";

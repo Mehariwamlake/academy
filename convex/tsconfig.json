@@ -20,6 +20,6 @@
     "isolatedModules": true,
     "noEmit": true
   },
-  "include": ["./**/*"],
+  "include": ["./**/*", "../features/workspace/db/codeExecutions.ts", "../features/interview/db/interviews.ts", "../features/interview/db/comments.ts", "../features/interview/db/snippets.ts"],
   "exclude": ["./_generated"]
 }

@@ -1,0 +1,18 @@
+{
+    "Home": {
+        "_comment": "Home page translations",
+        "welcom1": "ኮዲንግ ቡት ካምፕ",
+        "welcom2": "ስኬታማ ለመሆን",
+        "time": "የሙሉ ጊዜ ወይም የትርፍ ሰዓት",
+        "place": "በመስመር ላይ ወይም በካምፓስ",
+        "experience": "ከዜሮ ልምድ እስከ ሥራ ዝግጁነት"
+    },
+    "about": {
+        "_comment": "About page translations",
+        "welcom1": "ኮዲንግ ቡት ካምፕ",
+        "welcom2": "ስኬታማ ለመሆን",
+        "time": "የሙሉ ጊዜ ወይም የትርፍ ሰዓት",
+        "place": "በመስመር ላይ ወይም በካምፓስ",
+        "experience": "ከዜሮ ልምድ እስከ ሥራ ዝግጁነት"
+    }
+}

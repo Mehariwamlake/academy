@@ -4,13 +4,12 @@ import { useAuth } from "@clerk/nextjs";
 import { Menu } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const Topbar = () => {
   const { isSignedIn } = useAuth();
-  const pathName = usePathname();
+
 
 
 
@@ -21,10 +20,7 @@ const Topbar = () => {
     { label: "Scholarship", path: "/scholarship" },
   ];
 
-  const sidebarRoutes = [
-    { label: "Courses", path: "/instructor/courses" },
-    { label: "Performance", path: "/instructor/performance" },
-  ];
+ 
 
   return (
     <div className="flex justify-between items-center p-4 bg-[#F2F0EF] dark:bg-gray-900">
@@ -74,20 +70,7 @@ const Topbar = () => {
                 ))}
               </div>
 
-              {/* Sidebar Routes */}
-              {pathName.startsWith("/instructor") && (
-                <div className="flex flex-col gap-4 mt-4 border-t pt-4 border-gray-300 dark:border-gray-600">
-                  {sidebarRoutes.map((route) => (
-                    <Link
-                      href={route.path}
-                      key={route.path}
-                      className="text-lg font-medium hover:text-[#00d38d] dark:hover:text-[#FDAB04]"
-                    >
-                      {route.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
+             
             </SheetContent>
           </Sheet>
         </div>
@@ -95,7 +78,7 @@ const Topbar = () => {
         {/* Auth Button */}
         {isSignedIn ? (
           <>
-            <Link href="/learning/dashboard">
+            <Link href="/courses">
               <Button className="text-sm rounded-full md:h-11 md:px-8">
                 Get Started
               </Button>

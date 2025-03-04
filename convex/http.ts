@@ -2,7 +2,7 @@ import { httpRouter } from "convex/server";
 import { httpAction } from "./_generated/server";
 import { Webhook } from "svix";
 import { WebhookEvent } from "@clerk/nextjs/server";
-import { api, internal } from "./_generated/api";
+import { api } from "./_generated/api";
 const http = httpRouter();
 
 http.route({
@@ -44,9 +44,10 @@ http.route({
       const eventType = evt.type;
       if (eventType === "user.created") {
         // save the user to convex db
-        const { id, email_addresses, first_name, last_name } = evt.data;
+        const { id, email_addresses, first_name, last_name, image_url } = evt.data;
   
-        const email = email_addresses[0].email_address;
+        const email = email_addresses?.[0]?.email_address ?? "";
+
         const name = `${first_name || ""} ${last_name || ""}`.trim();
   
         try {
@@ -54,6 +55,7 @@ http.route({
             userId: id,
             email,
             name,
+            image: image_url,
           });
         } catch (error) {
           console.log("Error creating user:", error);

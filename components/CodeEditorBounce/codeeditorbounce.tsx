@@ -1,8 +1,8 @@
 "use client";
-import LanguageSelector from '@/app/(learning)/learning/workspaces/_components/LanguageSelector';
-import RunButton from '@/app/(learning)/learning/workspaces/_components/RunButton';
-import ThemeSelector from '@/app/(learning)/learning/workspaces/_components/ThemeSelector';
-import WorkSpacePage from '@/app/(learning)/learning/workspaces/page';
+import LanguageSelector from '@/features/workspace/components/LanguageSelector';
+import RunButton from '@/features/workspace/components/RunButton';
+import ThemeSelector from '@/features/workspace/components/ThemeSelector';
+import WorkSpacePage from '@/app/(learning)/workspaces/page';
 import clsx from 'clsx';
 import React, { useState } from 'react'
 import { Terminal } from "lucide-react";

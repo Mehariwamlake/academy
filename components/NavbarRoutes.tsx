@@ -2,7 +2,7 @@ import { auth, clerkClient } from "@clerk/nextjs/server";
 import NavbarRoutesClient from "./NavbarRoutesClient";
 import { redirect } from "next/navigation";
 import Image from "next/image";
-import { Star } from "lucide-react";
+
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import Link from "next/link";
 import LogOutButton from "./LogOutButton";
-import { isTeacher } from "@/lib/teacher";
+import { canCreateCourses } from "@/features/courses/permissions/courses";
 
 const NavbarRoutes = async () => {
   const { userId } = auth();
@@ -19,16 +19,13 @@ const NavbarRoutes = async () => {
     return redirect("/");
   }
   const user = await clerkClient.users.getUser(userId);
-  const xp: string = (user.publicMetadata.xp as string) || "0";
+  
 
   return (
     <div className="flex gap-x-2 ml-auto items-center justify-end w-full">
       <NavbarRoutesClient />
       <div className="flex items-center justify-center bg-secondary rounded-full py-2 px-2 pl-4">
-        <div className="flex items-center gap-1 pr-2 text-lg">
-          <Star className="text-primary w-6 h-6 fill-primary" />
-          {xp}
-        </div>
+        
         <div className="border-l border-border/50 flex items-center gap-2 pl-2">
           {user.hasImage ? (
             <DropdownMenu>
@@ -46,7 +43,7 @@ const NavbarRoutes = async () => {
                   <Link href={"/learning/settings"}>Settings</Link>
                 </DropdownMenuItem>
 
-                {isTeacher(userId) && (
+                {canCreateCourses({ role: user?.publicMetadata?.role }) && (
                   <DropdownMenuItem asChild>
                     <Link href="/instructor/courses" className="w-full pr-5">
                       Teacher Dashboard

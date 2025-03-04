@@ -1,0 +1,1 @@
+ALTER TABLE "scholarships" RENAME COLUMN "Email" TO "email";
