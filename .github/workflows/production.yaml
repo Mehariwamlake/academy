@@ -20,6 +20,8 @@ jobs:
               run: npm install --global vercel
 
             - name: Generate convex Client
+              env: 
+                CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
               run: npx convex dev 
 
             - name: Generate drizzle Client

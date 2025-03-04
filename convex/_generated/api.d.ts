@@ -13,11 +13,7 @@ import type {
   FilterApi,
   FunctionReference,
 } from "convex/server";
-import type * as codeExecutions from "../../features/workspace/db/codeExecutions.js";
-import type * as comments from "../../features/interview/db/comments.js";
 import type * as http from "../http.js";
-import type * as interviews from "../../features/interview/db/interviews.js";
-import type * as snippets from "../../features/interview/db/snippets.js";
 import type * as users from "../users.js";
 
 /**
@@ -29,11 +25,7 @@ import type * as users from "../users.js";
  * ```
  */
 declare const fullApi: ApiFromModules<{
-  codeExecutions: typeof codeExecutions;
-  comments: typeof comments;
   http: typeof http;
-  interviews: typeof interviews;
-  snippets: typeof snippets;
   users: typeof users;
 }>;
 export declare const api: FilterApi<
