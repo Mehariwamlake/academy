@@ -20,13 +20,11 @@ jobs:
               run: npm install --global vercel
 
             - name: Generate convex Client
-              run: npx convex dev 
+              run: npx convex deploy 
 
             - name: Generate drizzle Client
               run: npx drizzle-kit generate 
             
-            - name: Generate drizzle Client
-              run: drizzle-kit generate 
 
             - name: Pull Vercel Environment Information
               run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
