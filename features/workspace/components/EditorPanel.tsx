@@ -9,7 +9,6 @@ import { RotateCcwIcon, ShareIcon, TypeIcon } from "lucide-react";
 import { useClerk } from "@clerk/nextjs";
 import { EditorPanelSkeleton } from "./EditorPanelSkeleton";
 import useMounted from "@/hooks/useMounted";
-import monaco from "monaco-editor";
 import ShareSnippetDialog from "./ShareSnippetDialog";
 
 
