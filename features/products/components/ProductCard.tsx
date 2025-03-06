@@ -9,7 +9,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { formatPrice } from "@/lib/formats"
-import { getUserCoupon } from "@/lib/userCountryHeader"
+
 import Image from "next/image"
 import Link from "next/link"
 import { Suspense } from "react"
@@ -53,8 +53,8 @@ export function ProductCard({
 }
 
 async function Price({ price }: { price: number }) {
-  const coupon = await getUserCoupon()
-  if (price === 0 || coupon == null) {
+  
+  if (price === 0 ) {
     return formatPrice(price)
   }
 
@@ -63,7 +63,7 @@ async function Price({ price }: { price: number }) {
       <div className="line-through text-xs opacity-50">
         {formatPrice(price)}
       </div>
-      <div>{formatPrice(price * (1 - coupon.discountPercentage))}</div>
+      <div>{formatPrice(price )}</div>
     </div>
   )
 }

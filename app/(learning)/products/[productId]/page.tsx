@@ -22,7 +22,7 @@ import { wherePublicLessons } from "@/features/lessons/permissions/lessons"
 import { wherePublicProducts } from "@/features/products/permissions/products"
 import { formatPlural, formatPrice } from "@/lib/formats"
 import { sumArray } from "@/lib/sumArray"
-import { getUserCoupon } from "@/lib/userCountryHeader"
+
 import { and, asc, eq } from "drizzle-orm"
 import { VideoIcon } from "lucide-react"
 import Image from "next/image"
@@ -158,8 +158,8 @@ export default async function ProductPage({
 
 
 async function Price({ price }: { price: number }) {
-  const coupon = await getUserCoupon()
-  if (price === 0 || coupon == null) {
+  
+  if (price === 0 ) {
     return <div className="text-xl">{formatPrice(price)}</div>
   }
 
@@ -169,7 +169,7 @@ async function Price({ price }: { price: number }) {
         {formatPrice(price)}
       </div>
       <div className="text-xl">
-        {formatPrice(price * (1 - coupon.discountPercentage))}
+        {formatPrice(price )}
       </div>
     </div>
   )
