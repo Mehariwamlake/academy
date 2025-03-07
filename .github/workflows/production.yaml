@@ -3,7 +3,9 @@ name: Vercel Production Deployment
 env:
     VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
     VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-    POSTGRES_URL: ${{ secrets.POSTGRES_URL }}  
+    POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
+    VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}  # Ensure the token is set up in GitHub secrets
+
 on:
     push:
         branches:
@@ -13,25 +15,34 @@ jobs:
     Deploy-Production:
         runs-on: ubuntu-latest
         steps:
+            - name: Checkout Repository
+              uses: actions/checkout@v3
 
-            - uses: actions/checkout@v3
+            - name: Set up Node.js
+              uses: actions/setup-node@v2
+              with:
+                node-version: '16'
+
+            - name: Install Dependencies
+              run: |
+                npm install
 
             - name: Install Vercel CLI
               run: npm install --global vercel
 
-            - name: Generate drizzle Client
+            - name: Generate Drizzle Client
               env:
-                  POSTGRES_URL: ${{ secrets.POSTGRES_URL }} 
+                POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
               run: npx drizzle-kit generate:pg
 
             - name: Apply Drizzle Migrations
               env:
-                  POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
+                POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
               run: npx drizzle-kit migrate
 
             - name: Pull Vercel Environment Information
               run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
-            
+
             - name: Build Project Artifacts
               run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
 
