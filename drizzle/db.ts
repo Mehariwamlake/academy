@@ -8,7 +8,7 @@ const isLocal = process.env.NODE_ENV !== "production";
 
 // Create PostgreSQL client with correct SSL settings
 const pool = new Pool({
-  connectionString: env.DATABASE_URL,
+  connectionString: env.POSTGRES_URL,
   ssl: isLocal ? false : { rejectUnauthorized: false }, // Disable SSL locally
 });
 

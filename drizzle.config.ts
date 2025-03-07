@@ -7,7 +7,7 @@ export default {
   strict: true,
   verbose: true,
   dbCredentials: {
-    DATABASE_URL: env.DATABASE_URL,
+    POSTGRES_URL: env.POSTGRES_URL,
     ssl: false,
     
   },
