@@ -3,18 +3,18 @@ import { z } from "zod"
 export const env = createEnv({
     server: {
         POSTGRES_URL: z.string(),
-        CLERK_WEBHOOK: z.string().min(1),
         CLERK_SECRET_KEY: z.string().min(1),
+        CLERK_WEBHOOK: z.string().min(1),
         TEST_IP_ADDRESS: z.string().min(1).optional(),
         CHAPA_SECRET_KEY: z.string().min(1),
         STRIPE_WEBHOOK_SECRET: z.string().min(1),
         STREAM_SECRET_KEY: z.string().min(1),
         CONVEX_DEPLOYMENT: z.string().min(1),
-       
-        
-     
-        
-        
+
+
+
+
+
     },
     experimental__runtimeEnv: process.env,
 })

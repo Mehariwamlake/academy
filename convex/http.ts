@@ -9,7 +9,7 @@ http.route({
     path: "/clerk-webhook",
     method: "POST",
     handler: httpAction(async (ctx, request) => {
-      const webhookSecret = process.env.CLERK_WEBHOOK_SECRET;
+      const webhookSecret = process.env.CLERK_WEBHOOK;
       if (!webhookSecret) {
         throw new Error("Missing CLERK_WEBHOOK_SECRET environment variable");
       }
