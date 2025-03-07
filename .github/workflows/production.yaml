@@ -5,6 +5,12 @@ env:
     VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
     POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
     VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}  # Ensure the token is set up in GitHub secrets
+    CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}      # Add missing environment variable
+    CLERK_WEBHOOK: ${{ secrets.CLERK_WEBHOOK }}            # Add missing environment variable
+    CHAPA_SECRET_KEY: ${{ secrets.CHAPA_SECRET_KEY }}      # Add missing environment variable
+    STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }} # Add missing environment variable
+    STREAM_SECRET_KEY: ${{ secrets.STREAM_SECRET_KEY }}   # Add missing environment variable
+    CONVEX_DEPLOYMENT: ${{ secrets.CONVEX_DEPLOYMENT }} 
 
 on:
     push:
