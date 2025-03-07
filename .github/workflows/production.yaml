@@ -27,7 +27,7 @@ jobs:
             - name: Apply Drizzle Migrations
               env:
                   POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
-              run: npx drizzle-kit push
+              run: npx drizzle-kit migrate:pg
 
             - name: Pull Vercel Environment Information
               run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
