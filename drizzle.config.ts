@@ -7,10 +7,8 @@ export default {
   strict: true,
   verbose: true,
   dbCredentials: {
-    user: env.DB_USER,
-    password: env.DB_PASSWORD,
-    host: env.DB_HOST,
+    DATABASE_URL: env.DATABASE_URL,
     ssl: false,
-    database: env.DB_NAME,
+    
   },
 };

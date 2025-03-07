@@ -2,10 +2,7 @@ import { createEnv } from "@t3-oss/env-nextjs"
 import { z } from "zod"
 export const env = createEnv({
     server: {
-        DB_USER: z.string(),
-        DB_PASSWORD: z.string(),
-        DB_HOST: z.string(),
-        DB_NAME: z.string(),
+        DATABASE_URL: z.string(),
         CLERK_WEBHOOK: z.string().min(1),
         CLERK_SECRET_KEY: z.string().min(1),
         TEST_IP_ADDRESS: z.string().min(1).optional(),
