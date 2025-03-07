@@ -8,7 +8,6 @@
     "start": "next start",
     "lint": "next lint",
     "test": "jest",
-    "vercel-build": "",
     "test:watch": "jest --watch",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
