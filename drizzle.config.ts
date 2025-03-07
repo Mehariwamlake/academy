@@ -1,4 +1,4 @@
-import { env } from "@/data/env/server"; // Make sure path is correct
+
 
 export default {
   schema: "./drizzle/schema.ts",
@@ -7,7 +7,7 @@ export default {
   strict: true,
   verbose: true,
   dbCredentials: {
-    url: env.POSTGRES_URL,  // Use `url` to pass the full connection string
+    url: 'postgres://neondb_owner:npg_yGkfAoMN0dE9@ep-patient-resonance-a5xo7x9r-pooler.us-east-2.aws.neon.tech/neondb?sslmode=require',  
     ssl: { rejectUnauthorized: false },  // Ensure SSL for Neon DB
   },
 };
