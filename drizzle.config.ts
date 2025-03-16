@@ -1,4 +1,6 @@
-
+import { env } from "@/data/env/server";
+import fs from "fs";
+import path from "path";
 
 export default {
   schema: "./drizzle/schema.ts",
@@ -7,8 +9,16 @@ export default {
   strict: true,
   verbose: true,
   dbCredentials: {
-    url: 'postgres://neondb_owner:npg_yGkfAoMN0dE9@ep-patient-resonance-a5xo7x9r-pooler.us-east-2.aws.neon.tech/neondb?sslmode=require',  
-    ssl: { rejectUnauthorized: false },  // Ensure SSL for Neon DB
+    user: env.DB_USER, // Use environment variables
+    password: env.DB_PASSWORD,
+    host: env.DB_HOST,
+    port: parseInt(env.DB_PORT || "5432", 10), // Ensure the port is provided in the environment
+    database: env.DB_NAME,
+    ssl: {
+      rejectUnauthorized: false, // Allow self-signed certificates
+      ca: fs.readFileSync(
+        path.resolve(process.env.DB_CA_CERT_PATH || './ca.pem'), // Path to the CA certificate
+      ).toString(),
+    },
   },
 };
-

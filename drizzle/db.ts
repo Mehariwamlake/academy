@@ -1,15 +1,24 @@
-import { drizzle } from "drizzle-orm/neon-http";
-import { neon } from "@neondatabase/serverless";
-import { env } from "@/data/env/server";
-import * as schema from "./schema";
+import { env } from "@/data/env/server"
+import { drizzle } from "drizzle-orm/node-postgres"
+import * as schema from "./schema"
+import path from "path"
+import fs from "fs";
 
-// Ensure DATABASE_URL is defined
-if (!env.POSTGRES_URL) {
-  throw new Error("DATABASE_URL is missing in environment variables");
-}
+export const db = drizzle({
+  schema,
+  connection: {
+    user: env.DB_USER, // Use environment variables
+    password: env.DB_PASSWORD,
+    host: env.DB_HOST,
+    port: parseInt(env.DB_PORT || "5432", 10), // Ensure the port is provided in the environment
+    database: env.DB_NAME,
+    ssl: {
+      rejectUnauthorized: false, // Allow self-signed certificates
+      ca: fs.readFileSync(
+        path.resolve(process.env.DB_CA_CERT_PATH || './ca.pem'), // Path to the CA certificate
+      ).toString(),
+    },
+}})
 
-// Create a Neon database connection
-const sql = neon(env.POSTGRES_URL);
 
-// Initialize Drizzle
-export const db = drizzle(sql, { schema });
+
