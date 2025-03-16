@@ -15,7 +15,7 @@ export default {
     database: env.DB_NAME,
     ssl: {
       rejectUnauthorized: false, // Allow self-signed certificates
-      ca: process.env.DB_CA_CERT_PATH
+      ca: env.DB_CA_CERT_PATH
     },
   },
 };
