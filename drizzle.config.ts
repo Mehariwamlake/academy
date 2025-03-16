@@ -1,6 +1,5 @@
 import { env } from "@/data/env/server";
-import fs from "fs";
-import path from "path";
+
 
 export default {
   schema: "./drizzle/schema.ts",
@@ -16,9 +15,7 @@ export default {
     database: env.DB_NAME,
     ssl: {
       rejectUnauthorized: false, // Allow self-signed certificates
-      ca: fs.readFileSync(
-        path.resolve(process.env.DB_CA_CERT_PATH || './ca.pem'), // Path to the CA certificate
-      ).toString(),
+      ca: process.env.DB_CA_CERT_PATH
     },
   },
 };
