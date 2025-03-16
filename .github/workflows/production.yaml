@@ -1,16 +1,17 @@
-name: Vercel Production Deployment
+name: Vercel & Convex Production Deployment
 
 env:
     VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
     VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
     POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
-    VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}  # Ensure the token is set up in GitHub secrets
-    CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}      # Add missing environment variable
-    CLERK_WEBHOOK: ${{ secrets.CLERK_WEBHOOK }}            # Add missing environment variable
-    CHAPA_SECRET_KEY: ${{ secrets.CHAPA_SECRET_KEY }}      # Add missing environment variable
-    STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }} # Add missing environment variable
-    STREAM_SECRET_KEY: ${{ secrets.STREAM_SECRET_KEY }}   # Add missing environment variable
-    CONVEX_DEPLOYMENT: ${{ secrets.CONVEX_DEPLOYMENT }} 
+    VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
+    CLERK_WEBHOOK: ${{ secrets.CLERK_WEBHOOK }}
+    CHAPA_SECRET_KEY: ${{ secrets.CHAPA_SECRET_KEY }}
+    STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+    STREAM_SECRET_KEY: ${{ secrets.STREAM_SECRET_KEY }}
+    CONVEX_DEPLOYMENT: ${{ secrets.CONVEX_DEPLOYMENT }}
+    CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}  # Added Convex deploy key
 
 on:
     push:
@@ -30,8 +31,7 @@ jobs:
                 node-version: '20'
 
             - name: Install Dependencies
-              run: |
-                npm install
+              run: npm install
 
             - name: Install Vercel CLI
               run: npm install --global vercel
@@ -43,12 +43,14 @@ jobs:
 
             - name: Pull Vercel Environment Information
               run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
-            
+
             - name: Build Project Artifacts
               run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
-            
+
             - name: Deploy Convex
+              env:
+                CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
               run: npx convex deploy --cmd "npm run build"
 
-            - name: Deploy Project Artifacts
+            - name: Deploy Project Artifacts to Vercel
               run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
