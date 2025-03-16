@@ -1,8 +1,7 @@
 import { env } from "@/data/env/server"
 import { drizzle } from "drizzle-orm/node-postgres"
 import * as schema from "./schema"
-import path from "path"
-import fs from "fs";
+
 
 export const db = drizzle({
   schema,
