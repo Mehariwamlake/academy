@@ -17,6 +17,7 @@ env:
     DB_NAME: ${{ secrets.DB_NAME }}
     DB_HOST: ${{ secrets.DB_HOST }}
     DB_CA_CERT_PATH: ${{ secrets.DB_CA_CERT_PATH }}
+    DB_PORT: ${{ secrets.DB_PORT }}
 on:
     push:
         branches:
