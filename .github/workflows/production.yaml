@@ -11,7 +11,7 @@ env:
     STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
     STREAM_SECRET_KEY: ${{ secrets.STREAM_SECRET_KEY }}
     CONVEX_DEPLOYMENT: ${{ secrets.CONVEX_DEPLOYMENT }}
-    CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+    
     DB_USER: ${{ secrets.DB_USER }}
     DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
     DB_NAME: ${{ secrets.DB_NAME }}
@@ -54,7 +54,7 @@ jobs:
 
             - name: Deploy Convex
               env:
-                CONVEX_DEPLOYMENT: ${{ secrets.CONVEX_DEPLOY_KEY }}
+                CONVEX_DEPLOYMENT: ${{ secrets.CONVEX_DEPLOYMENT }}
               run: npx convex deploy --cmd "npm run build"
 
             - name: Pull Vercel Environment Information

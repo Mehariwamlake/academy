@@ -2,7 +2,7 @@ import { createEnv } from "@t3-oss/env-nextjs"
 import { z } from "zod"
 export const env = createEnv({
     server: {
-        CONVEX_DEPLOY_KEY: z.string(),
+        
         POSTGRES_URL: z.string(),
         CLERK_SECRET_KEY: z.string().min(1),
         CLERK_WEBHOOK: z.string().min(1),
