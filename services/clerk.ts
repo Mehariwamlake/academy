@@ -9,7 +9,7 @@ import { redirect } from "next/navigation"
 const client = await clerkClient
 
 export async function getCurrentUser({ allData = false } = {}) {
-  const { userId, sessionClaims, redirectToSignIn } = await auth()
+  const { userId, sessionClaims, redirectToSignIn } = auth()
 
   if (userId != null && sessionClaims.dbId == null) {
     redirect("/api/clerk/syncUsers")
