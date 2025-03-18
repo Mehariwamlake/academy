@@ -11,8 +11,12 @@ env:
     STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
     STREAM_SECRET_KEY: ${{ secrets.STREAM_SECRET_KEY }}
     CONVEX_DEPLOYMENT: ${{ secrets.CONVEX_DEPLOYMENT }}
-    CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}  # Added Convex deploy key
-
+    CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+    DB_USER: ${{ secrets.DB_USER }}
+    DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+    DB_NAME: ${{ secrets.DB_NAME }}
+    DB_HOST: ${{ secrets.DB_HOST }}
+    DB_CA_CERT_PATH: ${{ secrets.DB_CA_CERT_PATH }}
 on:
     push:
         branches:
