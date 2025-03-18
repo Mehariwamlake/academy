@@ -2,7 +2,7 @@
 export default {
     providers: [
       {
-        domain: "https://clerk.techvision.edu.et",
+        domain: "https://hardy-sawfly-35.clerk.accounts.dev/",
         applicationID: "convex",
       },
     ]
