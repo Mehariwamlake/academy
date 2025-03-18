@@ -38,11 +38,14 @@ jobs:
 
             - name: Debug Environment Variables
               run: env | grep CONVEX
-              
+
             - name: Generate Drizzle Client
               env:
                 POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
               run: npx drizzle-kit generate:pg
+              
+            - name: Update Convex CLI
+              run: npm install -g convex
 
             - name: Deploy Convex
               env:
