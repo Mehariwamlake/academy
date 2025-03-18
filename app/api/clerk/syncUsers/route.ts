@@ -2,16 +2,16 @@ import { insertUser } from "@/features/user/db/users"
 import { syncClerkUserMetadata } from "@/services/clerk"
 import { currentUser } from "@clerk/nextjs/server"
 import { NextResponse } from "next/server"
+import { auth } from "@clerk/nextjs/server";
 
 export async function GET(request: Request) {
-  const user = await currentUser()
+  const { userId } = auth();
+  if (!userId) return new Response("Unauthorized", { status: 401 });
 
-  if (user == null) return new Response("User not found", { status: 500 })
-  if (user.fullName == null) {
-    return new Response("User name missing", { status: 500 })
-  }
-  if (user.primaryEmailAddress?.emailAddress == null) {
-    return new Response("User email missing", { status: 500 })
+  const user = await currentUser(); // fetch full user details
+
+  if (!user?.fullName || !user?.primaryEmailAddress?.emailAddress) {
+    return new Response("User details missing", { status: 400 });
   }
 
   const dbUser = await insertUser({
@@ -20,17 +20,15 @@ export async function GET(request: Request) {
     email: user.primaryEmailAddress.emailAddress,
     imageUrl: user.imageUrl,
     role: user.publicMetadata.role ?? "user",
-  })
+  });
 
   if (dbUser) {
     await syncClerkUserMetadata({
       id: dbUser.id,
       clerkUserId: dbUser.clerkUserId,
       role: dbUser.role,
-    })
+    });
   }
 
-  await new Promise(res => setTimeout(res, 100))
-
-  return NextResponse.redirect(request.headers.get("referer") ?? "/")
+  return NextResponse.redirect(request.headers.get("referer") ?? "/");
 }
