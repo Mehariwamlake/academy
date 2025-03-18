@@ -1,7 +1,14 @@
 import { authMiddleware } from "@clerk/nextjs/server";
 
 export default authMiddleware({
-  publicRoutes: ["/api/webhook", "/api/product", "/api/clerk/syncUsers"],
+  publicRoutes: 
+  ["/",
+  "/sign-in(.*)",
+  "/sign-up(.*)",
+  "/api(.*)",
+  "/courses/:courseId/lessons/:lessonId",
+  "/products(.*)",
+],
 });
 
 export const config = {
