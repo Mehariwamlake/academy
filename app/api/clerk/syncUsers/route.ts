@@ -3,7 +3,7 @@ import { syncClerkUserMetadata } from "@/services/clerk"
 import { currentUser } from "@clerk/nextjs/server"
 import { NextResponse } from "next/server"
 
-export async function GET() {
+export async function GET(request: Request) {
   const user = await currentUser()
 
   if (user == null) return new Response("User not found", { status: 500 })
@@ -32,6 +32,5 @@ export async function GET() {
 
   await new Promise(res => setTimeout(res, 100))
 
-  return NextResponse.json({ message: "User synced successfully" });
-
+  return NextResponse.redirect(request.headers.get("referer") ?? "/courses")
 }
