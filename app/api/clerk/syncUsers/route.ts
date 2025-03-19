@@ -3,7 +3,7 @@ import { syncClerkUserMetadata } from "@/services/clerk"
 import { currentUser } from "@clerk/nextjs/server"
 import { NextResponse } from "next/server"
 
-export async function GET(request: Request) {
+export async function GET() {
   const user = await currentUser()
 
   if (user == null) return new Response("User not found", { status: 500 })

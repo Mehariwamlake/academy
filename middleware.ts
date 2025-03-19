@@ -2,7 +2,11 @@ import { authMiddleware } from "@clerk/nextjs/server";
 
 export default authMiddleware({
   publicRoutes: ["/api/webhook/clerk", "/api/product", "/api/clerk/syncUsers"],
+  afterAuth(auth, req) {
+    console.log("Middleware processing:", req.nextUrl.pathname);
+  }
 });
+
 
 export const config = {
   matcher: [
