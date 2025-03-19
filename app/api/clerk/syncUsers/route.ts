@@ -32,5 +32,6 @@ export async function GET(request: Request) {
 
   await new Promise(res => setTimeout(res, 100))
 
-  return NextResponse.redirect(request.headers.get("referer") ?? "/")
+  return NextResponse.json({ message: "User synced successfully" });
+
 }
