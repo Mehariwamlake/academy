@@ -34,7 +34,7 @@ import { and, countDistinct, eq } from "drizzle-orm"
 
 
 import Link from "next/link"
-import { AwaitedReactNode, JSXElementConstructor, Key, ReactElement, ReactNode, ReactPortal, Suspense } from "react"
+import {Key, Suspense } from "react"
 
 export default function CoursesPage() {
   return (
@@ -72,7 +72,7 @@ async function CourseGrid() {
     )
   }
 
-  return courses.map((course: { id: Key | null | undefined; name: string | number | bigint | boolean | ReactElement<any, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<AwaitedReactNode> | Iterable<ReactNode> | null | undefined; sectionsCount: number; lessonsCount: number; description: string | undefined; lessonsComplete: number }) => (
+  return courses.map((course: { id: Key | null | undefined; name: string ; sectionsCount: number; lessonsCount: number; description: string ; lessonsComplete: number }) => (
     <Card key={course.id} className="overflow-hidden flex flex-col">
       <CardHeader>
         <CardTitle>{course.name}</CardTitle>
