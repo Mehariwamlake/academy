@@ -1,5 +1,3 @@
-export const runtime = "nodejs";
-
 import { insertUser } from "@/features/user/db/users"
 import { syncClerkUserMetadata } from "@/services/clerk"
 import { currentUser } from "@clerk/nextjs/server"
@@ -24,9 +22,15 @@ export async function GET(request: Request) {
     role: user.publicMetadata.role ?? "user",
   })
 
-  await syncClerkUserMetadata(dbUser)
+  if (dbUser) {
+    await syncClerkUserMetadata({
+      id: dbUser.id,
+      clerkUserId: dbUser.clerkUserId,
+      role: dbUser.role,
+    })
+  }
 
   await new Promise(res => setTimeout(res, 100))
 
-  return NextResponse.redirect(request.headers.get("referer") ?? "/")
+  return NextResponse.redirect(request.headers.get("referer") ?? "/courses")
 }
