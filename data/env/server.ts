@@ -18,7 +18,7 @@ export const env = createEnv({
         DB_PORT: z.string().min(1),
         DB_CA_CERT_PATH: z.string().min(1),
         CLERK_WEBHOOK_SECRET: z.string().min(1),
-        CLERK_ENCRYPTION_KEY: z.string().min(1),
+        CLERK_ENCRYPTION_KEY: z.string(),
 
 
 
