@@ -1,22 +1,37 @@
 "use server";
 
-import { currentUser } from "@clerk/nextjs/server";
+import { auth } from "@clerk/nextjs/server";
 import { StreamClient } from "@stream-io/node-sdk";
 
 
 export const streamTokenProvider = async () => {
- 
-  
-  const user = await currentUser();
-  console.log(user)
-  if (!user) throw new Error("User not authenticated");
+  try {
+    const { userId }  = auth();
+    console.log("DEBUG: userId result:", userId);
 
-  const streamClient = new StreamClient(
-    process.env.NEXT_PUBLIC_STREAM_API_KEY!,
-    process.env.STREAM_SECRET_KEY!
-  );
+    if (!userId) throw new Error("User not authenticated");
 
-  const token = streamClient.generateUserToken({ user_id: user.id });
+    if (!process.env.NEXT_PUBLIC_STREAM_API_KEY || !process.env.STREAM_SECRET_KEY) {
+      throw new Error("Stream API keys are missing");
+    }
 
-  return token;
+    console.log("DEBUG: Initializing Stream client...");
+
+    const streamClient = new StreamClient(
+      process.env.NEXT_PUBLIC_STREAM_API_KEY!,
+      process.env.STREAM_SECRET_KEY!
+    );
+
+    console.log("DEBUG: Generating Stream token for user:", userId);
+
+    const token = streamClient.generateUserToken({ user_id: userId });
+
+
+    console.log("DEBUG: Token generated successfully:", token);
+
+    return token;
+  } catch (error) {
+    console.error("Error in streamTokenProvider:", error);
+    throw new Error("Failed to generate Stream token.");
+  }
 };

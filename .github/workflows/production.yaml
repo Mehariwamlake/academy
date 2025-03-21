@@ -19,6 +19,8 @@ env:
     DB_CA_CERT_PATH: ${{ secrets.DB_CA_CERT_PATH }}
     DB_PORT: ${{ secrets.DB_PORT }}
     CLERK_WEBHOOK_SECRET: ${{ secrets.CLERK_WEBHOOK_SECRET }}
+    CLERK_ENCRYPTION_KEY: ${{ secrets.CLERK_ENCRYPTION_KEY }}
+    
 on:
     push:
         branches:
