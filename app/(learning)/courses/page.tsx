@@ -129,12 +129,16 @@ function SkeletonCourseCard() {
 }
 
 async function getUserCourses(userId: string) {
-  const cacheKey = getUserCourseAccessUserTag(userId);
+  const cacheKey = getUserCourseAccessUserTag(userId)
 
-  // Check if we are running on the client-side
+  // Check if we're on the client-side and localStorage is available
   if (typeof window !== 'undefined') {
-    const cachedCourses = localStorage.getItem(cacheKey);
-    if (cachedCourses) return JSON.parse(cachedCourses);
+    try {
+      const cachedCourses = localStorage.getItem(cacheKey)
+      if (cachedCourses) return JSON.parse(cachedCourses)
+    } catch (error) {
+      console.error("Error reading from localStorage:", error)
+    }
   }
 
   // Fetch from DB if not in cache
@@ -165,6 +169,13 @@ async function getUserCourses(userId: string) {
   if (typeof window !== 'undefined' && courses.length > 0) {
     localStorage.setItem(cacheKey, JSON.stringify(courses));
   }
-
+  // Cache courses in localStorage if fetched from DB
+  if (typeof window !== 'undefined' && courses.length > 0) {
+    try {
+      localStorage.setItem(cacheKey, JSON.stringify(courses))
+    } catch (error) {
+      console.error("Error writing to localStorage:", error)
+    }
+  }
   return courses;
 }
