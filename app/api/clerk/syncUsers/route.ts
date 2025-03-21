@@ -22,15 +22,8 @@ export async function GET(request: Request) {
     role: user.publicMetadata.role ?? "user",
   })
 
-  if (dbUser) {
-    await syncClerkUserMetadata({
-      id: dbUser.id,
-      clerkUserId: dbUser.clerkUserId,
-      role: dbUser.role,
-    })
-  }
-
+  await syncClerkUserMetadata(dbUser)
   await new Promise(res => setTimeout(res, 100))
 
-  return NextResponse.redirect(request.headers.get("referer") ?? "/courses")
+  return NextResponse.redirect(request.headers.get("referer") ?? "/")
 }
