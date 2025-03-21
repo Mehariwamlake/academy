@@ -1,17 +1,15 @@
 import { db } from "@/drizzle/db"
 import { UserRole, UserTable } from "@/drizzle/schema"
-import { getUserFromCache, getUserIdTag, setUserCache } from "@/features/user/db/cache"
-
+import { getUserIdTag } from "@/features/user/db/cache"
 import { auth, clerkClient } from "@clerk/nextjs/server"
 import { eq } from "drizzle-orm"
-
+import { cacheTag } from "next/dist/server/use-cache/cache-tag"
 import { redirect } from "next/navigation"
 
-const client = await clerkClient
+const client = await clerkClient()
 
 export async function getCurrentUser({ allData = false } = {}) {
-  const { userId, sessionClaims, redirectToSignIn } = auth()
-  
+  const { userId, sessionClaims, redirectToSignIn } = await auth()
 
   if (userId != null && sessionClaims.dbId == null) {
     redirect("/api/clerk/syncUsers")
@@ -42,23 +40,12 @@ export function syncClerkUserMetadata(user: {
   })
 }
 
-// Fetch user from cache or database
 async function getUser(id: string) {
-  // Check if user is already in the cache
-  const cachedUser = getUserFromCache(id);
-  if (cachedUser) {
-    return cachedUser; // Return cached user
-  }
+  "use cache"
+  cacheTag(getUserIdTag(id))
+  console.log("Called")
 
-  // If not in cache, query the database
-  const user = await db.query.UserTable.findFirst({
+  return db.query.UserTable.findFirst({
     where: eq(UserTable.id, id),
-  });
-
-  // Cache the fetched user for future requests
-  if (user) {
-    setUserCache(id, user);
-  }
-
-  return user;
+  })
 }

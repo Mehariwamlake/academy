@@ -1,18 +1,15 @@
-// @/features/users/db/cache.ts
+import { getGlobalTag, getIdTag } from "@/lib/dataCache"
+import { revalidateTag } from "next/cache"
 
-import { UserTable } from "@/drizzle/schema";
-
-// Simple in-memory cache (this can be replaced with a more robust caching solution)
-const userCache = new Map<string, typeof UserTable.$inferSelect>();
-
-export function getUserIdTag(id: string): string {
-  return `user_${id}`;  // Generates a unique key like "user_123"
+export function getUserGlobalTag() {
+  return getGlobalTag("users")
 }
 
-export function setUserCache(id: string, userData: typeof UserTable.$inferSelect) {
-  userCache.set(getUserIdTag(id), userData);
+export function getUserIdTag(id: string) {
+  return getIdTag("users", id)
 }
 
-export function getUserFromCache(id: string) {
-  return userCache.get(getUserIdTag(id)); // Fetches user from cache
+export function revalidateUserCache(id: string) {
+  revalidateTag(getUserGlobalTag())
+  revalidateTag(getUserIdTag(id))
 }
