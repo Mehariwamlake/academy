@@ -1,4 +1,7 @@
+export const runtime = "nodejs";
+
 import { insertUser } from "@/features/user/db/users"
+import { syncClerkUserMetadata } from "@/services/clerk"
 import { currentUser } from "@clerk/nextjs/server"
 import { NextResponse } from "next/server"
 
@@ -21,7 +24,7 @@ export async function GET(request: Request) {
     role: user.publicMetadata.role ?? "user",
   })
 
-
+  await syncClerkUserMetadata(dbUser)
 
   await new Promise(res => setTimeout(res, 100))
 
