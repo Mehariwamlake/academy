@@ -3,9 +3,9 @@ export const runtime = "nodejs";
 import { insertUser } from "@/features/user/db/users"
 import { syncClerkUserMetadata } from "@/services/clerk"
 import { currentUser } from "@clerk/nextjs/server"
+import { NextResponse } from "next/server"
 
-
-export async function GET() {
+export async function GET(request: Request) {
   const user = await currentUser()
 
   if (user == null) return new Response("User not found", { status: 500 })
@@ -26,8 +26,7 @@ export async function GET() {
 
   await syncClerkUserMetadata(dbUser)
 
-  return new Response(JSON.stringify({ message: "User synced successfully", user: dbUser }), {
-    status: 200,
-    headers: { "Content-Type": "application/json" },
-  });
+  await new Promise(res => setTimeout(res, 100))
+
+  return NextResponse.redirect(request.headers.get("referer") ?? "/")
 }
