@@ -1,5 +1,6 @@
 import { db } from "@/drizzle/db"
 import { UserRole, UserTable } from "@/drizzle/schema"
+import { getUserFromCache, getUserIdTag, setUserCache } from "@/features/user/db/cache"
 
 import { auth, clerkClient } from "@clerk/nextjs/server"
 import { eq } from "drizzle-orm"
@@ -41,10 +42,23 @@ export function syncClerkUserMetadata(user: {
   })
 }
 
+// Fetch user from cache or database
 async function getUser(id: string) {
-  
+  // Check if user is already in the cache
+  const cachedUser = getUserFromCache(id);
+  if (cachedUser) {
+    return cachedUser; // Return cached user
+  }
 
-  return db.query.UserTable.findFirst({
+  // If not in cache, query the database
+  const user = await db.query.UserTable.findFirst({
     where: eq(UserTable.id, id),
-  })
+  });
+
+  // Cache the fetched user for future requests
+  if (user) {
+    setUserCache(id, user);
+  }
+
+  return user;
 }

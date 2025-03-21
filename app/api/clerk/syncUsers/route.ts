@@ -21,7 +21,7 @@ export async function GET(request: Request) {
     imageUrl: user.imageUrl,
     role: user.publicMetadata.role ?? "user",
   })
-
+  
   if (dbUser) {
     await syncClerkUserMetadata({
       id: dbUser.id,
