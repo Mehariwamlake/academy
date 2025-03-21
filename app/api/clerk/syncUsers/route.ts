@@ -26,7 +26,8 @@ export async function GET(request: Request) {
 
   await syncClerkUserMetadata(dbUser)
 
-  await new Promise(res => setTimeout(res, 100))
-
-  return NextResponse.redirect(request.headers.get("referer") ?? "/")
+  return new Response(JSON.stringify({ message: "User synced successfully", user: dbUser }), {
+    status: 200,
+    headers: { "Content-Type": "application/json" },
+  });
 }
