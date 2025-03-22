@@ -1,4 +1,3 @@
-
 import { PageHeader } from "@/components/PageHeader"
 import Preview from "@/components/Preview"
 import {
@@ -23,17 +22,24 @@ import {
   UserCourseAccessTable,
   UserLessonCompleteTable,
 } from "@/drizzle/schema"
-
+import { cacheGet, cacheSet, getUserCourseAccessKey } from "@/features/courses/db/cache"
 import { wherePublicCourseSections } from "@/features/courseSections/permissions/sections"
-
 import { wherePublicLessons } from "@/features/lessons/permissions/lessons"
 import { formatPlural } from "@/lib/formats"
 import { getCurrentUser } from "@/services/clerk"
 import { and, countDistinct, eq } from "drizzle-orm"
-
-
 import Link from "next/link"
 import { Suspense } from "react"
+
+// Types for Course
+type Course = {
+  id: string
+  name: string
+  description: string 
+  sectionsCount: number
+  lessonsCount: number
+  lessonsComplete: number
+}
 
 export default function CoursesPage() {
   return (
@@ -88,7 +94,7 @@ async function CourseGrid() {
         </CardDescription>
       </CardHeader>
       <CardContent className="line-clamp-3" title={course.description}>
-      <Preview value={course.description!} />
+        <Preview value={course.description!} />
       </CardContent>
       <div className="flex-grow" />
       <CardFooter>
@@ -127,9 +133,23 @@ function SkeletonCourseCard() {
   )
 }
 
-async function getUserCourses(userId: string) {
-  
+// Caching logic for fetching user courses
+async function getUserCourses(userId: string): Promise<Course[]> {
+  const cacheKey = getUserCourseAccessKey(userId)
 
+  // Check Redis cache first
+  const cachedCourses = await cacheGet<Course[]>(cacheKey);
+  console.log("Cached Courses:", cachedCourses); // Log to check what's being returned from Redis
+
+  // Handle case when no cached data is found
+  if (cachedCourses && Array.isArray(cachedCourses)) {
+    console.log("Cache hit for user courses:", userId);
+    return cachedCourses;
+  }
+
+  console.log("Cache miss. Fetching from database:", userId);
+
+  // Fetch courses from database
   const courses = await db
     .select({
       id: CourseTable.id,
@@ -166,9 +186,13 @@ async function getUserCourses(userId: string) {
       )
     )
     .orderBy(CourseTable.name)
-    .groupBy(CourseTable.id)
+    .groupBy(CourseTable.id);
 
- 
+  console.log("Courses fetched from database:", courses); // Log the fetched courses
 
-  return courses
+  // Cache the result for 1 hour (3600 seconds)
+  await cacheSet(cacheKey, courses, 3600);
+  console.log("Courses cached for user:", userId); // Log when the data is cached
+  
+  return courses;
 }

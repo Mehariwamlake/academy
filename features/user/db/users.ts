@@ -9,8 +9,14 @@ export async function getUser(id: string) {
 
   // Try Redis first
   const cachedUser = await cacheGet(cacheKey);
-  if (cachedUser) return cachedUser;
+  
 
+  
+  if (cachedUser){ 
+    console.log("Cache hit for user:", id);
+    return cachedUser;
+  }
+  console.log("Cache miss. Fetching from database:", id);
   // If not found, fetch from DB
   const user = await db.query.UserTable.findFirst({
     where: (users, { eq }) => eq(users.clerkUserId, id),
