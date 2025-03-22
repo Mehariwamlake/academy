@@ -41,7 +41,7 @@ async function SuspendedComponent({
   if (product == null) return notFound()
 
   if (user != null) {
-    if (await userOwnsProduct({ userId: user.id, productId })) {
+    if (await userOwnsProduct({ userId: "1", productId })) {
       redirect("/courses")
     }
 
