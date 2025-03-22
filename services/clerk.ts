@@ -1,17 +1,19 @@
-import { db } from "@/drizzle/db"
-import { UserRole, UserTable } from "@/drizzle/schema"
+
+import { UserRole} from "@/drizzle/schema"
+import { getUser } from "@/features/user/db/users"
 
 import { auth, clerkClient } from "@clerk/nextjs/server"
-import { eq } from "drizzle-orm"
 
-
+import { redirect } from "next/navigation"
 
 const client = await clerkClient()
 
 export async function getCurrentUser({ allData = false } = {}) {
   const { userId, sessionClaims, redirectToSignIn } = await auth()
 
-  
+  if (userId != null && sessionClaims.dbId == null) {
+    redirect("/api/clerk/syncUsers")
+  }
 
   return {
     clerkUserId: userId,
@@ -38,11 +40,3 @@ export function syncClerkUserMetadata(user: {
   })
 }
 
-async function getUser(id: string) {
-  
-  console.log("Called")
-
-  return db.query.UserTable.findFirst({
-    where: eq(UserTable.id, id),
-  })
-}

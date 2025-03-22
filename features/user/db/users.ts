@@ -1,8 +1,30 @@
-import { db } from "@/drizzle/db"
-import { UserTable } from "@/drizzle/schema"
-import { eq } from "drizzle-orm"
+import { db } from "@/drizzle/db";
+import { UserTable } from "@/drizzle/schema";
+import { eq } from "drizzle-orm";
+import { cacheGet, cacheSet, cacheDelete, getUserCacheKey } from "./cache";
 
+// Fetch user from Redis or database
+export async function getUser(id: string) {
+  const cacheKey = getUserCacheKey(id);
 
+  // Try Redis first
+  const cachedUser = await cacheGet(cacheKey);
+  if (cachedUser) return cachedUser;
+
+  // If not found, fetch from DB
+  const user = await db.query.UserTable.findFirst({
+    where: (users, { eq }) => eq(users.clerkUserId, id),
+  });
+
+  // Store in cache
+  if (user) {
+    await cacheSet(cacheKey, user);
+  }
+
+  return user;
+}
+
+// Insert user and cache result
 export async function insertUser(data: typeof UserTable.$inferInsert) {
   const [newUser] = await db
     .insert(UserTable)
@@ -11,14 +33,17 @@ export async function insertUser(data: typeof UserTable.$inferInsert) {
     .onConflictDoUpdate({
       target: [UserTable.clerkUserId],
       set: data,
-    })
+    });
 
-  if (newUser == null) throw new Error("Failed to create user")
+  if (!newUser) throw new Error("Failed to create user");
 
+  // Cache new user
+  await cacheSet(getUserCacheKey(newUser.id), newUser);
 
-  return newUser
+  return newUser;
 }
 
+// Update user and refresh cache
 export async function updateUser(
   { clerkUserId }: { clerkUserId: string },
   data: Partial<typeof UserTable.$inferInsert>
@@ -27,14 +52,17 @@ export async function updateUser(
     .update(UserTable)
     .set(data)
     .where(eq(UserTable.clerkUserId, clerkUserId))
-    .returning()
+    .returning();
 
-  if (updatedUser == null) throw new Error("Failed to update user")
+  if (!updatedUser) throw new Error("Failed to update user");
 
+  // Update cache
+  await cacheSet(getUserCacheKey(updatedUser.id), updatedUser);
 
-  return updatedUser
+  return updatedUser;
 }
 
+// Delete user and remove from cache
 export async function deleteUser({ clerkUserId }: { clerkUserId: string }) {
   const [deletedUser] = await db
     .update(UserTable)
@@ -46,10 +74,12 @@ export async function deleteUser({ clerkUserId }: { clerkUserId: string }) {
       imageUrl: null,
     })
     .where(eq(UserTable.clerkUserId, clerkUserId))
-    .returning()
+    .returning();
 
-  if (deletedUser == null) throw new Error("Failed to delete user")
+  if (!deletedUser) throw new Error("Failed to delete user");
 
+  // Remove user from cache
+  await cacheDelete(getUserCacheKey(deletedUser.id));
 
-  return deletedUser
+  return deletedUser;
 }
