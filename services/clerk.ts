@@ -16,10 +16,15 @@ export async function getCurrentUser({ allData = false } = {}) {
   const { userId, sessionClaims, redirectToSignIn } = await auth();
 
   if (userId != null && sessionClaims.dbId == null) {
-    redirect("/api/clerk/syncUsers");
+    console.log("Redirecting to syncUsers because dbId is missing");
+    const isAlreadySynced = await checkUserSyncStatus(userId);
+    console.log('chack synced user', isAlreadySynced)
+    if (!isAlreadySynced) {
+      redirect("/api/clerk/syncUsers");
+    }
   }
-console.log("session: ",sessionClaims)
-console.log("user id: ",userId)
+  console.log("session: ", sessionClaims?.dbId)
+  console.log("user id: ", userId)
   return {
     clerkUserId: userId,
     userId: sessionClaims?.dbId,
@@ -52,7 +57,7 @@ async function getUser(id: string) {
   const cachedUser = await cacheGet<typeof UserTable>(cacheKey); // Use UserTableType for typing
 
   if (cachedUser) {
-    console.log("Cache hit for user:",  cachedUser);
+    console.log("Cache hit for user:", cachedUser);
     return cachedUser;
   }
 
@@ -70,4 +75,19 @@ async function getUser(id: string) {
   }
   console.log("User can not cached for:", user);
   return user;
+}
+
+async function checkUserSyncStatus(userId: string): Promise<boolean> {
+  // Query the database to check if the user exists and has a valid dbId
+  const user = await db.query.UserTable.findFirst({
+    where: eq(UserTable.clerkUserId, userId),
+  });
+
+  // If user exists and dbId is not null, return true (sync complete)
+  if (user && user.clerkUserId) {
+    return true;
+  }
+
+  // Otherwise, return false (sync incomplete)
+  return false;
 }
