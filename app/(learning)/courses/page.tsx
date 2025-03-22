@@ -23,7 +23,6 @@ import {
   UserCourseAccessTable,
   UserLessonCompleteTable,
 } from "@/drizzle/schema"
-import { getUserCourseAccessUserTag } from "@/features/courses/db/cache/userCourseCache"
 
 import { wherePublicCourseSections } from "@/features/courseSections/permissions/sections"
 
@@ -34,7 +33,7 @@ import { and, countDistinct, eq } from "drizzle-orm"
 
 
 import Link from "next/link"
-import {Key, Suspense } from "react"
+import { Suspense } from "react"
 
 export default function CoursesPage() {
   return (
@@ -72,7 +71,7 @@ async function CourseGrid() {
     )
   }
 
-  return courses.map((course: { id: Key | null | undefined; name: string ; sectionsCount: number; lessonsCount: number; description: string ; lessonsComplete: number }) => (
+  return courses.map(course => (
     <Card key={course.id} className="overflow-hidden flex flex-col">
       <CardHeader>
         <CardTitle>{course.name}</CardTitle>
@@ -89,7 +88,7 @@ async function CourseGrid() {
         </CardDescription>
       </CardHeader>
       <CardContent className="line-clamp-3" title={course.description}>
-        <Preview value={course.description!} />
+      <Preview value={course.description!} />
       </CardContent>
       <div className="flex-grow" />
       <CardFooter>
@@ -129,19 +128,8 @@ function SkeletonCourseCard() {
 }
 
 async function getUserCourses(userId: string) {
-  const cacheKey = getUserCourseAccessUserTag(userId)
+  
 
-  // Check if we're on the client-side and localStorage is available
-  if (typeof window !== 'undefined') {
-    try {
-      const cachedCourses = localStorage.getItem(cacheKey)
-      if (cachedCourses) return JSON.parse(cachedCourses)
-    } catch (error) {
-      console.error("Error reading from localStorage:", error)
-    }
-  }
-
-  // Fetch from DB if not in cache
   const courses = await db
     .select({
       id: CourseTable.id,
@@ -154,28 +142,33 @@ async function getUserCourses(userId: string) {
     .from(CourseTable)
     .leftJoin(
       UserCourseAccessTable,
-      and(eq(UserCourseAccessTable.courseId, CourseTable.id), eq(UserCourseAccessTable.userId, userId))
+      and(
+        eq(UserCourseAccessTable.courseId, CourseTable.id),
+        eq(UserCourseAccessTable.userId, userId)
+      )
     )
-    .leftJoin(CourseSectionTable, and(eq(CourseSectionTable.courseId, CourseTable.id), wherePublicCourseSections))
-    .leftJoin(LessonTable, and(eq(LessonTable.sectionId, CourseSectionTable.id), wherePublicLessons))
+    .leftJoin(
+      CourseSectionTable,
+      and(
+        eq(CourseSectionTable.courseId, CourseTable.id),
+        wherePublicCourseSections
+      )
+    )
+    .leftJoin(
+      LessonTable,
+      and(eq(LessonTable.sectionId, CourseSectionTable.id), wherePublicLessons)
+    )
     .leftJoin(
       UserLessonCompleteTable,
-      and(eq(UserLessonCompleteTable.lessonId, LessonTable.id), eq(UserLessonCompleteTable.userId, userId))
+      and(
+        eq(UserLessonCompleteTable.lessonId, LessonTable.id),
+        eq(UserLessonCompleteTable.userId, userId)
+      )
     )
     .orderBy(CourseTable.name)
-    .groupBy(CourseTable.id);
+    .groupBy(CourseTable.id)
 
-  // Cache courses in localStorage if fetched from DB
-  if (typeof window !== 'undefined' && courses.length > 0) {
-    localStorage.setItem(cacheKey, JSON.stringify(courses));
-  }
-  // Cache courses in localStorage if fetched from DB
-  if (typeof window !== 'undefined' && courses.length > 0) {
-    try {
-      localStorage.setItem(cacheKey, JSON.stringify(courses))
-    } catch (error) {
-      console.error("Error writing to localStorage:", error)
-    }
-  }
-  return courses;
+ 
+
+  return courses
 }

@@ -6,7 +6,6 @@ import {
 } from "@/drizzle/schema"
 
 import { and, eq, inArray, isNull } from "drizzle-orm"
-import { getUserCourseAccessIdTag, revalidateUserCourseAccessCache } from "./cache/userCourseCache"
 
 
 export async function addUserCourseAccess(
@@ -25,17 +24,12 @@ export async function addUserCourseAccess(
     .onConflictDoNothing()
     .returning()
 
-    accesses.forEach(access => {
-      const cacheKey = getUserCourseAccessIdTag({ courseId: access.courseId, userId: access.userId });
-      localStorage.setItem(cacheKey, JSON.stringify(access));
-  
-      revalidateUserCourseAccessCache({ courseId: access.courseId, userId: access.userId });
-    });
+
 
   return accesses
 }
 
-export async function revokeUserCourseAccess(
+export async function revokeUserCoursseAccess(
   {
     userId,
     productId,
@@ -82,12 +76,7 @@ export async function revokeUserCourseAccess(
     )
     .returning()
 
-    revokedAccesses.forEach(access => {
-      const cacheKey = getUserCourseAccessIdTag({ courseId: access.courseId, userId });
-      localStorage.removeItem(cacheKey);
-  
-      revalidateUserCourseAccessCache({ courseId: access.courseId, userId });
-    });
+
 
   return revokedAccesses
 }
