@@ -80,7 +80,7 @@ async function SuspenseBoundary({ purchaseId }: { purchaseId: string }) {
           </div>
           <div>
             <label className="text-sm text-muted-foreground">Customer</label>
-            <div>{user.name}</div>
+            <div>me</div>
           </div>
           <div>
             <label className="text-sm text-muted-foreground">Seller</label>
