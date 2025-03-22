@@ -1,9 +1,5 @@
-import { Redis } from "@upstash/redis";
+import redis from "./redis";
 
-const redis = new Redis({
-  url: process.env.UPSTASH_REDIS_URL!,
-  token: process.env.UPSTASH_REDIS_TOKEN!,
-});
 
 const CACHE_TTL = 3600; // 1 hour
 
