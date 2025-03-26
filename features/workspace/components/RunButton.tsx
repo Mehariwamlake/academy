@@ -1,22 +1,51 @@
 "use client";
 
 import { getExecutionResult, useCodeEditorStore } from "@/features/workspace/db/local/useCodeEditorStore";
-import { useUser } from "@clerk/nextjs";
 import { useMutation } from "convex/react";
 import { motion } from "framer-motion";
 import { Loader2, Play } from "lucide-react";
 import { api } from "../../../convex/_generated/api";
+import { getCurrentUser } from "@/features/auth/nextjs/currentUser";
+import { useState, useEffect } from "react";
+
+interface User {
+  id: string;
+  email: string;
+  name: string;
+  role: string;
+}
 
 function RunButton() {
-  const { user } = useUser();
+  const [user, setUser] = useState<User | null>(null);
+  const [isFetching, setIsFetching] = useState(true);
   const { runCode, language, isRunning } = useCodeEditorStore();
   const saveExecution = useMutation(api.codeExecutions.saveExecution);
 
+  // Fetch user on component mount
+  useEffect(() => {
+    const fetchUser = async () => {
+      try {
+        const currentUser = await getCurrentUser();
+        setUser(currentUser);
+      } catch (error) {
+        console.error("Failed to fetch user:", error);
+      } finally {
+        setIsFetching(false);
+      }
+    };
+    fetchUser();
+  }, []);
+
   const handleRun = async () => {
+    if (!user) {
+      alert("User not found. Please log in.");
+      return;
+    }
+
     await runCode();
     const result = getExecutionResult();
 
-    if (user && result) {
+    if (user.id && result) {
       await saveExecution({
         language,
         code: result.code,
@@ -29,7 +58,7 @@ function RunButton() {
   return (
     <motion.button
       onClick={handleRun}
-      disabled={isRunning}
+      disabled={isRunning || isFetching}
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
       className={`
@@ -38,23 +67,17 @@ function RunButton() {
         focus:outline-none
       `}
     >
-      {/* bg wit gradient */}
       <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-blue-500 rounded-xl opacity-100 transition-opacity group-hover:opacity-90" />
 
       <div className="relative flex items-center gap-2.5">
         {isRunning ? (
           <>
-            <div className="relative">
-              <Loader2 className="w-4 h-4 animate-spin text-white/70" />
-              <div className="absolute inset-0 blur animate-pulse" />
-            </div>
+            <Loader2 className="w-4 h-4 animate-spin text-white/70" />
             <span className="text-sm font-medium text-white/90">Executing...</span>
           </>
         ) : (
           <>
-            <div className="relative flex items-center justify-center w-4 h-4">
-              <Play className="w-4 h-4 text-white/90 transition-transform group-hover:scale-110 group-hover:text-white" />
-            </div>
+            <Play className="w-4 h-4 text-white/90 transition-transform group-hover:scale-110 group-hover:text-white" />
             <span className="text-sm font-medium text-white/90 group-hover:text-white">
               Run Code
             </span>
@@ -64,4 +87,5 @@ function RunButton() {
     </motion.button>
   );
 }
+
 export default RunButton;

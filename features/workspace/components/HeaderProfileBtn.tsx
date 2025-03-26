@@ -1,23 +1,11 @@
 "use client";
-import { SignedOut, UserButton } from "@clerk/nextjs";
+
 import { User } from "lucide-react";
 
 function HeaderProfileBtn() {
   return (
     <>
-      <UserButton>
-        <UserButton.MenuItems>
-          <UserButton.Link
-            label="Profile"
-            labelIcon={<User className="size-4" />}
-            href="/learning/workspaces/profile"
-          />
-        </UserButton.MenuItems>
-      </UserButton>
-
-      <SignedOut>
-        
-      </SignedOut>
+      
     </>
   );
 }

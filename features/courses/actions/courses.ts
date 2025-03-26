@@ -3,7 +3,7 @@
 import { z } from "zod"
 import { courseSchema } from "../schemas/courses"
 import { redirect } from "next/navigation"
-import { getCurrentUser } from "@/services/clerk"
+
 import {
   canCreateCourses,
   canDeleteCourses,
@@ -14,11 +14,12 @@ import {
   deleteCourse as deleteCourseDB,
   updateCourse as updateCourseDb,
 } from "../db/courses"
+import { getCurrentUser } from "@/features/auth/nextjs/currentUser"
 
 export async function createCourse(unsafeData: z.infer<typeof courseSchema>) {
   const { success, data } = courseSchema.safeParse(unsafeData)
-
-  if (!success || !canCreateCourses(await getCurrentUser())) {
+  const user = await getCurrentUser()
+  if (!success || !canCreateCourses({ role: user?.role})) {
     return { error: true, message: "There was an error creating your course" }
   }
 
@@ -32,8 +33,8 @@ export async function updateCourse(
   unsafeData: z.infer<typeof courseSchema>
 ) {
   const { success, data } = courseSchema.safeParse(unsafeData)
-
-  if (!success || !canUpdateCourses(await getCurrentUser())) {
+  const user = await getCurrentUser()
+  if (!success || !canUpdateCourses({ role: user?.role})) {
     return { error: true, message: "There was an error updating your course" }
   }
 
@@ -43,7 +44,8 @@ export async function updateCourse(
 }
 
 export async function deleteCourse(id: string) {
-  if (!canDeleteCourses(await getCurrentUser())) {
+  const user = await getCurrentUser()
+  if (!canDeleteCourses({ role: user?.role})) {
     return { error: true, message: "Error deleting your course" }
   }
 

@@ -10,6 +10,7 @@ import {
   LessonTable,
   UserLessonCompleteTable,
 } from "@/drizzle/schema"
+import { getCurrentUser } from "@/features/auth/nextjs/currentUser"
 import { wherePublicCourseSections } from "@/features/courseSections/permissions/sections"
 import { updateLessonCompleteStatus } from "@/features/lessons/actions/userLessonComplete"
 import { YouTubeVideoPlayer } from "@/features/lessons/components/YouTubeVideoPlayer"
@@ -20,7 +21,7 @@ import {
   wherePublicLessons,
 } from "@/features/lessons/permissions/lessons"
 import { canUpdateUserLessonCompleteStatus } from "@/features/lessons/permissions/userLessonComplete"
-import { getCurrentUser } from "@/services/clerk"
+
 import { and, asc, desc, eq, gt, lt } from "drizzle-orm"
 import { CheckSquare2Icon, LockIcon, XSquareIcon } from "lucide-react"
 
@@ -64,7 +65,9 @@ async function SuspenseBoundary({
   }
   courseId: string
 }) {
-  const { userId, role } = await getCurrentUser()
+  const user = await getCurrentUser()
+  const userId = user?.id
+  const role = user?.role
   const isLessonComplete =
     userId == null
       ? false

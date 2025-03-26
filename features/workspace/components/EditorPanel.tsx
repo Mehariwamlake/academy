@@ -6,19 +6,36 @@ import { Editor } from "@monaco-editor/react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { RotateCcwIcon, ShareIcon, TypeIcon } from "lucide-react";
-import { useClerk } from "@clerk/nextjs";
+
 import { EditorPanelSkeleton } from "./EditorPanelSkeleton";
 import useMounted from "@/hooks/useMounted";
 import ShareSnippetDialog from "./ShareSnippetDialog";
+import { getCurrentUser } from "@/features/auth/nextjs/currentUser";
 
-
+interface User {
+  id: string;
+  email: string;
+  name: string;
+}
 function EditorPanel() {
-  const clerk = useClerk();
+  const [user, setUser] = useState<User | null>(null); // Adjust state type here
+  const [isFetching, setIsFetching] = useState(false);
   const [isShareDialogOpen, setIsShareDialogOpen] = useState(false);
-  const { language, theme, fontSize,codeQuestion, editor, setFontSize, setEditor  } = useCodeEditorStore();
+  const { language, theme, fontSize, codeQuestion, editor, setFontSize, setEditor } = useCodeEditorStore();
 
   const mounted = useMounted();
-
+  const fetchUser = async () => {
+    setIsFetching(true);
+    try {
+      const currentUser = await getCurrentUser();
+      setUser(currentUser);
+    } catch (error) {
+      console.error("Failed to fetch user:", error);
+      alert("Failed to fetch user.");
+    } finally {
+      setIsFetching(false);
+    }
+  };
   useEffect(() => {
     const savedCode = localStorage.getItem(`editor-code-${codeQuestion}`);
     const newCode = savedCode || LANGUAGE_CONFIG[language]?.defaultCode || "";
@@ -109,39 +126,39 @@ function EditorPanel() {
 
         {/* Editor  */}
         <div className="relative group rounded-xl overflow-hidden ring-1 ring-white/[0.05]">
-          {clerk.loaded && (
-            <Editor
-              height="600px"
-              language={LANGUAGE_CONFIG[language]?.monacoLanguage ?? "plaintext"}
-              onChange={handleEditorChange}
-              theme={theme}
-              beforeMount={defineMonacoThemes}
-              onMount={(editor) => setEditor(editor)}
-              options={{
-                minimap: { enabled: false },
-                fontSize,
-                automaticLayout: true,
-                scrollBeyondLastLine: false,
-                padding: { top: 16, bottom: 16 },
-                renderWhitespace: "selection",
-                fontFamily: '"Fira Code", "Cascadia Code", Consolas, monospace',
-                fontLigatures: true,
-                cursorBlinking: "smooth",
-                smoothScrolling: true,
-                contextmenu: true,
-                renderLineHighlight: "all",
-                lineHeight: 1.6,
-                letterSpacing: 0.5,
-                roundedSelection: true,
-                scrollbar: {
-                  verticalScrollbarSize: 8,
-                  horizontalScrollbarSize: 8,
-                },
-              }}
-            />
-          )}
 
-          {!clerk.loaded && <EditorPanelSkeleton />}
+          <Editor
+            height="600px"
+            language={LANGUAGE_CONFIG[language]?.monacoLanguage ?? "plaintext"}
+            onChange={handleEditorChange}
+            theme={theme}
+            beforeMount={defineMonacoThemes}
+            onMount={(editor) => setEditor(editor)}
+            options={{
+              minimap: { enabled: false },
+              fontSize,
+              automaticLayout: true,
+              scrollBeyondLastLine: false,
+              padding: { top: 16, bottom: 16 },
+              renderWhitespace: "selection",
+              fontFamily: '"Fira Code", "Cascadia Code", Consolas, monospace',
+              fontLigatures: true,
+              cursorBlinking: "smooth",
+              smoothScrolling: true,
+              contextmenu: true,
+              renderLineHighlight: "all",
+              lineHeight: 1.6,
+              letterSpacing: 0.5,
+              roundedSelection: true,
+              scrollbar: {
+                verticalScrollbarSize: 8,
+                horizontalScrollbarSize: 8,
+              },
+            }}
+          />
+
+
+          <EditorPanelSkeleton />
         </div>
       </div>
       {isShareDialogOpen && <ShareSnippetDialog onClose={() => setIsShareDialogOpen(false)} />}

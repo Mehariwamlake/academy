@@ -1,12 +1,29 @@
 import { useEffect, useState } from "react";
-import { useUser } from "@clerk/nextjs";
-import { Call, useStreamVideoClient } from "@stream-io/video-react-sdk";
 
+import { Call, useStreamVideoClient } from "@stream-io/video-react-sdk";
+import { fetchUser } from "@/features/auth/fetchUser";
+interface User {
+  id: string;
+  email: string;
+  name: string;
+  role: string;
+}
 const useGetCalls = () => {
-  const { user } = useUser();
+  const [user, setUser] = useState<User | null>(null);
+  const [isFetching, setIsFetching] = useState(true);
   const client = useStreamVideoClient();
   const [calls, setCalls] = useState<Call[]>();
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    const loadUser = async () => {
+      const currentUser = await fetchUser();
+      setUser(currentUser);
+      setIsFetching(false);
+    };
+    
+    loadUser();
+  }, []);
 
   useEffect(() => {
     const loadCalls = async () => {

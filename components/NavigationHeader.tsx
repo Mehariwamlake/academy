@@ -1,5 +1,5 @@
 import HeaderProfileBtn from "@/features/workspace/components/HeaderProfileBtn";
-import { SignedOut } from "@clerk/nextjs";
+
 import { Blocks, Code2, Sparkles } from "lucide-react";
 import Link from "next/link";
 
@@ -55,7 +55,7 @@ function NavigationHeader() {
 
           {/* right rection */}
           <div className="flex items-center gap-4">
-            <SignedOut>
+            
               <Link
                 href="/pricing"
                 className="flex items-center gap-2 px-4 py-1.5 rounded-lg border border-amber-500/20
@@ -68,7 +68,7 @@ function NavigationHeader() {
                   Pro
                 </span>
               </Link>
-            </SignedOut>
+           
 
             {/* profile button */}
             <HeaderProfileBtn />

@@ -1,11 +1,23 @@
 import { db } from "@/drizzle/db";
 import { UserTable } from "@/drizzle/schema";
 import { eq } from "drizzle-orm";
-import { cacheGet, cacheSet, cacheDelete, getUserCacheKey } from "./cache";
+import { cacheGet, cacheSet, cacheDelete} from "./cache";
+import { getCurrentUser } from "@/features/auth/nextjs/currentUser";
+
+
+function getUserCacheKey(userId: string) {
+  return `user:${userId}`;
+}
 
 // Fetch user from Redis or database
-export async function getUser(id: string) {
-  const cacheKey = getUserCacheKey(id);
+export async function getUser() {
+  const usera = await getCurrentUser();
+  const userId = usera?.id
+  if (!userId) {
+    console.log("No authenticated user found.");
+    return null;
+  }
+  const cacheKey = getUserCacheKey(userId);
 
   // Try Redis first
   const cachedUser = await cacheGet(cacheKey);
@@ -13,15 +25,15 @@ export async function getUser(id: string) {
 
   
   if (cachedUser){ 
-    console.log("Cache hit for user:", id);
+    console.log("Cache hit for user:", userId);
     return cachedUser;
   }
-  console.log("Cache miss. Fetching from database:", id);
+  console.log("Cache miss. Fetching from database:", userId);
   // If not found, fetch from DB
   const user = await db.query.UserTable.findFirst({
-    where: (users, { eq }) => eq(users.clerkUserId, id),
+    where: (users, { eq }) => eq(users.id, userId),
   });
-
+  console.log("user database:", user);
   // Store in cache
   if (user) {
     await cacheSet(cacheKey, user);
@@ -37,7 +49,7 @@ export async function insertUser(data: typeof UserTable.$inferInsert) {
     .values(data)
     .returning()
     .onConflictDoUpdate({
-      target: [UserTable.clerkUserId],
+      target: [UserTable.id],
       set: data,
     });
 
@@ -57,7 +69,7 @@ export async function updateUser(
   const [updatedUser] = await db
     .update(UserTable)
     .set(data)
-    .where(eq(UserTable.clerkUserId, clerkUserId))
+    .where(eq(UserTable.id, clerkUserId))
     .returning();
 
   if (!updatedUser) throw new Error("Failed to update user");
@@ -73,13 +85,13 @@ export async function deleteUser({ clerkUserId }: { clerkUserId: string }) {
   const [deletedUser] = await db
     .update(UserTable)
     .set({
-      deletedAt: new Date(),
+     
       email: "redacted@deleted.com",
       name: "Deleted User",
-      clerkUserId: "deleted",
-      imageUrl: null,
+      id: "deleted",
+      role: 'user',
     })
-    .where(eq(UserTable.clerkUserId, clerkUserId))
+    .where(eq(UserTable.id, clerkUserId))
     .returning();
 
   if (!deletedUser) throw new Error("Failed to delete user");

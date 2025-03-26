@@ -1,14 +1,14 @@
 "use client";
 
-import { useAuth } from "@clerk/nextjs";
+
 import { Menu } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
+
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const Topbar = () => {
-  const { isSignedIn } = useAuth();
+
 
 
 
@@ -75,24 +75,8 @@ const Topbar = () => {
           </Sheet>
         </div>
 
-        {/* Auth Button */}
-        {isSignedIn ? (
-          <>
-            <Link href="/courses">
-              <Button className="text-sm rounded-full md:h-11 md:px-8">
-                Get Started
-              </Button>
-            </Link>
-            
-            
-          </>
-        ) : (
-          <Link href="/sign-in">
-            <Button className="text-sm" size="lg">
-              Sign In
-            </Button>
-          </Link>
-        )}
+        
+         
       </div>
     </div>
   );

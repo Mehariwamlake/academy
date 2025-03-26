@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ClerkProvider } from "@clerk/nextjs";
+import { Inter } from "next/font/google";
+
 import "./globals.css";
 import ToasterProvider from "@/components/providers/ToasterProvider";
 import { Analytics } from "@vercel/analytics/react";
@@ -10,8 +11,7 @@ import "primereact/resources/primereact.min.css"; // PrimeReact core CSS
 import "primeicons/primeicons.css"; // PrimeIcons CSS
 import ConvexClientProvider from "@/components/providers/ConvexClientProvider";
 
-
-
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Tech Vision - Computer Science Bootcamp",
@@ -20,13 +20,13 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  
   return (
-    <ClerkProvider publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY!}>
       <html lang="en">
         <head>
           <meta name="google-adsense-account" content="ca-pub-6080997488157974" />
         </head>
-        <body className="font-sans">
+        <body className={inter.className}>
           <SpeedInsights />
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
             <ConvexClientProvider>
@@ -38,6 +38,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Analytics />
         </body>
       </html>
-    </ClerkProvider>
+  
   );
 }

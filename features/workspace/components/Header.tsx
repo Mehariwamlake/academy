@@ -1,19 +1,20 @@
-import { currentUser } from "@clerk/nextjs/server";
+
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../../../convex/_generated/api";
 import Link from "next/link";
 import { Code2,} from "lucide-react";
-import { SignedIn } from "@clerk/nextjs";
+
 import ThemeSelector from "./ThemeSelector";
 import RunButton from "./RunButton";
 
 
 import LanguageSelector from "./LanguageSelector";
 import CodeQuestionSelector from "./CodeQuestionSelector";
+import { getCurrentUser } from "@/features/auth/nextjs/currentUser";
 
 async function Header() {
   const convex = new ConvexHttpClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
-  const user = await currentUser();
+  const user = await getCurrentUser();
   
 
   const convexUser = await convex.query(api.users.getUser, {
@@ -49,9 +50,9 @@ async function Header() {
               </span>
             </Link>
           </nav>
-          <SignedIn>
+         
             <RunButton />
-          </SignedIn>
+          
         </div>
 
         <div className="flex items-center gap-4">

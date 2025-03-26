@@ -4,8 +4,13 @@ import { Activity, Code2, Star, Timer, TrendingUp, Trophy, UserIcon, Zap } from 
 import { motion } from "framer-motion";
 import { Id } from "../../../../convex/_generated/dataModel";
 import Image from 'next/image';
-import { UserResource } from "@clerk/types";
 
+interface User {
+  id: string;
+  email: string;
+  name: string;
+  role: string;
+}
 interface ProfileHeaderProps {
   userStats: {
     totalExecutions: number;
@@ -27,10 +32,11 @@ interface ProfileHeaderProps {
     email: string;
     isPro: boolean;
   };
-  user: UserResource;
+  user: User;
 }
 
 function ProfileHeader({ userStats, userData, user }: ProfileHeaderProps) {
+
   const starredSnippets = useQuery(api.snippets.getStarredSnippets);
   const STATS = [
     {
@@ -87,7 +93,7 @@ function ProfileHeader({ userStats, userData, user }: ProfileHeaderProps) {
           blur-xl opacity-50 group-hover:opacity-75 transition-opacity"
           />
           <Image
-            src={user.imageUrl}
+            src={user.role}
             alt="Profile"
             className="w-24 h-24 rounded-full border-4 border-gray-800/50 relative z-10 group-hover:scale-105 transition-transform"
             width={96}

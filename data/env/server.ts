@@ -19,6 +19,14 @@ export const env = createEnv({
         DB_CA_CERT_PATH: z.string().min(1),
         CLERK_WEBHOOK_SECRET: z.string().min(1),
         CLERK_ENCRYPTION_KEY: z.string(),
+        UPSTASH_REDIS_TOKEN: z.string(),
+      
+        DISCORD_CLIENT_ID: z.string(),
+        DISCORD_CLIENT_SECRET: z.string(),
+        GITHUB_CLIENT_ID: z.string(),
+        GITHUB_CLIENT_SECRET: z.string(),
+        
+
 
 
 

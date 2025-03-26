@@ -7,13 +7,14 @@ import {
 } from "@/drizzle/schema"
 import { wherePublicCourseSections } from "@/features/courseSections/permissions/sections"
 import { wherePublicLessons } from "@/features/lessons/permissions/lessons"
-import { getCurrentUser } from "@/services/clerk"
+
 import { asc, eq } from "drizzle-orm"
 
 import { ReactNode, Suspense } from "react"
 import { CoursePageClient } from "./_client"
 
 import NotFoundPage from "@/app/_not-found/page"
+import { getCurrentUser } from "@/features/auth/nextjs/currentUser"
 
 
 export default async function CoursePageLayout({
@@ -85,9 +86,9 @@ async function SuspenseBoundary({
     }[]
   }
 }) {
-  const { userId } = await getCurrentUser()
+  const user = await getCurrentUser()
   const completedLessonIds =
-    userId == null ? [] : await getCompletedLessonIds(userId)
+    user!.id == null ? [] : await getCompletedLessonIds(user!.id)
 
   return <CoursePageClient course={mapCourse(course, completedLessonIds)} />
 }

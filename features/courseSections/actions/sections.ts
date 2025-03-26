@@ -1,7 +1,7 @@
 "use server"
 
 import { z } from "zod"
-import { getCurrentUser } from "@/services/clerk"
+
 import { sectionSchema } from "../schemas/sections"
 import {
   canCreateCourseSections,
@@ -15,15 +15,20 @@ import {
   deleteSection as deleteSectionDb,
   updateSectionOrders as updateSectionOrdersDb,
 } from "../db/sections"
+import { getCurrentUser } from "@/features/auth/nextjs/currentUser"
 
 export async function createSection(
   courseId: string,
   unsafeData: z.infer<typeof sectionSchema>
 ) {
   const { success, data } = sectionSchema.safeParse(unsafeData)
+  const user = await getCurrentUser()
+  if (!user){
+    console.log('no user')
+  }
 
-  if (!success || !canCreateCourseSections(await getCurrentUser())) {
-    return { error: true, message: "There was an error creating your section" }
+  if (!success || !canCreateCourseSections({ role: user?.role })) {
+    return { error: true, message: "There was an error creating your section" };
   }
 
   const order = await getNextCourseSectionOrder(courseId)
@@ -38,8 +43,9 @@ export async function updateSection(
   unsafeData: z.infer<typeof sectionSchema>
 ) {
   const { success, data } = sectionSchema.safeParse(unsafeData)
+  const user = await getCurrentUser()
 
-  if (!success || !canUpdateCourseSections(await getCurrentUser())) {
+  if (!success || !canUpdateCourseSections( { role: user?.role })) {
     return { error: true, message: "There was an error updating your section" }
   }
 
@@ -49,7 +55,8 @@ export async function updateSection(
 }
 
 export async function deleteSection(id: string) {
-  if (!canDeleteCourseSections(await getCurrentUser())) {
+  const user = await getCurrentUser()
+  if (!canDeleteCourseSections({ role: user?.role})) {
     return { error: true, message: "Error deleting your section" }
   }
 
@@ -59,9 +66,10 @@ export async function deleteSection(id: string) {
 }
 
 export async function updateSectionOrders(sectionIds: string[]) {
+  const user = await getCurrentUser()
   if (
     sectionIds.length === 0 ||
-    !canUpdateCourseSections(await getCurrentUser())
+    !canUpdateCourseSections({ role: user?.role})
   ) {
     return { error: true, message: "Error reordering your sections" }
   }

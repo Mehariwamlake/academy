@@ -1,17 +1,18 @@
-import { auth, clerkClient } from "@clerk/nextjs/server";
+
 import { redirect } from "next/navigation";
 import AvatarDialog from "./AvatarDialog";
+import { getCurrentUser } from "@/features/auth/nextjs/currentUser";
 
 export async function ChangeAvatarDialog() {
-  const { userId } = auth();
+  const user = await getCurrentUser();
+  const userId = user?.id
   if (!userId) {
     return redirect("/");
   }
-  const user = await clerkClient.users.getUser(userId);
-  const xp = user.publicMetadata.xp as number || 0;
-  const image = user.publicMetadata.image as string || "";
+  
+  
 
   return (
-    <AvatarDialog xp={xp} image={image} />
+    <AvatarDialog xp={12} image={userId} />
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 import { Snippet } from "@/features/workspace/schema/types";
-import { useUser } from "@clerk/nextjs";
+
 import { useMutation } from "convex/react";
 import { api } from "../../../../convex/_generated/api"; // Ensure this path is correct and the api object contains snippets.deleteSnippet
 import { useState } from "react";
@@ -11,9 +11,10 @@ import { Clock, Trash2, User } from "lucide-react";
 import Image from "next/image";
 import toast from "react-hot-toast";
 import StarButton from "@/components/StarButton";
+import { getCurrentUser } from "@/features/auth/nextjs/currentUser";
 
-function SnippetCard({ snippet }: { snippet: Snippet }) {
-  const { user } = useUser();
+async function SnippetCard({ snippet }: { snippet: Snippet }) {
+  const user = await getCurrentUser()
   const deleteSnippet = useMutation(api.snippets.deleteSnippet);
   const [isDeleting, setIsDeleting] = useState(false);
 

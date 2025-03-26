@@ -1,4 +1,4 @@
-import { SignInButton, useUser } from "@clerk/nextjs";
+
 import { Id } from "../../../../convex/_generated/dataModel";
 import { useState } from "react";
 import { useMutation, useQuery } from "convex/react";
@@ -7,9 +7,10 @@ import toast from "react-hot-toast";
 import { MessageSquare } from "lucide-react";
 import Comment from "./Comment";
 import CommentForm from "./CommentForm";
+import { getCurrentUser } from "@/features/auth/nextjs/currentUser";
 
-function Comments({ snippetId }: { snippetId: Id<"snippets"> }) {
-  const { user } = useUser();
+async function Comments({ snippetId }: { snippetId: Id<"snippets"> }) {
+  const user = await getCurrentUser()
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [deletinCommentId, setDeletingCommentId] = useState<string | null>(null);
 
@@ -58,11 +59,7 @@ function Comments({ snippetId }: { snippetId: Id<"snippets"> }) {
         ) : (
           <div className="bg-[#0a0a0f] rounded-xl p-6 text-center mb-8 border border-[#ffffff0a]">
             <p className="text-[#808086] mb-4">Sign in to join the discussion</p>
-            <SignInButton mode="modal">
-              <button className="px-6 py-2 bg-[#3b82f6] text-white rounded-lg hover:bg-[#2563eb] transition-colors">
-                Sign In
-              </button>
-            </SignInButton>
+            
           </div>
         )}
 

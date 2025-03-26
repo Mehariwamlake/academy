@@ -1,14 +1,11 @@
-import { Redis } from "@upstash/redis";
+import { redisClient } from "@/redis/redis";
 
-const redis = new Redis({
-    url: process.env.UPSTASH_REDIS_URL!,
-    token: process.env.UPSTASH_REDIS_TOKEN!,
-});
+
 
 const CACHE_TTL = 3600; // 1 hour expiration
 
 export async function cacheGet<T>(key: string): Promise<T | null> {
-    const data = await redis.get(key);
+    const data = await redisClient.get(key);
     console.log("Fetched from cache:", data);  // Log the raw data from Redis
     
     if (!data) {
@@ -33,11 +30,11 @@ export async function cacheGet<T>(key: string): Promise<T | null> {
 
 export async function cacheSet<T>(key: string, value: T, ttl = CACHE_TTL) {
     
-    await redis.set(key, JSON.stringify(value), { ex: ttl });
+    await redisClient.set(key, JSON.stringify(value), { ex: ttl });
 }
 
 export async function cacheDelete(key: string) {
-    await redis.del(key);
+    await redisClient.del(key);
 }
 
 export function getCourseCacheKey(courseId: string) {

@@ -12,13 +12,14 @@ import {
   canDeleteProducts,
   canUpdateProducts,
 } from "../permissions/products"
-import { getCurrentUser } from "@/services/clerk"
+
 import { productSchema } from "../schema/products"
+import { getCurrentUser } from "@/features/auth/nextjs/currentUser"
 
 export async function createProduct(unsafeData: z.infer<typeof productSchema>) {
   const { success, data } = productSchema.safeParse(unsafeData)
-
-  if (!success || !canCreateProducts(await getCurrentUser())) {
+  const user = await getCurrentUser()
+  if (!success || !canCreateProducts({role: user?.role})) {
     return { error: true, message: "There was an error creating your product" }
   }
 
@@ -32,8 +33,8 @@ export async function updateProduct(
   unsafeData: z.infer<typeof productSchema>
 ) {
   const { success, data } = productSchema.safeParse(unsafeData)
-
-  if (!success || !canUpdateProducts(await getCurrentUser())) {
+  const user = await getCurrentUser()
+  if (!success || !canUpdateProducts({ role: user?.role})) {
     return { error: true, message: "There was an error updating your product" }
   }
 
@@ -43,7 +44,8 @@ export async function updateProduct(
 }
 
 export async function deleteProduct(id: string) {
-  if (!canDeleteProducts(await getCurrentUser())) {
+  const user = await getCurrentUser()
+  if (!canDeleteProducts({ role: user?.role})) {
     return { error: true, message: "Error deleting your product" }
   }
 

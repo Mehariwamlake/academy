@@ -20,7 +20,7 @@ import {
   DialogTrigger,
 } from "./ui/dialog";
 import { Button } from "./ui/button";
-import { SignOutButton } from "@clerk/nextjs";
+
 
 const LogOutButton = () => {
   const [open, setOpen] = React.useState(false);
@@ -49,14 +49,14 @@ const LogOutButton = () => {
               >
                 Cancel
               </Button>
-              <SignOutButton>
+              
                 <Button
                   className="w-full rounded-md hover:scale-100"
                   variant="destructive"
                 >
                   Sign Out
                 </Button>
-              </SignOutButton>
+              
             </div>
           </DialogContent>
         </Dialog>
@@ -83,14 +83,14 @@ const LogOutButton = () => {
                   Cancel
                 </Button>
               </DrawerClose>
-              <SignOutButton>
+             
                 <Button
                   className="w-full rounded-md hover:scale-100"
                   variant="destructive"
                 >
                   Sign Out
                 </Button>
-              </SignOutButton>
+              
             </div>
           </DrawerContent>
         </Drawer>

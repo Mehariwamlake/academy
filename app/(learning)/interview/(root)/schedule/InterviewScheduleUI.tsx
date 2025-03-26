@@ -1,7 +1,7 @@
-import { useUser } from "@clerk/nextjs";
+
 import { useStreamVideoClient } from "@stream-io/video-react-sdk";
 import { useMutation, useQuery } from "convex/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "../../../../../convex/_generated/api";
 import toast from "react-hot-toast";
 import {
@@ -26,10 +26,11 @@ import { Loader2Icon, XIcon } from "lucide-react";
 import { Calendar } from "@/components/interview/calendar";
 import { TIME_SLOTS } from "@/features/interview/actions/interviewQuestions";
 import MeetingCard from "@/features/interview/components/MeetingCard";
+import { getCurrentUser } from "@/features/auth/nextjs/currentUser";
 
 function InterviewScheduleUI() {
   const client = useStreamVideoClient();
-  const { user } = useUser();
+  const [user, setUser] = useState<{ id: string; role: "user" | "admin" } | null>(null);
   const [open, setOpen] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
 
@@ -40,6 +41,13 @@ function InterviewScheduleUI() {
   const candidates = users?.filter((u) => u.role === "candidate");
   const interviewers = users?.filter((u) => u.role === "interviewer");
 
+  useEffect(() => {
+    async function fetchUser() {
+      const currentUser = await getCurrentUser();
+      setUser(currentUser);
+    }
+    fetchUser();
+  }, []);
   const [formData, setFormData] = useState({
     title: "",
     description: "",

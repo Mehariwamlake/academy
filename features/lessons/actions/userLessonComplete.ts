@@ -1,14 +1,16 @@
 "use server"
 
-import { getCurrentUser } from "@/services/clerk"
+
 import { canUpdateUserLessonCompleteStatus } from "../permissions/userLessonComplete"
 import { updateLessonCompleteStatus as updateLessonCompleteStatusDb } from "../db/userLessonComplete"
+import { getCurrentUser } from "@/features/auth/nextjs/currentUser"
 
 export async function updateLessonCompleteStatus(
   lessonId: string,
   complete: boolean
 ) {
-  const { userId } = await getCurrentUser()
+  const  user = await getCurrentUser()
+  const userId = user?.id
 
   const hasPermission = await canUpdateUserLessonCompleteStatus(
     { userId },

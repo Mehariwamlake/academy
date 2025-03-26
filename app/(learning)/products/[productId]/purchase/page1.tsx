@@ -2,12 +2,11 @@ import { LoadingSpinner } from "@/components/LoadingSpinner"
 import { PageHeader } from "@/components/PageHeader"
 import { db } from "@/drizzle/db"
 import { ProductTable } from "@/drizzle/schema"
+import { getCurrentUser } from "@/features/auth/nextjs/currentUser"
 
 import { userOwnsProduct } from "@/features/products/db/products"
 import { wherePublicProducts } from "@/features/products/permissions/products"
-import { getCurrentUser } from "@/services/clerk"
 
-import { SignIn, SignUp } from "@clerk/nextjs"
 import { and, eq } from "drizzle-orm"
 
 import { notFound, redirect } from "next/navigation"
@@ -29,13 +28,12 @@ export default function PurchasePage({
 
 async function SuspendedComponent({
   params,
-  searchParams,
 }: {
   params: Promise<{ productId: string }>
   searchParams: Promise<{ authMode: string }>
 }) {
   const { productId } = await params
-  const { user } = await getCurrentUser({ allData: true })
+  const  user  = await getCurrentUser()
   const product = await getPublicProduct(productId)
 
   if (product == null) return notFound()
@@ -52,25 +50,13 @@ async function SuspendedComponent({
     )
   }
 
-  const { authMode } = await searchParams
-  const isSignUp = authMode === "signUp"
+ 
+ 
 
   return (
     <div className="container my-6 flex flex-col items-center">
       <PageHeader title="You need an account to make a purchase" />
-      {isSignUp ? (
-        <SignUp
-          routing="hash"
-          signInUrl={`/products/${productId}/purchase?authMode=signIn`}
-          forceRedirectUrl={`/products/${productId}/purchase`}
-        />
-      ) : (
-        <SignIn
-          routing="hash"
-          signUpUrl={`/products/${productId}/purchase?authMode=signUp`}
-          forceRedirectUrl={`/products/${productId}/purchase`}
-        />
-      )}
+      
     </div>
   )
 }

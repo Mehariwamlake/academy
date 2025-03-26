@@ -2,7 +2,7 @@
 
 import { z } from "zod"
 import { lessonSchema } from "../schemas/lessons"
-import { getCurrentUser } from "@/services/clerk"
+
 import {
   canCreateLessons,
   canDeleteLessons,
@@ -15,11 +15,12 @@ import {
   deleteLesson as deleteLessonDb,
   updateLessonOrders as updateLessonOrdersDb,
 } from "../db/lessons"
+import { getCurrentUser } from "@/features/auth/nextjs/currentUser"
 
 export async function createLesson(unsafeData: z.infer<typeof lessonSchema>) {
   const { success, data } = lessonSchema.safeParse(unsafeData)
-
-  if (!success || !canCreateLessons(await getCurrentUser())) {
+  const user = await getCurrentUser()
+  if (!success || !canCreateLessons({role: user?.role})) {
     return { error: true, message: "There was an error creating your lesson" }
   }
 
@@ -35,8 +36,8 @@ export async function updateLesson(
   unsafeData: z.infer<typeof lessonSchema>
 ) {
   const { success, data } = lessonSchema.safeParse(unsafeData)
-
-  if (!success || !canUpdateLessons(await getCurrentUser())) {
+  const user = await getCurrentUser()
+  if (!success || !canUpdateLessons({ role: user?.role})) {
     return { error: true, message: "There was an error updating your lesson" }
   }
 
@@ -46,7 +47,8 @@ export async function updateLesson(
 }
 
 export async function deleteLesson(id: string) {
-  if (!canDeleteLessons(await getCurrentUser())) {
+  const user = await getCurrentUser()
+  if (!canDeleteLessons({ role: user?.role})) {
     return { error: true, message: "Error deleting your lesson" }
   }
 
@@ -56,7 +58,8 @@ export async function deleteLesson(id: string) {
 }
 
 export async function updateLessonOrders(lessonIds: string[]) {
-  if (lessonIds.length === 0 || !canUpdateLessons(await getCurrentUser())) {
+  const user = await getCurrentUser()
+  if (lessonIds.length === 0 || !canUpdateLessons({ role: user?.role})) {
     return { error: true, message: "Error reordering your lessons" }
   }
 

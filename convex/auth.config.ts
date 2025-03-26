@@ -2,7 +2,7 @@
 export default {
     providers: [
       {
-        domain: "https://clerk.techvision.edu.et",
+        domain: "http://localhost:3000",
         applicationID: "convex",
       },
     ]

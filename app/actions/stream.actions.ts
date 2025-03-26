@@ -1,12 +1,14 @@
 "use server";
 
-import { auth } from "@clerk/nextjs/server";
+
+import { getCurrentUser } from "@/features/auth/nextjs/currentUser";
 import { StreamClient } from "@stream-io/node-sdk";
 
 
 export const streamTokenProvider = async () => {
   try {
-    const { userId }  = auth();
+    const user = await getCurrentUser();
+    const userId = user?.id
     console.log("DEBUG: userId result:", userId);
 
     if (!userId) throw new Error("User not authenticated");

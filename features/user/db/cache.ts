@@ -1,10 +1,10 @@
-import redis from "./redis";
+import { redisClient } from "@/redis/redis";
 
 
 const CACHE_TTL = 3600; // 1 hour
 
 export async function cacheGet<T>(key: string): Promise<T | null> {
-  const data = await redis.get(key);
+  const data = await redisClient.get(key);
   
   if (!data) return null; // Return null if no data is found
 
@@ -17,11 +17,11 @@ export async function cacheGet<T>(key: string): Promise<T | null> {
 }
 
 export async function cacheSet<T>(key: string, value: T, ttl = CACHE_TTL) {
-  await redis.set(key, JSON.stringify(value), { ex: ttl });
+  await redisClient.set(key, JSON.stringify(value), { ex: ttl });
 }
 
 export async function cacheDelete(key: string) {
-  await redis.del(key);
+  await redisClient.del(key);
 }
 
 export function getUserCacheKey(userId: string) {

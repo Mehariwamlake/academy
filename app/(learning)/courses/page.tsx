@@ -22,12 +22,14 @@ import {
   UserCourseAccessTable,
   UserLessonCompleteTable,
 } from "@/drizzle/schema"
+import { getCurrentUser } from "@/features/auth/nextjs/currentUser"
 import { cacheGet, cacheSet, getUserCourseAccessKey } from "@/features/courses/db/cache"
 import { wherePublicCourseSections } from "@/features/courseSections/permissions/sections"
 import { wherePublicLessons } from "@/features/lessons/permissions/lessons"
 import { formatPlural } from "@/lib/formats"
-import { getCurrentUser } from "@/services/clerk"
+
 import { and, countDistinct, eq } from "drizzle-orm"
+
 import Link from "next/link"
 import { Suspense } from "react"
 
@@ -61,10 +63,12 @@ export default function CoursesPage() {
 }
 
 async function CourseGrid() {
-  const { userId, redirectToSignIn } = await getCurrentUser()
-  if (userId == null) return redirectToSignIn()
+  const user = await getCurrentUser({ redirectIfNotFound: true })
 
-  const courses = await getUserCourses(userId)
+  
+ 
+
+  const courses = await getUserCourses(user!.id)
 
   if (courses.length === 0) {
     return (

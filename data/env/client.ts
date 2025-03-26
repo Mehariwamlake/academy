@@ -10,6 +10,7 @@ export const env = createEnv({
     NEXT_PUBLIC_SERVER_URL: z.string().min(1),
     NEXT_PUBLIC_STREAM_API_KEY: z.string().min(1),
     NEXT_PUBLIC_CONVEX_URL: z.string().min(1),
+    NEXT_PUBLIC_UPSTASH_REDIS_URL: z.string().min(1),
   },
   experimental__runtimeEnv: {
     NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY:
@@ -21,5 +22,6 @@ export const env = createEnv({
     NEXT_PUBLIC_SERVER_URL: process.env.NEXT_PUBLIC_SERVER_URL,
     NEXT_PUBLIC_STREAM_API_KEY: process.env.NEXT_PUBLIC_STREAM_API_KEY,
     NEXT_PUBLIC_CONVEX_URL: process.env.NEXT_PUBLIC_CONVEX_URL,
+    NEXT_PUBLIC_UPSTASH_REDIS_URL: process.env.NEXT_PUBLIC_UPSTASH_REDIS_URL,
   },
 })
