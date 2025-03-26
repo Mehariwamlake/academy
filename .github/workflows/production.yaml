@@ -1,70 +1,78 @@
 name: Vercel & Convex Production Deployment
 
 env:
-    VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-    VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-    POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
-    VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-    CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
-    CLERK_WEBHOOK: ${{ secrets.CLERK_WEBHOOK }}
-    CHAPA_SECRET_KEY: ${{ secrets.CHAPA_SECRET_KEY }}
-    STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
-    STREAM_SECRET_KEY: ${{ secrets.STREAM_SECRET_KEY }}
-    CONVEX_DEPLOYMENT: ${{ secrets.CONVEX_DEPLOYMENT }}
-    CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
-    DB_USER: ${{ secrets.DB_USER }}
-    DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
-    DB_NAME: ${{ secrets.DB_NAME }}
-    DB_HOST: ${{ secrets.DB_HOST }}
-    DB_CA_CERT_PATH: ${{ secrets.DB_CA_CERT_PATH }}
-    DB_PORT: ${{ secrets.DB_PORT }}
-    CLERK_WEBHOOK_SECRET: ${{ secrets.CLERK_WEBHOOK_SECRET }}
-    CLERK_ENCRYPTION_KEY: ${{ secrets.CLERK_ENCRYPTION_KEY }}
-    
+  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+  POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
+  VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+  CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
+  CLERK_WEBHOOK: ${{ secrets.CLERK_WEBHOOK }}
+  CHAPA_SECRET_KEY: ${{ secrets.CHAPA_SECRET_KEY }}
+  STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
+  STREAM_SECRET_KEY: ${{ secrets.STREAM_SECRET_KEY }}
+  CONVEX_DEPLOYMENT: ${{ secrets.CONVEX_DEPLOYMENT }}
+  CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
+  DB_USER: ${{ secrets.DB_USER }}
+  DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+  DB_NAME: ${{ secrets.DB_NAME }}
+  DB_HOST: ${{ secrets.DB_HOST }}
+  DB_CA_CERT_PATH: ${{ secrets.DB_CA_CERT_PATH }}
+  DB_PORT: ${{ secrets.DB_PORT }}
+  CLERK_WEBHOOK_SECRET: ${{ secrets.CLERK_WEBHOOK_SECRET }}
+  CLERK_ENCRYPTION_KEY: ${{ secrets.CLERK_ENCRYPTION_KEY }}
+  NEXT_PUBLIC_UPSTASH_REDIS_URL: ${{ secrets.NEXT_PUBLIC_UPSTASH_REDIS_URL }}
+  UPSTASH_REDIS_TOKEN: ${{ secrets.UPSTASH_REDIS_TOKEN }}
+
+  OAUTH_REDIRECT_URL_BASE: ${{ secrets.OAUTH_REDIRECT_URL_BASE }}
+  DISCORD_CLIENT_ID: ${{ secrets.DISCORD_CLIENT_ID }}
+  DISCORD_CLIENT_SECRET: ${{ secrets.DISCORD_CLIENT_SECRET }}
+  GITHUB_CLIENT_ID: ${{ secrets.GITHUB_CLIENT_ID }}
+  GITHUB_CLIENT_SECRET: ${{ secrets.GITHUB_CLIENT_SECRET }}
+
 on:
-    push:
-        branches:
-            - main
+  push:
+    branches:
+      - main
 
 jobs:
-    Deploy-Production:
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout Repository
-              uses: actions/checkout@v3
+  Deploy-Production:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
 
-            - name: Set up Node.js
-              uses: actions/setup-node@v2
-              with:
-                node-version: '20'
-            
-            - name: Install Dependencies
-              run: npm install
+      - name: Set up Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: "20"
 
-            - name: Install Vercel CLI
-              run: npm install --global vercel
+      - name: Install Dependencies
+        run: npm install
 
-            - name: Debug Environment Variables
-              run: env | grep CONVEX
+      - name: Install Vercel CLI
+        run: npm install --global vercel
 
-            - name: Generate Drizzle Client
-              env:
-                POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
-              run: npx drizzle-kit generate:pg
-              
-            - name: Update Convex CLI
-              run: npm install -g convex
+      - name: Debug Environment Variables
+        run: env | grep CONVEX
 
-            - name: Deploy Convex
-              env:
-                CONVEX_DEPLOYMENT: ${{ secrets.CONVEX_DEPLOY_KEY }}
-              run: npx convex deploy --cmd "npm run build"
+      - name: Generate Drizzle Client
+        env:
+          POSTGRES_URL: ${{ secrets.POSTGRES_URL }}
+        run: npx drizzle-kit generate:pg
 
-            - name: Pull Vercel Environment Information
-              run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+      - name: Update Convex CLI
+        run: npm install -g convex
 
-            - name: Build Project Artifacts
-              run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+      - name: Deploy Convex
+        env:
+          CONVEX_DEPLOYMENT: ${{ secrets.CONVEX_DEPLOY_KEY }}
+        run: npx convex deploy --cmd "npm run build"
 
-            - name: Deploy Project Artifacts to Vercel
-              run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+      - name: Pull Vercel Environment Information
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Build Project Artifacts
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy Project Artifacts to Vercel
+        run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
