@@ -1,16 +1,24 @@
 
 import { Id } from "../../../../convex/_generated/dataModel";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../../../../convex/_generated/api";
 import toast from "react-hot-toast";
 import { MessageSquare } from "lucide-react";
 import Comment from "./Comment";
 import CommentForm from "./CommentForm";
-import { getCurrentUser } from "@/features/auth/nextjs/currentUser";
+import { fetchUser } from "@/features/auth/fetchUser";
 
-async function Comments({ snippetId }: { snippetId: Id<"snippets"> }) {
-  const user = await getCurrentUser()
+
+interface User {
+  id: string;
+  email: string;
+  name: string;
+  role: string;
+}
+function Comments({ snippetId }: { snippetId: Id<"snippets"> }) {
+  const [user, setUser] = useState<User | null>(null);
+  const [isFetching, setIsFetching] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [deletinCommentId, setDeletingCommentId] = useState<string | null>(null);
 
@@ -18,11 +26,24 @@ async function Comments({ snippetId }: { snippetId: Id<"snippets"> }) {
   const addComment = useMutation(api.snippets.addComment);
   const deleteComment = useMutation(api.snippets.deleteComment);
 
+  useEffect(() => {
+    const loadUser = async () => {
+      const currentUser = await fetchUser();
+      setUser(currentUser);
+      setIsFetching(false);
+    };
+
+    loadUser();
+  }, []);
+  if (!user?.id) {
+    toast.error("User not found");
+    return;
+  }
   const handleSubmitComment = async (content: string) => {
     setIsSubmitting(true);
 
     try {
-      await addComment({ snippetId, content });
+      await addComment({ snippetId, content, userId: user.id });
     } catch (error) {
       console.log("Error adding comment:", error);
       toast.error("Something went wrong");
@@ -35,7 +56,7 @@ async function Comments({ snippetId }: { snippetId: Id<"snippets"> }) {
     setDeletingCommentId(commentId);
 
     try {
-      await deleteComment({ commentId });
+      await deleteComment({ commentId, userId: user.id });
     } catch (error) {
       console.log("Error deleting comment:", error);
       toast.error("Something went wrong");
@@ -59,7 +80,7 @@ async function Comments({ snippetId }: { snippetId: Id<"snippets"> }) {
         ) : (
           <div className="bg-[#0a0a0f] rounded-xl p-6 text-center mb-8 border border-[#ffffff0a]">
             <p className="text-[#808086] mb-4">Sign in to join the discussion</p>
-            
+
           </div>
         )}
 

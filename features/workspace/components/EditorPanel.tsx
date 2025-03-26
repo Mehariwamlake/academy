@@ -38,7 +38,7 @@ function EditorPanel() {
   };
   useEffect(() => {
     const savedCode = localStorage.getItem(`editor-code-${codeQuestion}`);
-    const newCode = savedCode || LANGUAGE_CONFIG[language]?.defaultCode || "";
+    
     const newCodeQuestion = savedCode || CODE_QUESTIONS[codeQuestion]?.starterCode || "";
     if (editor) editor.setValue(newCodeQuestion);
   }, [codeQuestion, editor]);

@@ -3,7 +3,7 @@ import { Id } from "../../../convex/_generated/dataModel";
 import { useMutation, useQuery } from "convex/react";
 import { api } from "../../../convex/_generated/api";
 import toast from "react-hot-toast";
-import { MessageSquareIcon, StarIcon } from "lucide-react";
+import { MessageSquareIcon, StarIcon, User } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -22,6 +22,8 @@ import { Label } from "../../../components/interview/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../../components/interview/select";
 import { Textarea } from "../../../components/interview/textarea";
 import { Button } from "@/components/ui/button";
+import { getCurrentUser } from "@/features/auth/nextjs/currentUser";
+
 
 function CommentDialog({ interviewId }: { interviewId: Id<"interviews"> }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -33,6 +35,11 @@ function CommentDialog({ interviewId }: { interviewId: Id<"interviews"> }) {
   const existingComments = useQuery(api.comments.getComments, { interviewId });
 
   const handleSubmit = async () => {
+    const user = await getCurrentUser()
+    if (!user?.id) {
+      toast.error("User not found");
+      return;
+    }
     if (!comment.trim()) return toast.error("Please enter comment");
 
     try {
@@ -40,6 +47,7 @@ function CommentDialog({ interviewId }: { interviewId: Id<"interviews"> }) {
         interviewId,
         content: comment.trim(),
         rating: parseInt(rating),
+        interviewerId: user?.id,
       });
 
       toast.success("Comment submitted");

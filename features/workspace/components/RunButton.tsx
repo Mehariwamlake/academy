@@ -47,6 +47,7 @@ function RunButton() {
 
     if (user.id && result) {
       await saveExecution({
+        userId: user.id,
         language,
         code: result.code,
         output: result.output || undefined,

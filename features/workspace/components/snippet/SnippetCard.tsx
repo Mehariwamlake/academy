@@ -3,7 +3,7 @@ import { Snippet } from "@/features/workspace/schema/types";
 
 import { useMutation } from "convex/react";
 import { api } from "../../../../convex/_generated/api"; // Ensure this path is correct and the api object contains snippets.deleteSnippet
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { motion } from "framer-motion";
 import Link from "next/link";
@@ -11,18 +11,38 @@ import { Clock, Trash2, User } from "lucide-react";
 import Image from "next/image";
 import toast from "react-hot-toast";
 import StarButton from "@/components/StarButton";
-import { getCurrentUser } from "@/features/auth/nextjs/currentUser";
+import { fetchUser } from "@/features/auth/fetchUser";
 
-async function SnippetCard({ snippet }: { snippet: Snippet }) {
-  const user = await getCurrentUser()
+
+interface User {
+  id: string;
+  email: string;
+  name: string;
+  role: string;
+}
+function SnippetCard({ snippet }: { snippet: Snippet }) {
+  const [user, setUser] = useState<User | null>(null);
+  const [isFetching, setIsFetching] = useState(true);
   const deleteSnippet = useMutation(api.snippets.deleteSnippet);
   const [isDeleting, setIsDeleting] = useState(false);
 
+  useEffect(() => {
+    const loadUser = async () => {
+      const currentUser = await fetchUser();
+      setUser(currentUser);
+      setIsFetching(false);
+    };
+
+    loadUser();
+  }, []);
   const handleDelete = async () => {
     setIsDeleting(true);
-
+    if (!user?.id) {
+      toast.error("User not found");
+      return;
+    }
     try {
-      await deleteSnippet({ snippetId: snippet._id });
+      await deleteSnippet({ snippetId: snippet._id, userId: user.id });
     } catch (error) {
       console.log("Error deleting snippet:", error);
       toast.error("Error deleting snippet");
@@ -81,7 +101,9 @@ async function SnippetCard({ snippet }: { snippet: Snippet }) {
                 className="absolute top-5 right-5 z-10 flex gap-4 items-center"
                 onClick={(e) => e.preventDefault()}
               >
-                <StarButton snippetId={snippet._id} />
+
+                {user?.id && <StarButton snippetId={snippet._id} userId={user.id} />}
+
 
                 {user?.id === snippet.userId && (
                   <div className="z-10" onClick={(e) => e.preventDefault()}>
@@ -89,11 +111,10 @@ async function SnippetCard({ snippet }: { snippet: Snippet }) {
                       onClick={handleDelete}
                       disabled={isDeleting}
                       className={`group flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all duration-200
-                                  ${
-                                    isDeleting
-                                      ? "bg-red-500/20 text-red-400 cursor-not-allowed"
-                                      : "bg-gray-500/10 text-gray-400 hover:bg-red-500/10 hover:text-red-400"
-                                  }
+                                  ${isDeleting
+                          ? "bg-red-500/20 text-red-400 cursor-not-allowed"
+                          : "bg-gray-500/10 text-gray-400 hover:bg-red-500/10 hover:text-red-400"
+                        }
                                 `}
                     >
                       {isDeleting ? (

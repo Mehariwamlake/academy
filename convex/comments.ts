@@ -7,16 +7,16 @@ export const addComment = mutation({
     interviewId: v.id("interviews"),
     content: v.string(),
     rating: v.number(),
+    interviewerId: v.string(),
   },
   handler: async (ctx, args) => {
-    const identity = await ctx.auth.getUserIdentity();
-    if (!identity) throw new Error("Unauthorized");
+    
 
     return await ctx.db.insert("comments", {
       interviewId: args.interviewId,
       content: args.content,
       rating: args.rating,
-      interviewerId: identity.subject,
+      interviewerId: args.interviewerId,
     });
   },
 });

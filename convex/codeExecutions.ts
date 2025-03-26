@@ -4,6 +4,7 @@ import { paginationOptsValidator } from "convex/server";
 
 export const saveExecution = mutation({
   args: {
+    userId: v.string(),
     language: v.string(),
     code: v.string(),
     // we could have either one of them, or both at the same time
@@ -11,21 +12,12 @@ export const saveExecution = mutation({
     error: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
-    const identity = await ctx.auth.getUserIdentity();
-    if (!identity) throw new ConvexError("Not authenticated");
-
-    // check pro status
-    const user = await ctx.db
-      .query("users")
-      .withIndex("by_user_id")
-      .filter((q) => q.eq(q.field("userId"), identity.subject))
-      .first();
-
+    
     
 
     await ctx.db.insert("codeExecutions", {
       ...args,
-      userId: identity.subject,
+    
     });
   },
 });

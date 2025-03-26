@@ -1,16 +1,34 @@
 import { useCodeEditorStore } from "@/features/workspace/db/local/useCodeEditorStore";
 import { useMutation } from "convex/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "../../../convex/_generated/api";
 import { X } from "lucide-react";
 import toast from "react-hot-toast";
+import { fetchUser } from "@/features/auth/fetchUser";
 
+interface User {
+  id: string;
+  email: string;
+  name: string;
+  role: string;
+}
 function ShareSnippetDialog({ onClose }: { onClose: () => void }) {
+  const [user, setUser] = useState<User | null>(null);
+  const [isFetching, setIsFetching] = useState(true);
   const [title, setTitle] = useState("");
   const [isSharing, setIsSharing] = useState(false);
   const { language, getCode } = useCodeEditorStore();
   const createSnippet = useMutation(api.snippets.createSnippet);
 
+   useEffect(() => {
+       const loadUser = async () => {
+         const currentUser = await fetchUser();
+         setUser(currentUser);
+         setIsFetching(false);
+       };
+       
+       loadUser();
+     }, []);
   const handleShare = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -18,7 +36,14 @@ function ShareSnippetDialog({ onClose }: { onClose: () => void }) {
 
     try {
       const code = getCode();
-      await createSnippet({ title, language, code });
+      
+      
+      if (!user?.id || !user?.name) {
+        toast.error("User not found");
+        return;
+      }
+      
+      await createSnippet({ userId: user.id, userName: user.name, title, language, code });
       onClose();
       setTitle("");
       toast.success("Snippet shared successfully");

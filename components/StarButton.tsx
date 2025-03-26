@@ -5,11 +5,11 @@ import { api } from "../convex/_generated/api";
 import { Star } from "lucide-react";
 
 
-function StarButton({ snippetId }: { snippetId: Id<"snippets"> }) {
+function StarButton({ snippetId, userId }: { snippetId: Id<"snippets">, userId: string }) {
   
 
-  const isStarred = useQuery(api.snippets.isSnippetStarred, { snippetId });
-  const starCount = useQuery(api.snippets.getSnippetStarCount, { snippetId });
+  const isStarred = useQuery(api.snippets.isSnippetStarred, { snippetId, userId });
+  const starCount = useQuery(api.snippets.getSnippetStarCount, { snippetId, });
  
 
   

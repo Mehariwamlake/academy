@@ -18,6 +18,7 @@ const Topbar = () => {
     { label: "About", path: "/about-us" },
     { label: "Contact Us", path: "/contact-us" },
     { label: "Scholarship", path: "/scholarship" },
+    { label: "Courses", path: "/courses" },
   ];
 
  

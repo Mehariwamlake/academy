@@ -7,6 +7,7 @@ const getInitialState = () => {
   // if we're on the server, return default values
   if (typeof window === "undefined") {
     return {
+      userId: '',
       language: "python",
       fontSize: 16,
       theme: "vs-dark",

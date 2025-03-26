@@ -37,7 +37,7 @@ interface ProfileHeaderProps {
 
 function ProfileHeader({ userStats, userData, user }: ProfileHeaderProps) {
 
-  const starredSnippets = useQuery(api.snippets.getStarredSnippets);
+  const starredSnippets = useQuery(api.snippets.getStarredSnippets, { userId: userData.userId });
   const STATS = [
     {
       label: "Code Executions",
