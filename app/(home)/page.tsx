@@ -1,77 +1,62 @@
-'use client'
-import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import { LogOutButton } from "@/features/auth/nextjs/components/LogOutButton"
+import { db } from "@/drizzle/db";
+import { ProductTable } from "@/drizzle/schema";
+import FaqList from "@/features/home/components/faq";
+import ClientComponent from "@/features/home/components/HeroSection";
+import JoinOver from "@/features/home/components/Join-over";
+import LearingPlatform from "@/features/home/components/learing-platform";
+import Skill_gain from "@/features/home/components/skill_gain";
+import SlidesPerView from "@/features/home/components/slide_events";
+import { ProductCard } from "@/features/products/components/ProductCard";
+import { wherePublicProducts } from "@/features/products/permissions/products";
+import { asc } from "drizzle-orm";
 
-import Link from "next/link"
-import SyncUserButton from "./bu"
-import { useUserStore } from "@/features/auth/store/userStore"
-import { useEffect } from "react"
-import { fetchUser } from "@/features/auth/fetchUser"
-
-export default function HomePage() {
-  const { user, setUser, clearUser } = useUserStore();
-  useEffect(() => {
-    const fetchUserData = async () => {
-      const fetchedUser = await fetchUser(); // Replace with your fetch logic
-
-      if (fetchedUser) {
-        setUser(fetchedUser); // Set the user if valid
-      } else {
-        clearUser(); // Clear user if fetchedUser is null or invalid
-      }
-    };
-
-    fetchUserData();
-
-    return () => {
-      clearUser();  // Clear user data on component unmount
-    };
-  }, [setUser, clearUser]);
-
-  if (!user) return <div>Loading...</div>;
-  
-  
-  return (
-    <div className="container mx-auto p-4">
-      <div>
-        <h2>User Dashboard</h2>
-        <SyncUserButton  />
-      </div>
-      {user == null ? (
-        <div className="flex gap-4">
-          <Button asChild>
-            <Link href="/sign-in">Sign In</Link>
-          </Button>
-          <Button asChild>
-            <Link href="/sign-up">Sign Up</Link>
-          </Button>
-        </div>
-      ) : (
-        <Card className="max-w-[500px] mt-4">
-          <CardHeader>
-            <CardTitle>User: {user.name}</CardTitle>
-            <CardDescription>Role: {user.role}</CardDescription>
-          </CardHeader>
-          <CardFooter className="flex gap-4">
-            <Button asChild variant="outline">
-              <Link href="/private">Private Page</Link>
-            </Button>
-            {user.role === "admin" && (
-              <Button asChild variant="outline">
-                <Link href="/admin">Admin Page</Link>
-              </Button>
-            )}
-            <LogOutButton />
-          </CardFooter>
-        </Card>
-      )}
-    </div>
-  )
-}
+ 
+ 
+ 
+ export default async function Home() {
+   // Fetch categories and courses concurrently
+   const products = await getPublicProducts()
+ 
+   return (
+     <>
+       <div className="flex flex-col bg-[#F2F0EF] dark:bg-gray-900 dark:from-gray-900 dark:via-gray-800 dark:to-gray-700">
+         <div className="pt-20">
+           <ClientComponent/>
+          
+           
+         </div>
+ 
+         <SlidesPerView />
+         <Skill_gain />
+ 
+         
+         <LearingPlatform />
+         <div className="container my-6">
+           <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4">
+             {products.map(product => (
+               <ProductCard  priceInDollars={0} key={product.id} {...product} />
+             ))}
+           </div>
+         </div>
+ 
+         <FaqList />
+         <JoinOver />
+       </div>
+     </>
+   );
+ }
+ async function getPublicProducts() {
+ 
+ 
+   return db.query.ProductTable.findMany({
+     columns: {
+       id: true,
+       name: true,
+       description: true,
+ 
+       imageUrl: true,
+     },
+     where: wherePublicProducts,
+     orderBy: asc(ProductTable.name),
+   })
+ }

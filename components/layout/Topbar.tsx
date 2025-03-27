@@ -1,14 +1,36 @@
 "use client";
 
-
-import { Menu } from "lucide-react";
+import { Loader2, Menu } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Button } from "../ui/button";
+import { useEffect } from "react";
+import { useUserStore } from "@/features/auth/store/userStore";
+import { fetchUser } from "@/features/auth/fetchUser";
 
 const Topbar = () => {
-
+  const { user, setUser, clearUser } = useUserStore();
+    useEffect(() => {
+      const fetchUserData = async () => {
+        const fetchedUser = await fetchUser(); // Replace with your fetch logic
+  
+        if (fetchedUser) {
+          setUser(fetchedUser); // Set the user if valid
+        } else {
+          clearUser(); // Clear user if fetchedUser is null or invalid
+        }
+      };
+  
+      fetchUserData();
+  
+      return () => {
+        clearUser();  // Clear user data on component unmount
+      };
+    }, [setUser, clearUser]);
+  
+    
 
 
 
@@ -18,10 +40,10 @@ const Topbar = () => {
     { label: "About", path: "/about-us" },
     { label: "Contact Us", path: "/contact-us" },
     { label: "Scholarship", path: "/scholarship" },
-    { label: "Courses", path: "/courses" },
+ 
   ];
 
- 
+  if (!user) return <Loader2></Loader2>;
 
   return (
     <div className="flex justify-between items-center p-4 bg-[#F2F0EF] dark:bg-gray-900">
@@ -75,8 +97,27 @@ const Topbar = () => {
             </SheetContent>
           </Sheet>
         </div>
-
-        
+                
+        {/* Auth Button */}
+        {user ? (
+          <>
+            <Link href="/courses">
+            
+              <Button className="text-sm rounded-full md:h-11 md:px-8">
+                
+                Get Started
+              </Button>
+            </Link>
+            
+            
+          </>
+        ) : (
+          <Link href="/sign-in">
+            <Button className="text-sm" size="lg">
+              Sign In
+            </Button>
+          </Link>
+        )}
          
       </div>
     </div>
