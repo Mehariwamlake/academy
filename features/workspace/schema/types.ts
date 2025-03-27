@@ -79,3 +79,11 @@ export interface Snippet {
 
 
 
+export interface User {
+  
+  userId: string;
+  role: string;
+  email: string;
+  name: string;
+}
+

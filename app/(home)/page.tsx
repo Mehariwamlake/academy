@@ -1,4 +1,4 @@
-
+'use client'
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -8,12 +8,35 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { LogOutButton } from "@/features/auth/nextjs/components/LogOutButton"
-import { getCurrentUser } from "@/features/auth/nextjs/currentUser"
+
 import Link from "next/link"
 import SyncUserButton from "./bu"
+import { useUserStore } from "@/features/auth/store/userStore"
+import { useEffect } from "react"
+import { fetchUser } from "@/features/auth/fetchUser"
 
-export default async function HomePage() {
-  const fullUser = await getCurrentUser({ withFullUser: true })
+export default function HomePage() {
+  const { user, setUser, clearUser } = useUserStore();
+  useEffect(() => {
+    const fetchUserData = async () => {
+      const fetchedUser = await fetchUser(); // Replace with your fetch logic
+
+      if (fetchedUser) {
+        setUser(fetchedUser); // Set the user if valid
+      } else {
+        clearUser(); // Clear user if fetchedUser is null or invalid
+      }
+    };
+
+    fetchUserData();
+
+    return () => {
+      clearUser();  // Clear user data on component unmount
+    };
+  }, [setUser, clearUser]);
+
+  if (!user) return <div>Loading...</div>;
+  
   
   return (
     <div className="container mx-auto p-4">
@@ -21,7 +44,7 @@ export default async function HomePage() {
         <h2>User Dashboard</h2>
         <SyncUserButton  />
       </div>
-      {fullUser == null ? (
+      {user == null ? (
         <div className="flex gap-4">
           <Button asChild>
             <Link href="/sign-in">Sign In</Link>
@@ -33,14 +56,14 @@ export default async function HomePage() {
       ) : (
         <Card className="max-w-[500px] mt-4">
           <CardHeader>
-            <CardTitle>User: {fullUser.name}</CardTitle>
-            <CardDescription>Role: {fullUser.role}</CardDescription>
+            <CardTitle>User: {user.name}</CardTitle>
+            <CardDescription>Role: {user.role}</CardDescription>
           </CardHeader>
           <CardFooter className="flex gap-4">
             <Button asChild variant="outline">
               <Link href="/private">Private Page</Link>
             </Button>
-            {fullUser.role === "admin" && (
+            {user.role === "admin" && (
               <Button asChild variant="outline">
                 <Link href="/admin">Admin Page</Link>
               </Button>
