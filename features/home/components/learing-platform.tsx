@@ -41,17 +41,32 @@ function LearingPlatform() {
                     {/* Right Section */}
                     <div className="w-full md:w-3/4 flex justify-center md:justify-end">
                         <div className="w-full md:w-80%] lg:w-[90%] xl:w-[100%]">
-                            
+
+                        </div>
+                    </div>
+                    <div className="w-full h-full absolute">
+                        <div className="w-full h-full z-[-10] opacity-30 absolute flex items-center justify-center bg-cover">
+                            <video
+                                className="w-full h-auto"
+                                preload="false"
+                                playsInline
+                                loop
+                                muted
+                                autoPlay
+                                src="/home/cards-video.webm"
+                            />
                         </div>
                     </div>
                 </div>
+
             </div>
 
 
 
 
-        
+
             <div className='text-center mt-10 md:mt-32'>
+
                 <h1 className='text-3xl md:text-5xl lg:text-7xl font-semibold text-[#00d38d] mb-4 text-center' >
                     Earn a certificate of completion
                 </h1>

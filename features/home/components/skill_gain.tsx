@@ -3,7 +3,7 @@ import React from 'react';
 function Skill_gain() {
     return (
         <>
-            <div className="flex flex-col md:flex-row items-center justify-center px-6 py-12 space-y-12 md:space-y-0 md:space-x-12 text-center bg-gradient-to-b from-white to-gray-100 dark:from-gray-800 dark:to-gray-900 md:mt-20">
+            <div className="flex flex-col md:flex-row items-center justify-center px-6 py-12 space-y-12 md:space-y-0 md:space-x-12 text-center bg-transparent md:mt-20">
                 <div className="flex-1">
                     <h1 className="text-4xl sm:text-5xl font-extrabold text-gray-800 dark:text-white mb-10">
                         Learn Software Development <span className="text-[#00d38d]">from the ground up</span>

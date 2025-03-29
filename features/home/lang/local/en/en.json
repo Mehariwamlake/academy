@@ -1,8 +1,10 @@
 {
     "Home": {
         "_comment": "Home page translations",
-        "welcom1": "The Coding Bootcamp",
-        "welcom2": "That Empowers your success",
+        "welcom1": "Welcome to",
+        "welcom2": "Tech Vision",
+        "welcom3": "That Empowers your success",
+        "learn-web": "We're changing the game to help you level-up your coding journey.",
         "time": "Full-Time or Part-Time",
         "place": "Online or On Campus",
         "experience": "From Zero Experience to Job Ready"

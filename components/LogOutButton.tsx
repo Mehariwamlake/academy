@@ -20,6 +20,7 @@ import {
   DialogTrigger,
 } from "./ui/dialog";
 import { Button } from "./ui/button";
+import { logOut } from "@/features/auth/nextjs/actions";
 
 
 const LogOutButton = () => {
@@ -87,6 +88,7 @@ const LogOutButton = () => {
                 <Button
                   className="w-full rounded-md hover:scale-100"
                   variant="destructive"
+                  onClick={async () => await logOut()}
                 >
                   Sign Out
                 </Button>

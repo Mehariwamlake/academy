@@ -44,7 +44,7 @@ export default function SlidesPerView() {
             onClick={() => handleButtonClick(index)}
             className={`py-2 px-4 rounded-lg font-semibold transition-all ${selectedIndex === index
                 ? "bg-[#00d38d] text-white shadow-lg dark:shadow-[#00d38d]/50"
-                : "bg-gray-200 dark:bg-gray-700 text-black dark:text-gray-300"
+                : "bg-gray-200 dark:bg-transparent text-black dark:text-gray-300"
               }`}
           >
             {level}
@@ -54,7 +54,7 @@ export default function SlidesPerView() {
       
       {/* Course Details */}
       {selectedCourse && (
-        <div className="border-2 border-[#00d38d] rounded-xl md:rounded-full p-6 shadow-lg bg-[#F2F0EF] dark:bg-gray-800">
+        <div className="border-2 border-[#00d38d] rounded-xl md:rounded-full p-6 shadow-lg bg-transparent">
 
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 ">
             {[

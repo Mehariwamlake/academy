@@ -28,7 +28,7 @@ export function ProductCard({
   description: string
 }) {
   return (
-    <Card className="overflow-hidden flex flex-col w-full max-w-[500px] mx-auto ">
+    <Card className="overflow-hidden flex flex-col w-full max-w-[500px] mx-auto bg-transparent">
       <div className="relative aspect-video w-full">
         <Image src={imageUrl} alt={name} fill className="object-cover" />
       </div>

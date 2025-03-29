@@ -12,7 +12,7 @@ import i18next from 'i18next';
 
 const text = "50+ Learners Enrolled";
 
-export default function ClientComponent({}) {
+export default function ClientComponent({ }) {
   const { t } = useTranslation('translation');
   const [isClient, setIsClient] = useState(false);
 
@@ -29,19 +29,20 @@ export default function ClientComponent({}) {
   };
 
   return (
-    
-    
+
+
     <motion.div
       className="h-full"
       initial={{ y: "-200vh" }}
       animate={{ y: "0%" }}
       transition={{ duration: 1 }}
     >
-      <div className="h-full flex flex-col-reverse lg:flex-row px-4 sm:px-6 md:px-8 lg:px-16 xl:px-24 gap-6 ">
+      <div className="h-full flex flex-col-reverse lg:flex-row px-4 sm:px-6 md:px-8 lg:px-16 xl:px-24 gap-6 relative">
+        
         <button onClick={() => changeLanguage('en')}>en</button>
         <button onClick={() => changeLanguage('am')}>am</button>
-        
-     
+
+
         {/* TEXT CONTAINER */}
         <div className="w-full lg:w-3/4 xl:w-3/4 flex flex-col gap-6 md:gap-8 justify-center text-center lg:text-left">
           <motion.h1
@@ -68,7 +69,7 @@ export default function ClientComponent({}) {
           >
             Learn web development basics like HTML, CSS, and JavaScript. Discover courses to become an expert in programming and software engineering.
           </motion.p>
-          
+
           <motion.ul
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
