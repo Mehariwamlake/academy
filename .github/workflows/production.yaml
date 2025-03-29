@@ -44,7 +44,7 @@ jobs:
           node-version: "20"
 
       - name: Install Dependencies
-        run: npm install --force
+        run: npm install --legacy-peer-deps
 
       - name: Install Vercel CLI
         run: npm install --global vercel
