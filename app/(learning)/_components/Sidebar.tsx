@@ -155,7 +155,7 @@ export function LearningSidebar() {
           <SidebarGroupContent>
             <SidebarMenu>
               {filteredItems.map((item, index) => {
-                const isActive = pathname === item.url; // Check if the item is active
+                
                 return item.items?.length ? ( // If item has sub-items, make it collapsible
                   <Collapsible key={item.title} defaultOpen={index === 1} className="group/collapsible">
                     <SidebarMenuItem>
