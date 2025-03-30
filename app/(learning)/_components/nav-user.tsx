@@ -9,11 +9,7 @@ import {
   Sparkles,
 } from "lucide-react"
 
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "@/components/ui/avatar"
+
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -32,6 +28,11 @@ import {
 import { useUserStore } from "@/features/auth/store/userStore"
 import { useEffect } from "react"
 import { fetchUser } from "@/features/auth/fetchUser"
+import { 
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+ } from "@/components/ui/avatar";
 
 export function NavUser() {
     const { user, setUser, clearUser } = useUserStore();

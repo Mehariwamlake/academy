@@ -11,7 +11,7 @@ import {
   Minus,
   User2,
   Command,
- 
+
 
 } from "lucide-react"
 
@@ -154,47 +154,47 @@ export function LearningSidebar() {
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {filteredItems.map((item, index) => (
-                <Collapsible
-                  key={item.title}
-                  defaultOpen={index === 1}
-                  className="group/collapsible"
-                >
-                  <SidebarMenuItem>
-                    <CollapsibleTrigger asChild>
-                      <SidebarMenuButton>
-                        <item.icon />
-                        {item.title}{" "}
-                        {item.items?.length ? ( // ✅ Show only if sub-items exist
-                          <>
-                            <Plus className="ml-auto group-data-[state=open]/collapsible:hidden" />
-                            <Minus className="ml-auto group-data-[state=closed]/collapsible:hidden" />
-                          </>
-                        ) : null}
-                      </SidebarMenuButton>
-                    </CollapsibleTrigger>
-                    {item.items?.length ? (
+              {filteredItems.map((item, index) => {
+                const isActive = pathname === item.url; // Check if the item is active
+                return item.items?.length ? ( // If item has sub-items, make it collapsible
+                  <Collapsible key={item.title} defaultOpen={index === 1} className="group/collapsible">
+                    <SidebarMenuItem>
+                      <CollapsibleTrigger asChild>
+                        <SidebarMenuButton>
+                          <item.icon />
+                          {item.title}
+                          <Plus className="ml-auto group-data-[state=open]/collapsible:hidden" />
+                          <Minus className="ml-auto group-data-[state=closed]/collapsible:hidden" />
+                        </SidebarMenuButton>
+                      </CollapsibleTrigger>
                       <CollapsibleContent>
                         <SidebarMenuSub>
-                          {item.items.map((item) => (
-                            <SidebarMenuSubItem key={item.title}>
-                              <SidebarMenuSubButton
-                                asChild
-                                isActive={pathname === item.url}
-                              >
-                                <a href={item.url}>
-                                  <item.icon />
-                                  {item.title}
-                                </a>
+                          {item.items.map((subItem) => (
+                            <SidebarMenuSubItem key={subItem.title}>
+                              <SidebarMenuSubButton asChild isActive={pathname === subItem.url}>
+                                <Link href={subItem.url}>
+                                  <subItem.icon />
+                                  {subItem.title}
+                                </Link>
                               </SidebarMenuSubButton>
                             </SidebarMenuSubItem>
                           ))}
                         </SidebarMenuSub>
                       </CollapsibleContent>
-                    ) : null}
+                    </SidebarMenuItem>
+                  </Collapsible>
+                ) : (
+                  // If the item has no sub-items, it should be a clickable link
+                  <SidebarMenuItem key={item.title} >
+                    <SidebarMenuButton asChild>
+                      <Link href={item.url} >
+                        <item.icon />
+                        {item.title}
+                      </Link>
+                    </SidebarMenuButton>
                   </SidebarMenuItem>
-                </Collapsible>
-              ))}
+                );
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

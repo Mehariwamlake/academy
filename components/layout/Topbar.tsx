@@ -9,7 +9,11 @@ import { Button } from "../ui/button";
 import { useCallback, useEffect, useState } from "react";
 import { useUserStore } from "@/features/auth/store/userStore";
 import { fetchUser } from "@/features/auth/fetchUser";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { 
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+ } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
