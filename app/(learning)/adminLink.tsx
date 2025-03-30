@@ -1,3 +1,4 @@
+'use server'
 import { getCurrentUser } from "@/features/auth/nextjs/currentUser"
 import { canAccessAdminPages } from "@/permissions/general"
 import Link from "next/link"
