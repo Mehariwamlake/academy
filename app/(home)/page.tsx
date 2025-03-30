@@ -6,6 +6,7 @@ import LearingPlatform from "@/features/home/components/learing-platform";
 import Products from "@/features/home/components/Products";
 import Skill_gain from "@/features/home/components/skill_gain";
 import SlidesPerView from "@/features/home/components/slide_events";
+import SyncUserButton from "./bu";
 
 
 
@@ -41,6 +42,7 @@ export default function Home() {
 
         <FaqList />
         <JoinOver />
+        <SyncUserButton  />
       </div>
     </>
   );
