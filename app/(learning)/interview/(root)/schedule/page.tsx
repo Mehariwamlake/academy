@@ -1,17 +1,9 @@
 "use client";
 
-import LoaderUI from "@/features/interview/components/LoaderUI";
-import { useUserRole } from "@/features/interview/db/local/useUserRole";
-import { useRouter } from "next/navigation";
 import InterviewScheduleUI from "./InterviewScheduleUI";
 
 function SchedulePage() {
-  const router = useRouter();
-
-  const { isInterviewer, isLoading } = useUserRole();
-
-  if (isLoading) return <LoaderUI />;
-  if (!isInterviewer) return router.push("/");
+  
 
   return <InterviewScheduleUI />;
 }

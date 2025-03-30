@@ -16,7 +16,7 @@ export default function Home() {
   const router = useRouter();
 
   const { isInterviewer, isLoading } = useUserRole();
-  const interviews = useQuery(api.interviews.getMyInterviews);
+  const interviews = useQuery(api.interviews.getMyInterviews, {userId: "by_user_id"});
   const [showModal, setShowModal] = useState(false);
   const [modalType, setModalType] = useState<"start" | "join">();
 

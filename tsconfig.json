@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "forceConsistentCasingInFileNames": true,
     "noUncheckedIndexedAccess": true,
     "allowSyntheticDefaultImports": true,
     "lib": [

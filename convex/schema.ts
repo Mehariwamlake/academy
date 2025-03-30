@@ -52,10 +52,10 @@ export default defineSchema({
     endTime: v.optional(v.number()),
     status: v.string(),
     streamCallId: v.string(),
-    candidateId: v.string(),
+    userId: v.string(),
     interviewerIds: v.array(v.string()),
   })
-    .index("by_candidate_id", ["candidateId"])
+    .index("by_user_id", ["userId"])
     .index("by_stream_call_id", ["streamCallId"]),
 
   comments: defineTable({

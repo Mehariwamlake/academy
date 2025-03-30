@@ -13,7 +13,7 @@ interface User {
 export const useUserRole = () => {
   const [user, setUser] = useState<User | null>(null);
   const [isFetching, setIsFetching] = useState(true);
-  console.log(isFetching)
+  console.log(isFetching, user)
   
     useEffect(() => {
       const loadUser = async () => {

@@ -26,11 +26,13 @@ import { Loader2Icon, XIcon } from "lucide-react";
 import { Calendar } from "@/components/interview/calendar";
 import { TIME_SLOTS } from "@/features/interview/actions/interviewQuestions";
 import MeetingCard from "@/features/interview/components/MeetingCard";
-import { getCurrentUser } from "@/features/auth/nextjs/currentUser";
+import { fetchUser } from "@/features/auth/fetchUser";
+import { useUserStore } from "@/features/auth/store/userStore";
+
 
 function InterviewScheduleUI() {
   const client = useStreamVideoClient();
-  const [user, setUser] = useState<{ id: string; role: "user" | "admin" } | null>(null);
+  const { user, setUser, clearUser } = useUserStore();
   const [open, setOpen] = useState(false);
   const [isCreating, setIsCreating] = useState(false);
 
@@ -40,26 +42,38 @@ function InterviewScheduleUI() {
 
   const candidates = users?.filter((u) => u.role === "candidate");
   const interviewers = users?.filter((u) => u.role === "interviewer");
+  
+    useEffect(() => {
+      const fetchUserData = async () => {
+        const fetchedUser = await fetchUser(); // Replace with your fetch logic
+  
+        if (fetchedUser) {
+          setUser(fetchedUser); // Set the user if valid
+        } else {
+          clearUser(); // Clear user if fetchedUser is null or invalid
+        }
+      };
+  
+      fetchUserData();
+  
+      return () => {
+        clearUser();  // Clear user data on component unmount
+      };
+    }, [setUser, clearUser]);
 
-  useEffect(() => {
-    async function fetchUser() {
-      const currentUser = await getCurrentUser();
-      setUser(currentUser);
-    }
-    fetchUser();
-  }, []);
+  
   const [formData, setFormData] = useState({
     title: "",
     description: "",
     date: new Date(),
     time: "09:00",
-    candidateId: "",
+    userId: "",
     interviewerIds: user?.id ? [user.id] : [],
   });
 
   const scheduleMeeting = async () => {
     if (!client || !user) return;
-    if (!formData.candidateId || formData.interviewerIds.length === 0) {
+    if (!formData.userId || formData.interviewerIds.length === 0) {
       toast.error("Please select both candidate and at least one interviewer");
       return;
     }
@@ -67,7 +81,7 @@ function InterviewScheduleUI() {
     setIsCreating(true);
 
     try {
-      const { title, description, date, candidateId, interviewerIds } = formData;
+      const { title, description, date, userId, interviewerIds } = formData;
      
       const meetingDate = new Date(date);
       
@@ -91,7 +105,7 @@ function InterviewScheduleUI() {
         startTime: meetingDate.getTime(),
         status: "upcoming",
         streamCallId: id,
-        candidateId,
+        userId,
         interviewerIds,
       });
 
@@ -103,7 +117,7 @@ function InterviewScheduleUI() {
         description: "",
         date: new Date(),
         time: "09:00",
-        candidateId: "",
+        userId: "",
         interviewerIds: user?.id ? [user.id] : [],
       });
     } catch (error) {
@@ -185,8 +199,8 @@ function InterviewScheduleUI() {
               <div className="space-y-2">
                 <label className="text-sm font-medium">Candidate</label>
                 <Select
-                  value={formData.candidateId}
-                  onValueChange={(candidateId) => setFormData({ ...formData, candidateId })}
+                  value={formData.userId}
+                  onValueChange={(userId) => setFormData({ ...formData, userId })}
                 >
                   <SelectTrigger>
                     <SelectValue placeholder="Select candidate" />
