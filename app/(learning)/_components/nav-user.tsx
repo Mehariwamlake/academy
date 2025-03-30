@@ -32,7 +32,7 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
- } from "@/components/ui/avatar";
+ } from "@/components/ui/Avatar";
 
 export function NavUser() {
     const { user, setUser, clearUser } = useUserStore();
