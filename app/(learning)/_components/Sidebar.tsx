@@ -1,51 +1,210 @@
 "use client";
-
-import { Settings } from "lucide-react";
-import SidebarRoutes from "./SidebarRoutes";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  Home,
+  Inbox,
+  Search,
+  Settings,
+  Accessibility,
+  Plus,
+  Minus,
+  User2,
+  Command,
+ 
+
+} from "lucide-react"
+
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubItem,
+  SidebarMenuSubButton,
+  SidebarHeader,
+
+} from "@/components/ui/sidebar"
+
+import {
+  Collapsible,
+  CollapsibleTrigger,
+  CollapsibleContent,
+
+} from "@/components/ui/collapsible";
+import { useUserStore } from "@/features/auth/store/userStore";
+import { fetchUser } from "@/features/auth/fetchUser";
+import { useEffect } from "react";
+import { NavUser } from "./nav-user";
 
 
-const Sidebar = () => {
+
+const data = {
+  navMain: [
+    {
+      title: "Home",
+      url: "/home",
+      icon: Home,
+    },
+    {
+      title: "Courses",
+      url: "/courses",
+      icon: Inbox,
+    },
+    {
+      title: "Play Ground",
+      url: "/workspaces",
+      icon: Home,
+      items: [
+        {
+          title: "WorkSpace",
+          url: "/workspaces",
+          icon: Inbox,
+        },
+        {
+          title: "Snippets",
+          url: "/workspaces/snippets",
+          icon: Inbox,
+        },
+        {
+          title: "Profile",
+          url: "/workspaces/profile",
+          icon: User2,
+        },
+      ],
+    },
+
+    {
+      title: "Search",
+      url: "#",
+      icon: Search,
+    },
+    {
+      title: "Interview",
+      url: "/interview",
+      icon: Accessibility,
+    },
+    {
+      title: "Settings",
+      url: "/settings",
+      icon: Settings,
+    },
+    {
+      title: "Admin",
+      url: "/admin",
+      icon: Settings,
+      requiresAdmin: true,
+    },
+
+  ],
+}
+export function LearningSidebar() {
   const pathname = usePathname();
-  const isActive = pathname === "/settings";
+
+  const { user, setUser, clearUser } = useUserStore();
+
+  useEffect(() => {
+    if (user) return; // 🔹 If user exists, don't fetch again
+
+    const fetchUserData = async () => {
+      const fetchedUser = await fetchUser(); // Replace with actual fetch logic
+
+      if (fetchedUser) {
+        setUser(fetchedUser); // Save user to store & localStorage
+      } else {
+        clearUser(); // Clear user if invalid
+      }
+    };
+
+    fetchUserData();
+  }, [user, setUser, clearUser]);
+
+  const filteredItems = data.navMain.filter(
+    (item) => !item.requiresAdmin || (user && user.role === 'admin')
+  );
 
   return (
-    <div className="mt-[50px] pt-4 h-full flex flex-col overflow-y-auto bg-secondary md:bg-background w-[250px]">
-      {/* Adding mt-[80px] to provide space for the top bar */}
+    <Sidebar>
+      <SidebarHeader>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton size="lg" asChild>
+              <Link href="/">
+                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+                  <Command className="size-4" />
+                </div>
+                <div className="grid flex-1 text-left text-sm leading-tight">
+                  <span className="truncate font-semibold">Tech Vision</span>
+                  <span className="truncate text-xs">Enterprise</span>
+                </div>
+              </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>
+            Platform
+          </SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {filteredItems.map((item, index) => (
+                <Collapsible
+                  key={item.title}
+                  defaultOpen={index === 1}
+                  className="group/collapsible"
+                >
+                  <SidebarMenuItem>
+                    <CollapsibleTrigger asChild>
+                      <SidebarMenuButton>
+                        <item.icon />
+                        {item.title}{" "}
+                        {item.items?.length ? ( // ✅ Show only if sub-items exist
+                          <>
+                            <Plus className="ml-auto group-data-[state=open]/collapsible:hidden" />
+                            <Minus className="ml-auto group-data-[state=closed]/collapsible:hidden" />
+                          </>
+                        ) : null}
+                      </SidebarMenuButton>
+                    </CollapsibleTrigger>
+                    {item.items?.length ? (
+                      <CollapsibleContent>
+                        <SidebarMenuSub>
+                          {item.items.map((item) => (
+                            <SidebarMenuSubItem key={item.title}>
+                              <SidebarMenuSubButton
+                                asChild
+                                isActive={pathname === item.url}
+                              >
+                                <a href={item.url}>
+                                  <item.icon />
+                                  {item.title}
+                                </a>
+                              </SidebarMenuSubButton>
+                            </SidebarMenuSubItem>
+                          ))}
+                        </SidebarMenuSub>
+                      </CollapsibleContent>
+                    ) : null}
+                  </SidebarMenuItem>
+                </Collapsible>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
 
-      <SidebarRoutes />
-      <div className="flex flex-col justify-center items-center mt-auto mb-2 mx-3">
-        <Button
-          asChild
-          variant={"ghost"}
-          size={"lg"}
-          className={cn(
-            "flex items-center justify-start w-full gap-x-3 px-4 py-[26px] text-muted-foreground text-sm mx-3  overflow-hidden font-[500] transition-all duration-300 rounded-none hover:scale-1 group",
-            isActive
-              ? "text-primary opacity-100 hover:bg-primary/10 hover:text-primary"
-              : ""
-          )}
-        >
-          <Link href={"/learning/settings"}>
-            <span
-              className={cn(
-                "p-[6px] rounded-[6px] transition-all duration-300",
-                isActive
-                  ? "bg-primary/25 group-hover:bg-primary/5 text-primary"
-                  : "bg-accent text-muted-foreground group-hover:text-foreground"
-              )}
-            >
-              <Settings className="w-5 h-5" />
-            </span>
-            Settings
-          </Link>
-        </Button>
-      </div>
-    </div>
+
+      </SidebarContent>
+      <NavUser />
+
+    </Sidebar>
   );
 };
 
-export default Sidebar;
+

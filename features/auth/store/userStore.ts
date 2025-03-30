@@ -1,6 +1,6 @@
-// store/userStore.ts
 import { create } from "zustand";
 
+// Define user type
 export interface User {
   id: string;
   role: string;
@@ -8,14 +8,24 @@ export interface User {
   name: string;
 }
 
+// Define store state
 type UserState = {
   user: User | null;
   setUser: (user: User) => void;
   clearUser: () => void;
 };
 
+// Create store with persistence
 export const useUserStore = create<UserState>((set) => ({
-  user: null,  // Initial state, no user is set by default
-  setUser: (user) => set({ user }),  // Action to set the user
-  clearUser: () => set({ user: null }),  // Action to clear the user
+  user: typeof window !== "undefined" ? JSON.parse(localStorage.getItem("user") || "null") : null,
+
+  setUser: (user) => {
+    localStorage.setItem("user", JSON.stringify(user)); // Persist user
+    set({ user });
+  },
+
+  clearUser: () => {
+    localStorage.removeItem("user"); // Remove from storage
+    set({ user: null });
+  },
 }));
