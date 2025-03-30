@@ -2,23 +2,49 @@
 
 import ActionCard from "@/features/interview/components/ActionCard";
 import { QUICK_ACTIONS } from "@/features/interview/actions/interviewQuestions";
-import { useUserRole } from "@/features/interview/db/local/useUserRole";
 import { useQuery } from "convex/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "../../../../../convex/_generated/api";
 import { useRouter } from "next/navigation";
 import MeetingModal from "@/features/interview/components/MeetingModal";
-import LoaderUI from "@/features/interview/components/LoaderUI";
 import { Loader2Icon } from "lucide-react";
 import MeetingCard from "@/features/interview/components/MeetingCard";
+import { useUserStore } from "@/features/auth/store/userStore";
+import { fetchUser } from "@/features/auth/fetchUser";
 
 export default function Home() {
   const router = useRouter();
+  const { user, setUser, clearUser } = useUserStore();
+  if (!user?.role){
+    console.log('no user role')
+  }
+ 
 
-  const { isInterviewer, isLoading } = useUserRole();
-  const interviews = useQuery(api.interviews.getMyInterviews, {userId: "by_user_id"});
+  const interviews = useQuery(
+    api.interviews.getMyInterviews, 
+    user?.id ? { userId: user.id } : "skip"
+  );
+  
   const [showModal, setShowModal] = useState(false);
   const [modalType, setModalType] = useState<"start" | "join">();
+  
+  useEffect(() => {
+    const fetchUserData = async () => {
+      const fetchedUser = await fetchUser(); // Replace with your fetch logic
+
+      if (fetchedUser) {
+        setUser(fetchedUser); // Set the user if valid
+      } else {
+        clearUser(); // Clear user if fetchedUser is null or invalid
+      }
+    };
+
+    fetchUserData();
+
+    return () => {
+      clearUser();  // Clear user data on component unmount
+    };
+  }, [setUser, clearUser]);
 
   const handleQuickAction = (title: string) => {
     switch (title) {
@@ -35,7 +61,7 @@ export default function Home() {
     }
   };
 
-  if (isLoading) return <LoaderUI />;
+
 
   return (
     <div className="container max-w-7xl mx-auto p-6">
@@ -45,13 +71,13 @@ export default function Home() {
           Welcome back!
         </h1>
         <p className="text-muted-foreground mt-2">
-          {isInterviewer
+          {user?.role ==="admin" 
             ? "Manage your interviews and review candidates effectively"
             : "Access your upcoming interviews and preparations"}
         </p>
       </div>
 
-      {isInterviewer ? (
+      {user?.role ==="admin"  ? (
         <>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {QUICK_ACTIONS.map((action) => (
@@ -85,7 +111,7 @@ export default function Home() {
             ) : interviews.length > 0 ? (
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {interviews.map((interview) => (
-                  <MeetingCard key={interview._id} interview={interview} />
+                  <MeetingCard key={interview.userId} interview={interview} />
                 ))}
               </div>
             ) : (
