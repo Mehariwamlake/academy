@@ -1,4 +1,4 @@
-import { PageHeader } from "@/components/PageHeader"
+
 import Preview from "@/components/Preview"
 import {
   SkeletonArray,
@@ -46,7 +46,15 @@ type Course = {
 export default function CoursesPage() {
   return (
     <div className="container my-6">
-      <PageHeader title="My Courses" />
+      <Card>
+        <CardHeader className="text-4xl">
+          My Courses
+        </CardHeader>
+        <CardDescription className="text-2xl">
+        Improve your web development skills in a variety of languages and frameworks, including HTML, CSS, JavaScript, React, TypeScript, and cutting-edge methods in AI.
+
+        </CardDescription>
+      </Card>
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         <Suspense
           fallback={

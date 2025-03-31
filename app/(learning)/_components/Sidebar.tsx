@@ -80,8 +80,8 @@ const data = {
     },
 
     {
-      title: "Search",
-      url: "#",
+      title: "LeaderBoard",
+      url: "/leaderboard",
       icon: Search,
     },
     {

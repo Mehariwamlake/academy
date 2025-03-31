@@ -5,9 +5,8 @@ import { CODE_QUESTIONS, defineMonacoThemes, LANGUAGE_CONFIG } from "../db/local
 import { Editor } from "@monaco-editor/react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { RotateCcwIcon, ShareIcon, TypeIcon } from "lucide-react";
-
-import { EditorPanelSkeleton } from "./EditorPanelSkeleton";
+import { ShareIcon, TypeIcon } from "lucide-react";
+import RunButton from "./RunButton";
 import useMounted from "@/hooks/useMounted";
 import ShareSnippetDialog from "./ShareSnippetDialog";
 import { getCurrentUser } from "@/features/auth/nextjs/currentUser";
@@ -48,12 +47,7 @@ function EditorPanel() {
     if (savedFontSize) setFontSize(parseInt(savedFontSize));
   }, [setFontSize]);
 
-  const handleRefresh = () => {
-    const defaultCode = LANGUAGE_CONFIG[language]?.defaultCode || "";
-    const starterCode = CODE_QUESTIONS[codeQuestion]?.starterCode || "";
-    if (editor) editor.setValue(starterCode);
-    localStorage.removeItem(`edito-${codeQuestion}`);
-  };
+  
 
   const handleEditorChange = (value: string | undefined) => {
     if (value) localStorage.setItem(`editor-code-${language}`, value);
@@ -100,16 +94,8 @@ function EditorPanel() {
               </div>
             </div>
 
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={handleRefresh}
-              className="p-2 bg-[#1e1e2e] hover:bg-[#2a2a3a] rounded-lg ring-1 ring-white/5 transition-colors"
-              aria-label="Reset to default code"
-            >
-              <RotateCcwIcon className="size-4 text-gray-400" />
-            </motion.button>
-
+            
+            <RunButton />
             {/* Share Button */}
             <motion.button
               whileHover={{ scale: 1.02 }}
@@ -119,7 +105,7 @@ function EditorPanel() {
                from-blue-500 to-blue-600 opacity-90 hover:opacity-100 transition-opacity"
             >
               <ShareIcon className="size-4 text-white" />
-              <span className="text-sm font-medium text-white ">Share</span>
+              
             </motion.button>
           </div>
         </div>
@@ -158,7 +144,7 @@ function EditorPanel() {
           />
 
 
-          <EditorPanelSkeleton />
+          
         </div>
       </div>
       {isShareDialogOpen && <ShareSnippetDialog onClose={() => setIsShareDialogOpen(false)} />}

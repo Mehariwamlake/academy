@@ -45,7 +45,7 @@ function SyncUserButton() {
   return (
     <button
       disabled={isSyncing || !isFetched}
-      className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50 flex items-center gap-2"
+      className="px-4 py-2 bg-transparent text-white rounded-md  disabled:opacity-50 flex items-center gap-2"
     >
       {isSyncing ? <Loader2 className="w-4 h-4 animate-spin" /> : "User Synced"}
     </button>

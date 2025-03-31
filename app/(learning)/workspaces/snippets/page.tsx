@@ -40,10 +40,10 @@ function SnippetsPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f]">
+    <div className="min-h-screen  bg-transparent">
       
 
-      <div className="relative max-w-7xl mx-auto px-4 py-12">
+      <div className="relative max-w-auto mx-auto px-4 py-12">
         {/* Hero */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <motion.div

@@ -1,13 +1,8 @@
-
 import { ConvexHttpClient } from "convex/browser";
 import { api } from "../../../convex/_generated/api";
 import Link from "next/link";
 import { Code2,} from "lucide-react";
-
 import ThemeSelector from "./ThemeSelector";
-import RunButton from "./RunButton";
-
-
 import LanguageSelector from "./LanguageSelector";
 import CodeQuestionSelector from "./CodeQuestionSelector";
 import { getCurrentUser } from "@/features/auth/nextjs/currentUser";
@@ -51,7 +46,7 @@ async function Header() {
             </Link>
           </nav>
          
-            <RunButton />
+        
           
         </div>
 

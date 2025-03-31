@@ -12,7 +12,7 @@ function LearingPlatform() {
 
                 </h1>
             </div>
-            <div className="container mx-auto p-4 md:mb-24">
+            <div className="container mx-auto p-4 md:mb-24 -z-20">
                 <div className="flex flex-col md:flex-row justify-between">
                     {/* Left Section */}
                     <div className="w-full md:w-1/2 space-y-8 md:mt-20 md:pr-8">

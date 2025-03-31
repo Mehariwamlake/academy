@@ -15,7 +15,7 @@ const CategoryCard = ({ title, icon, description }: CategoryCardProps) => {
   };
 
   return (
-    <div className="flex flex-col  dark:bg-gray-800 p-4 rounded-lg shadow-md hover:shadow-lg transition-all">
+    <div className="flex flex-col  dark:bg-transparent p-4 rounded-lg shadow-md hover:shadow-lg transition-all">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
           <div className="flex-shrink-0">{icon}</div>

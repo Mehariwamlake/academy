@@ -12,7 +12,7 @@ const FAQItem: React.FC<FAQItemProps> = ({ index, question, answer, isOpen, togg
   return (
     <div>
       <motion.div
-        className="flex justify-between items-center p-4 bg-white rounded-lg shadow-lg dark:bg-gray-800 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 transition-all"
+        className="flex justify-between items-center p-4 bg-white rounded-lg shadow-lg dark:bg-transparent cursor-pointer hover:bg-gray-100 dark:hover:bg-transparent  transition-all"
         whileHover={{ scale: 1.05 }}
         onClick={() => toggleFAQ(index)}
       >

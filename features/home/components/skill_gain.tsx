@@ -14,7 +14,7 @@ function Skill_gain() {
                     </p>
                 </div>
 
-                <div className="flex-1 bg-white dark:bg-gray-800 shadow-lg rounded-lg p-6">
+                <div className="flex-1 bg-transparent shadow-lg rounded-lg p-6">
                     <h2 className="text-3xl sm:text-4xl font-bold text-gray-800 dark:text-white mb-6 text-left pl-4">Skills You will Gain</h2>
                     <ul className="text-lg sm:text-xl text-gray-700 dark:text-gray-300 list-disc list-inside space-y-4 text-left">
                         <li>Read and write basic programming languages</li>
