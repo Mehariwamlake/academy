@@ -11,15 +11,14 @@ import { wherePublicLessons } from "./lessons"
 
 
 
+
 export async function canUpdateUserLessonCompleteStatus(
   user: { userId: string | undefined },
   lessonId: string
 ) {
-  
-  if (user.userId == null) return false
+  if (user.userId == null) return false;
 
-
-
+  // Now run the main query with additional logging
   const [courseAccess] = await db
     .select({ courseId: CourseTable.id })
     .from(UserCourseAccessTable)
@@ -35,13 +34,10 @@ export async function canUpdateUserLessonCompleteStatus(
       LessonTable,
       and(eq(LessonTable.sectionId, CourseSectionTable.id), wherePublicLessons)
     )
-    .where(
-      and(
-        eq(LessonTable.id, lessonId),
-        eq(UserCourseAccessTable.userId, user.userId)
-      )
-    )
-    .limit(1)
+    .where(eq(UserCourseAccessTable.userId, user.userId))
+    .limit(1);
 
-  return courseAccess != null
+
+  // If no courseAccess is found, return false
+  return courseAccess != null;
 }

@@ -1,0 +1,1 @@
+ALTER TABLE "purchases" DROP CONSTRAINT "purchases_chapaSessionId_unique";

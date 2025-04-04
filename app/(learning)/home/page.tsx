@@ -1,38 +1,32 @@
 "use client"
-import { motion } from "framer-motion";
-import { BookOpen,  Grid, Layers, Search, Tag} from "lucide-react";
+
+import { BookOpen, Grid, Layers, Search, Tag } from "lucide-react";
 import React from 'react';
 
 export default function Page() {
     return (
-        <div className="h-screen min-w-full bg-transparant flex items-center justify-center overflow-hidden">
-            <div className="relative max-w-auto mx-auto px-4 py-12">
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
+        <div className="h-screen w-full bg-transparent flex items-center justify-center overflow-hidden px-8 lg:px-16 xl:px-24">
+            <div className="relative w-full max-w-[1400px] mx-auto px-8 py-20 lg:py-24">
+                <div className="text-center max-w-3xl mx-auto mb-20 lg:mb-24">
+                    <div
                         className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r
                              from-blue-500/10 to-purple-500/10 text-sm text-gray-400 mb-6"
                     >
                         <BookOpen className="w-4 h-4" />
                         Community Code Home
-                    </motion.div>
-                    <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.1 }}
+                    </div>
+                    <h1
+
                         className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-gray-100 to-gray-300 text-transparent bg-clip-text mb-6"
                     >
                         Welcome To Tech Vision
-                    </motion.h1>
-                    <motion.p
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 0.2 }}
+                    </h1>
+                    <p
+
                         className="text-lg text-gray-400 mb-8"
                     >
                         We are changing the game to help you level-up your coding journey.
-                    </motion.p>
+                    </p>
                 </div>
                 {/* Filters Section */}
                 <div className="relative max-w-5xl mx-auto mb-12 space-y-6">
@@ -81,9 +75,9 @@ export default function Page() {
                         </div>
                     </div>
                 </div>
-                
+
             </div>
-        
+
         </div>
     );
 }

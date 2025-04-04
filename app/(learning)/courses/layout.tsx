@@ -8,7 +8,7 @@ const WorkspaceLayout = ({ children }: { children: React.ReactNode }) => {
       
 
       {/* Main Content */}
-      <main className="flex-1 pt-0 overflow-y-scroll">
+      <main className="flex-1 pt-0">
         {children}
       </main>
     </div>

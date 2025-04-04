@@ -6,6 +6,7 @@ import { getCurrentUser } from "@/features/auth/nextjs/currentUser"
 
 import { userOwnsProduct } from "@/features/products/db/products"
 import { wherePublicProducts } from "@/features/products/permissions/products"
+import { PurchaseForm } from "@/features/purchases/components/purchaseForm"
 
 import { and, eq } from "drizzle-orm"
 
@@ -39,13 +40,13 @@ async function SuspendedComponent({
   if (product == null) return notFound()
 
   if (user != null) {
-    if (await userOwnsProduct({ userId: "1", productId })) {
+    if (await userOwnsProduct({ userId: user.id, productId })) {
       redirect("/courses")
     }
 
     return (
       <div className="container my-6">
-       
+        <PurchaseForm price={product.price} userId={user.id} productId={product.id}/>
       </div>
     )
   }

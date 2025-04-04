@@ -23,8 +23,9 @@ export const PurchaseTable = pgTable("purchases", {
   productId: uuid()
     .notNull()
     .references(() => ProductTable.id, { onDelete: "restrict" }),
-  chapaSessionId: text().notNull().unique(),
+  chapaSessionId: text().notNull(),
   refundedAt: timestamp({ withTimezone: true }),
+  
   createdAt,
   updatedAt,
 })

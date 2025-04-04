@@ -1,4 +1,3 @@
-import ProductEnrollButton from "@/components/custom/ProductEnrollButton"
 import Preview from "@/components/Preview"
 import { SkeletonButton } from "@/components/Skeleton"
 import {
@@ -73,10 +72,15 @@ export default async function ProductPage({
             </div>
           </div>
           <div className="text-xl">
-          <Preview value={product.description} />
+            <Preview value={product.description} />
           </div>
           <Suspense fallback={<SkeletonButton className="h-12 w-36" />}>
-            <ProductEnrollButton productId={product.id} price={0} />
+            <Link
+              href={`/products/${product.id}/purchase`}
+              className="underline text-accent"
+            >
+              enroll Now
+            </Link>
           </Suspense>
         </div>
         <div className="relative aspect-video max-w-lg flex-grow">
@@ -130,7 +134,7 @@ export default async function ProductPage({
                           className="flex items-center gap-2 text-base"
                         >
                           <VideoIcon className="size-4" />
-                          
+
                           {lesson.status === "preview" ? (
                             <Link
                               href={`/courses/${course.id}/lessons/${lesson.id}`}
@@ -158,8 +162,8 @@ export default async function ProductPage({
 
 
 async function Price({ price }: { price: number }) {
-  
-  if (price === 0 ) {
+
+  if (price === 0) {
     return <div className="text-xl">{formatPrice(price)}</div>
   }
 
@@ -169,14 +173,14 @@ async function Price({ price }: { price: number }) {
         {formatPrice(price)}
       </div>
       <div className="text-xl">
-        {formatPrice(price )}
+        {formatPrice(price)}
       </div>
     </div>
   )
 }
 
 async function getPublicProduct(id: string) {
-  
+
 
   const product = await db.query.ProductTable.findFirst({
     columns: {
@@ -215,7 +219,7 @@ async function getPublicProduct(id: string) {
 
   if (product == null) return product
 
-  
+
 
   const { courseProducts, ...other } = product
 

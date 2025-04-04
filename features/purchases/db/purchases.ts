@@ -1,8 +1,28 @@
+'use server'
 import { db } from "@/drizzle/db"
 import { PurchaseTable } from "@/drizzle/schema"
+import { PurchasePendingTable } from "@/drizzle/schema/purchasePending"
 
 import { eq } from "drizzle-orm"
 
+export async function fetchPendingPurchases() {
+  return await db
+      .select()
+      .from(PurchasePendingTable)
+      .where(eq(PurchasePendingTable.status, "pending")); // ✅ Correct filtering
+}
+export async function insertPurchasePending(
+    data: typeof PurchasePendingTable.$inferInsert
+) {
+    const [newPurchasePending] = await db
+        .insert(PurchasePendingTable)
+        .values(data)
+        .returning()
+    if (newPurchasePending == null) throw new Error("Failed to create scholar")
+
+    return newPurchasePending
+
+}
 export async function insertPurchase(
   data: typeof PurchaseTable.$inferInsert,
   trx: Omit<typeof db, "$client"> = db

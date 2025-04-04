@@ -90,6 +90,11 @@ const data = {
       icon: Accessibility,
     },
     {
+      title: "Purchase History",
+      url: "/purchases",
+      icon: Accessibility,
+    },
+    {
       title: "Settings",
       url: "/settings",
       icon: Settings,

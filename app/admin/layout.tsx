@@ -42,6 +42,18 @@ function Navbar() {
         >
           Sales
         </Link>
+        <Link
+          className="hover:bg-accent/10 flex items-center px-2"
+          href="/admin/scholar"
+        >
+          Scholar
+        </Link>
+        <Link
+          className="hover:bg-accent/10 flex items-center px-2"
+          href="/admin/purchase"
+        >
+          Purchase
+        </Link>
         <div className="size-8 self-center">
           
         </div>

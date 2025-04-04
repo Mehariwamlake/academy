@@ -77,6 +77,7 @@ async function SuspenseBoundary({
     { userId },
     lesson.id
   )
+  console.log(canUpdateCompletionStatus)
 
   return (
     <div className="my-4 flex flex-col gap-4">
