@@ -54,7 +54,7 @@ async function Header() {
           <div className="flex items-center gap-3">
             <CodeQuestionSelector />
             <ThemeSelector />
-            <LanguageSelector hasAccess={Boolean(convexUser?.isPro)} />
+            <LanguageSelector  />
           </div>
 
           

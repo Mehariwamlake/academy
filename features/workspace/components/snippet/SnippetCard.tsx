@@ -54,11 +54,11 @@ function SnippetCard({ snippet }: { snippet: Snippet }) {
   return (
     <motion.div
       layout
-      className="group relative"
+      className="group relative w-full"
       whileHover={{ y: -2 }}
       transition={{ duration: 0.2 }}
     >
-      <Link href={`/workspaces/snippets/${snippet._id}`} className="h-full block">
+      <Link href={`/workspaces/snippets/${snippet._id}`} className="h-full block ">
         <div
           className="relative h-full bg-[#1e1e2e]/80 backdrop-blur-sm rounded-xl 
           border border-[#313244]/50 hover:border-[#313244] 

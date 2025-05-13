@@ -17,13 +17,13 @@ export default function Home() {
 
   return (
     <>
-      <div className="flex flex-col dark:bg-transparent bg-[rgb(58,62,85)] ">
+      <div className="flex flex-col dark:bg-transparent bg-[rgb(232,232,235)] ">
         <video
-          
+
           autoPlay
           muted
           loop
-          className="rotate-180 absolute top-[-340px]  h-full w-full left-0 z-[1] object-cover dark:opacity-35 dart:bg-transparent opacity-10"
+          className="rotate-180 absolute top-[-340px]  h-full w-full left-0 z-[1] object-cover dark:opacity-35 dart:bg-transparent opacity-0"
         >
           <source src="/home/blackhole.webm" type="video/webm" />
         </video>
@@ -38,11 +38,14 @@ export default function Home() {
         <Encryption />
 
         <LearingPlatform />
+        <h1 className="text-[40px] font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 py-20">
+          Courses
+        </h1>
         <Products />
 
         <FaqList />
         <JoinOver />
-        <SyncUserButton  />
+        <SyncUserButton />
       </div>
     </>
   );

@@ -3,23 +3,23 @@ import { useState } from "react";
 
 const courses = [
   {
-    title: "HTML and CSS",
+    title: "Front-end",
     skill: "Beginner",
-    time: "8 weeks",
+    time: "20 weeks",
     projects: "Two",
     prereq: "Laptop + internet",
   },
   {
-    title: "Web Development",
+    title: "Back-end",
     skill: "Intermediate",
-    time: "12 weeks",
+    time: "20 weeks",
     projects: "Three",
     prereq: "Basic Coding Skills",
   },
   {
     title: "DSA",
     skill: "Advanced",
-    time: "16 weeks",
+    time: "25 weeks",
     projects: "Four",
     prereq: "Basic Coding Skills",
   },

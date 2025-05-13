@@ -6,7 +6,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { SignInForm } from "@/features/auth/nextjs/components/SignInForm"
+import { LoginForm } from "@/features/auth/nextjs/components/sign_in_Form"
 
 export default async function SignIn({
   searchParams,
@@ -27,7 +27,7 @@ export default async function SignIn({
           )}
         </CardHeader>
         <CardContent>
-          <SignInForm />
+          <LoginForm />
         </CardContent>
       </Card>
     </div>

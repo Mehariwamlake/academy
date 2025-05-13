@@ -38,11 +38,11 @@ const HeroContent = () => {
 
           <motion.div
             variants={slideInFromLeft(0.5)}
-            className="flex flex-col gap-4 sm:gap-6 text-4xl sm:text-6xl font-bold text-white max-w-full sm:max-w-[800px] w-auto h-auto"
+            className="flex flex-col gap-4 sm:gap-6 text-4xl sm:text-6xl font-bold dark:text-white text-black max-w-full sm:max-w-[800px] w-auto h-auto"
           >
             <span>
               {t('Home.welcom1')}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-50">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r dark:from-purple-500 dark:to-cyan-50  from-purple-500 to to-cyan-900">
                 {" "}{t('Home.welcom2')}{" "}
               </span>
               <span className="text-2xl sm:text-4xl">{t('Home.welcom3')}</span>
@@ -52,7 +52,7 @@ const HeroContent = () => {
 
           <motion.p
             variants={slideInFromLeft(0.8)}
-            className="text-lg text-gray-400 my-5 max-w-[600px]"
+            className="text-lg dark:text-gray-400 text-gray-800 my-5 max-w-[600px]"
           >
             {t('Home.learn-web')}
           </motion.p>
@@ -61,13 +61,13 @@ const HeroContent = () => {
             className="flex space-x-4 mt-4"
           >
             <Link href="/apply" aria-label="Apply for courses">
-              <Button className="text-sm px-6 py-2 border border-gray-500 text-white bg-transparent hover:bg-gray-600" size="lg">
+              <Button className="text-sm px-6 py-2 border border-gray-500 dark:text-white text-gray-900 bg-transparent dark:hover:bg-gray-600 hover:bg-gray-300" size="lg">
                 Apply Here!
               </Button>
             </Link>
 
-            <Link href="/courses">
-              <Button className="text-sm px-6 py-2 border border-gray-500 text-white bg-transparent hover:bg-gray-600" size="lg">
+            <Link href="/home">
+              <Button className="text-sm px-6 py-2 border border-gray-500 dark:text-white text-gray-900 bg-transparent dark:hover:bg-gray-600 hover:bg-gray-300" size="lg">
                 Get Started
               </Button>
             </Link>
@@ -103,7 +103,7 @@ const HeroContent = () => {
 
         <motion.div
           variants={slideInFromRight(0.8)}
-          className="w-full h-full flex justify-center items-center"
+          className="w-full h-full flex justify-center items-center "
         >
           <Image
             src="/home/mainIconsdark.svg"

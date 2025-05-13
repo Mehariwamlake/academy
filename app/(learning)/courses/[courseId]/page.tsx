@@ -37,8 +37,7 @@ export default async function CoursePage({
             <div className="flex items-center justify-center gap-4 text-gray-400 text-sm mt-2">
               <span>12</span>
               <span>Bignner</span>
-              <span>price</span>
-              <Button className="bg-blue-500 text-white px-4 py-1 rounded-lg">FOLLOW</Button>
+            
             </div>
             <p className="mt-4 text-gray-300">{course.description}</p>
             <Button className="mt-6 bg-green-500 hover:bg-green-600">START COURSE</Button>

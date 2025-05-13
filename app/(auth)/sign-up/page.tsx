@@ -1,6 +1,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { SignUpForm } from "@/features/auth/nextjs/components/SignUpForm"
+import { Sign_UpForm } from "@/features/auth/nextjs/components/Sign_up_Form"
+
 
 export default function SignUp() {
   return (
@@ -10,7 +11,7 @@ export default function SignUp() {
           <CardTitle>Sign Up</CardTitle>
         </CardHeader>
         <CardContent>
-          <SignUpForm />
+          <Sign_UpForm />
         </CardContent>
       </Card>
     </div>

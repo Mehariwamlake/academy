@@ -43,7 +43,7 @@ const Preview = ({ value }: PreviewProps) => {
 
   return (
     <motion.div
-      className="p-4 rounded-xl border mt-4 bg-gray-100 dark:bg-gray-900 dark:border-gray-700 transition-all"
+      className="p-4 rounded-xl border mt-4 bg-gray-100 dark:bg-gray-900 dark:border-gray-700 transition-all "
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}

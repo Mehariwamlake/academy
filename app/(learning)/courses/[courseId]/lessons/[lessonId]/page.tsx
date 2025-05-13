@@ -1,6 +1,7 @@
-import NotFoundPage from "@/app/_not-found/page"
+
 import { ActionButton } from "@/components/ActionButton"
 import Preview from "@/components/Preview"
+
 import { SkeletonButton } from "@/components/Skeleton"
 import { Button } from "@/components/ui/button"
 import { db } from "@/drizzle/db"
@@ -26,6 +27,7 @@ import { and, asc, desc, eq, gt, lt } from "drizzle-orm"
 import { CheckSquare2Icon, LockIcon, XSquareIcon } from "lucide-react"
 
 import Link from "next/link"
+import { notFound } from "next/navigation"
 
 import { ReactNode, Suspense } from "react"
 
@@ -37,7 +39,7 @@ export default async function LessonPage({
   const { courseId, lessonId } = await params
   const lesson = await getLesson(lessonId)
 
-  if (lesson == null) return NotFoundPage()
+  if (lesson == null) return notFound()
 
   return (
     <Suspense fallback={<LoadingSkeleton />}>
@@ -65,7 +67,7 @@ async function SuspenseBoundary({
   }
   courseId: string
 }) {
-  const user = await getCurrentUser()
+    const user = await getCurrentUser()
   const userId = user?.id
   const role = user?.role
   const isLessonComplete =
@@ -77,7 +79,6 @@ async function SuspenseBoundary({
     { userId },
     lesson.id
   )
-  console.log(canUpdateCompletionStatus)
 
   return (
     <div className="my-4 flex flex-col gap-4">
@@ -278,7 +279,6 @@ async function getNextLesson(lesson: {
 }
 
 async function getLesson(id: string) {
-
 
   return db.query.LessonTable.findFirst({
     columns: {

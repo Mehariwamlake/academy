@@ -1,19 +1,18 @@
-"use client"
-
-import { BookOpen, Grid, Layers, Search, Tag } from "lucide-react";
+import Products from "@/features/home/components/Products";
+import {  Grid, Home, Layers, Search, Tag } from "lucide-react";
 import React from 'react';
 
 export default function Page() {
     return (
-        <div className="h-screen w-full bg-transparent flex items-center justify-center overflow-hidden px-8 lg:px-16 xl:px-24">
-            <div className="relative w-full max-w-[1400px] mx-auto px-8 py-20 lg:py-24">
+        <div className="h-screen w-full bg-transparent flex items-center justify-center px-8 lg:px-16 xl:px-24">
+            <div className="relative w-full max-w-[1400px] mx-auto px-8 py-20 lg:py-24 sm:mt-44  mt-96 ">
                 <div className="text-center max-w-3xl mx-auto mb-20 lg:mb-24">
                     <div
                         className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r
                              from-blue-500/10 to-purple-500/10 text-sm text-gray-400 mb-6"
                     >
-                        <BookOpen className="w-4 h-4" />
-                        Community Code Home
+                        <Home className="w-4 h-4" />
+                         Home
                     </div>
                     <h1
 
@@ -55,7 +54,7 @@ export default function Page() {
 
                         <div className="ml-auto flex items-center gap-3">
                             <span className="text-sm text-gray-500">
-                                snippets found
+                                product found
                             </span>
 
                             {/* View Toggle */}
@@ -75,7 +74,7 @@ export default function Page() {
                         </div>
                     </div>
                 </div>
-
+                <Products />
             </div>
 
         </div>

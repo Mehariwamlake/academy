@@ -6,6 +6,6 @@ export const purchasePendingSchema = z.object({
   price: z.number().int().nonnegative(),
   productId: z.string().min(1, "Required"),
   trx: z.string().min(1, "Required"),
-  status: z.string(),
+  status: z.string().optional(),
 
 })

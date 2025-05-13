@@ -9,6 +9,7 @@ import { wherePublicProducts } from "@/features/products/permissions/products"
 import { PurchaseForm } from "@/features/purchases/components/purchaseForm"
 
 import { and, eq } from "drizzle-orm"
+import Link from "next/link"
 
 import { notFound, redirect } from "next/navigation"
 import { Suspense } from "react"
@@ -43,7 +44,7 @@ async function SuspendedComponent({
     if (await userOwnsProduct({ userId: user.id, productId })) {
       redirect("/courses")
     }
-
+   
     return (
       <div className="container my-6">
         <PurchaseForm price={product.price} userId={user.id} productId={product.id}/>
@@ -57,6 +58,7 @@ async function SuspendedComponent({
   return (
     <div className="container my-6 flex flex-col items-center">
       <PageHeader title="You need an account to make a purchase" />
+      <Link href="/sign-in">sign In</Link>
       
     </div>
   )

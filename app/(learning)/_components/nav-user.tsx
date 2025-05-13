@@ -28,33 +28,33 @@ import {
 import { useUserStore } from "@/features/auth/store/userStore"
 import { useEffect } from "react"
 import { fetchUser } from "@/features/auth/fetchUser"
-import { 
+import {
   Avatar,
   AvatarFallback,
   AvatarImage,
- } from "@/components/ui/Avatar";
+} from "@/components/ui/Avatar";
 
 export function NavUser() {
-    const { user, setUser, clearUser } = useUserStore();
-  
-    useEffect(() => {
-      if (user) return; // 🔹 If user exists, don't fetch again
-  
-      const fetchUserData = async () => {
-        const fetchedUser = await fetchUser(); // Replace with actual fetch logic
-  
-        if (fetchedUser) {
-          setUser(fetchedUser); // Save user to store & localStorage
-        } else {
-          clearUser(); // Clear user if invalid
-        }
-      };
-  
-      fetchUserData();
-    }, [user, setUser, clearUser]);
-    if (!user){
-      console.log('user not found')
-    }
+  const { user, setUser, clearUser } = useUserStore();
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (user) return;
+
+    const fetchUserData = async () => {
+      const fetchedUser = await fetchUser();
+      console.log("Fetched user:", fetchedUser);
+
+      if (fetchedUser) {
+        setUser(fetchedUser);
+      } else {
+        clearUser();
+      }
+    };
+
+    fetchUserData();
+  }, [user, setUser, clearUser]);
+
   const { isMobile } = useSidebar()
 
   return (
@@ -67,7 +67,7 @@ export function NavUser() {
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
               <Avatar className="h-8 w-8 rounded-lg">
-                <AvatarImage src={user?.role} alt={user?.name} />
+                
                 <AvatarFallback className="rounded-lg">CN</AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
@@ -119,7 +119,7 @@ export function NavUser() {
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
-              <LogOut  onClick={async () => await logOut()}/>
+              <LogOut onClick={async () => await logOut()} />
               Log out
             </DropdownMenuItem>
           </DropdownMenuContent>

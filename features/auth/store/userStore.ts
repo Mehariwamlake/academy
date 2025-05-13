@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 // Define user type
 export interface User {
@@ -15,17 +16,16 @@ type UserState = {
   clearUser: () => void;
 };
 
-// Create store with persistence
-export const useUserStore = create<UserState>((set) => ({
-  user: typeof window !== "undefined" ? JSON.parse(localStorage.getItem("user") || "null") : null,
-
-  setUser: (user) => {
-    localStorage.setItem("user", JSON.stringify(user)); // Persist user
-    set({ user });
-  },
-
-  clearUser: () => {
-    localStorage.removeItem("user"); // Remove from storage
-    set({ user: null });
-  },
-}));
+// Create store with persistence using Zustand's persist middleware
+export const useUserStore = create<UserState>()(
+  persist(
+    (set) => ({
+      user: null,
+      setUser: (user) => set({ user }),
+      clearUser: () => set({ user: null }),
+    }),
+    {
+      name: "user", // name in localStorage
+    }
+  )
+);

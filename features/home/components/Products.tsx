@@ -1,3 +1,4 @@
+'use server'
 import React from "react";
 import { db } from "@/drizzle/db";
 import { wherePublicProducts } from "@/features/products/permissions/products";
@@ -21,9 +22,7 @@ export default async function Products() {
       className="flex flex-col items-center justify-center py-20"
       id="products"
     >
-      <h1 className="text-[40px] font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 py-20">
-        Courses
-      </h1>
+      
       
         <Carousel
           opts={{
@@ -34,7 +33,7 @@ export default async function Products() {
           <CarouselContent>
           {products.map(product => (
             <CarouselItem key={product.id} className="md:basis-1/2 lg:basis-1/3">
-              <ProductCard priceInDollars={0}  {...product} />
+              <ProductCard priceInDollars={50}  {...product} />
             </CarouselItem>
 
           ))}

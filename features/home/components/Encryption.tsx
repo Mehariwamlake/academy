@@ -10,7 +10,7 @@ const Encryption = () => {
     <>
       <motion.div
         variants={slideInFromTop}
-        className="text-[40px] font-medium text-center text-gray-200 "
+        className="text-[40px] font-medium text-center dark:text-gray-200 text-gray-700"
       >
         Performance
         <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500">
@@ -19,7 +19,7 @@ const Encryption = () => {
         </span>
         Security
       </motion.div>
-      <div className="flex flex-row relative items-center justify-center min-h-screen w-full h-full  dark:bg-transparent dark:opacity-30  bg-[rgb(58,62,85)] sm:mb-32 mb-10">
+      <div className="flex flex-row relative items-center justify-center min-h-screen w-full h-full  dark:bg-transparent dark:opacity-30  dark:bg-[rgb(58,62,85)] bg-[rgb(228,228,232)]  sm:mb-32 mb-10">
         
 
         <div className="flex flex-col items-center justify-center translate-y-[-50px] absolute z-[20] w-auto h-auto">
@@ -45,12 +45,12 @@ const Encryption = () => {
           </div>
         </div>
         <div className="absolute z-[20] bottom-[10px] px-[5px]">
-          <div className="cursive text-[20px] font-medium text-center text-gray-300">
+          <div className="cursive text-[20px] font-medium text-center dark:text-gray-300 text-gray-700">
             Secure your data with end-to-end encryption
           </div>
         </div>
 
-        <div className="w-full flex items-start justify-center absolute opacity-40 dark:opacity-80">
+        <div className="w-full flex items-start justify-center absolute opacity-0 dark:opacity-80">
           <video
             loop
             muted

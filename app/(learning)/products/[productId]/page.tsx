@@ -6,6 +6,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
 
 import {
   Card,
@@ -24,7 +26,6 @@ import { sumArray } from "@/lib/sumArray"
 
 import { and, asc, eq } from "drizzle-orm"
 import { VideoIcon } from "lucide-react"
-import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
@@ -45,8 +46,8 @@ export default async function ProductPage({
   )
 
   return (
-    <div className="container my-6">
-      <div className="flex gap-16 items-center justify-between">
+    <div className="container my-6 ">
+      <div className="flex gap-16 items-center justify-between lg:ml-10">
         <div className="flex gap-6 flex-col items-start">
           <div className="flex flex-col gap-2">
             <Suspense
@@ -71,28 +72,28 @@ export default async function ProductPage({
               })}
             </div>
           </div>
-          <div className="text-xl">
+
+          <div className="text-xl w-auto">
             <Preview value={product.description} />
           </div>
           <Suspense fallback={<SkeletonButton className="h-12 w-36" />}>
+
             <Link
               href={`/products/${product.id}/purchase`}
-              className="underline text-accent"
+              className="text-white text-2xl w-full"
             >
-              enroll Now
+              <Button className="bg-green-500 w-full hover:bg-green-300">
+                Buy Now
+              </Button>
+
             </Link>
+
+
           </Suspense>
         </div>
-        <div className="relative aspect-video max-w-lg flex-grow">
-          <Image
-            src={product.imageUrl}
-            fill
-            alt={product.name}
-            className="object-contain rounded-xl"
-          />
-        </div>
+
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8 items-start">
+      <div className="grid grid-cols-1 gap-8 mt-8 items-start">
         {product.courses.map(course => (
           <Card key={course.id}>
             <CardHeader>
@@ -131,7 +132,7 @@ export default async function ProductPage({
                       {section.lessons.map(lesson => (
                         <div
                           key={lesson.id}
-                          className="flex items-center gap-2 text-base"
+                          className="flex items-center gap-4 text-base"
                         >
                           <VideoIcon className="size-4" />
 
@@ -140,10 +141,12 @@ export default async function ProductPage({
                               href={`/courses/${course.id}/lessons/${lesson.id}`}
                               className="underline text-accent"
                             >
-                              <p className="text-black">{lesson.name}   <b>Preview</b></p>
+                              <p className="text-black dark:text-white">
+                                {lesson.name} <Badge variant="first"> SAMPLE</Badge>
+                              </p>
                             </Link>
                           ) : (
-                            lesson.name
+                            <p>{lesson.name}<Badge variant="secondary"> Locked</Badge></p>
                           )}
                         </div>
                       ))}

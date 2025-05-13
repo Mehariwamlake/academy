@@ -4,15 +4,31 @@ import { insertPurchasePending } from "../db/purchases"
 import { z } from "zod"
 
 export async function createPurchasePending(unsafeData: z.infer<typeof purchasePendingSchema>) {
-    const { success, data } = purchasePendingSchema.safeParse(unsafeData);
-  
-    if (!success) {
-      return { error: true, message: "There was an error creating your purchase", success: false };
+  try {
+    const result = purchasePendingSchema.safeParse(unsafeData);
+
+    if (!result.success) {
+      console.error("Validation failed:", result.error);
+      return {
+        error: true,
+        success: false,
+        message: "There was an error creating your purchase",
+      };
     }
-  
-    await insertPurchasePending(data);
-  
-    // ✅ Always return an object with 'error' and 'message'
-    return { success: true, error: false, message: "Purchase created successfully" };
+
+    await insertPurchasePending(result.data);
+
+    return {
+      success: true,
+      error: false,
+      message: "Purchase created successfully",
+    };
+  } catch (err) {
+    console.error("Error inserting purchase:", err);
+    return {
+      success: false,
+      error: true,
+      message: "Internal server error",
+    };
   }
-  
+}

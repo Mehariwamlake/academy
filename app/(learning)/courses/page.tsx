@@ -28,7 +28,7 @@ import { wherePublicLessons } from "@/features/lessons/permissions/lessons"
 import { formatPlural } from "@/lib/formats"
 
 import { and, countDistinct, eq } from "drizzle-orm"
-import { BookOpen, Grid, Layers, Search, Tag } from "lucide-react";
+import {  Code, Grid, Layers, Search, Tag } from "lucide-react";
 import Link from "next/link"
 import { Suspense } from "react"
 
@@ -44,15 +44,15 @@ type Course = {
 
 export default function CoursesPage() {
   return (
-    <div className="h-screen w-full bg-transparent flex items-center justify-center overflow-auto px-8 lg:px-16 xl:px-24">
-      <div className="relative w-full max-w-[1400px] mx-auto px-8 py-20 lg:py-24 mt-96 ">
+    <div className="h-screen w-full bg-transparent flex items-center justify-center px-8 lg:px-16 xl:px-24">
+      <div className="relative w-full max-w-[1400px] mx-auto px-8 py-20 lg:py-24 sm:mt-14 mt-96">
         <div className="text-center max-w-3xl mx-auto mb-20 lg:mb-24">
           <div
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r
                              from-blue-500/10 to-purple-500/10 text-sm text-gray-400 mb-6"
           >
-            <BookOpen className="w-4 h-4" />
-            Community Code Home
+            <Code className="w-4 h-4" />
+            Courses
           </div>
           <h1
             className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-gray-100 to-gray-300 text-transparent bg-clip-text mb-6"
@@ -91,7 +91,7 @@ export default function CoursesPage() {
 
             <div className="ml-auto flex items-center gap-3">
               <span className="text-sm text-gray-500">
-                snippets found
+                Course found
               </span>
 
               {/* View Toggle */}
@@ -145,10 +145,19 @@ async function CourseGrid() {
 
   return courses.map(course => (
     <Link href={`/courses/${course.id}`} key={course.id}>  {/* Added key here */}
-      <Card key={course.id} className="overflow-hidden flex flex-col">
+      <Card key={course.id} 
+        className="overflow-hidden flex flex-col bg-[#1e1e2e]/80 hover:border-[#414155] 
+          transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50 hover:bg-[#1e1e2e]">
         <CardHeader>
           <CardTitle>{course.name}</CardTitle>
-          <CardDescription>
+          
+        </CardHeader>
+        <CardContent className="line-clamp-3 text-gray-400" title={course.description}>
+          <h1>{course.description}</h1>
+        </CardContent>
+        <div className="flex-grow" />
+        <CardFooter className="mt-3">
+        <CardDescription>
             {formatPlural(course.sectionsCount, {
               plural: "sections",
               singular: "section",
@@ -159,15 +168,6 @@ async function CourseGrid() {
               singular: "lesson",
             })}
           </CardDescription>
-        </CardHeader>
-        <CardContent className="line-clamp-3" title={course.description}>
-          <h1>{course.description}</h1>
-        </CardContent>
-        <div className="flex-grow" />
-        <CardFooter>
-          <Button asChild>
-            <Link href={`/courses/${course.id}`}>View Course</Link>
-          </Button>
         </CardFooter>
         <div
           className="bg-accent h-2 -mt-2"
