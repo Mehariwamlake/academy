@@ -28,11 +28,10 @@ import { Switch } from "@/components/ui/switch"
 import { useTheme } from "next-themes";
 import { useTranslation } from "react-i18next";
 
-import i18n from "./il8n"; //
+
 const Topbar = () => {
-  const {  t} = useTranslation("translation");
+  const {  i18n} = useTranslation("translation");
   const [isClient, setIsClient] = useState(false);
-  console.log(t)
   console.log(isClient)
   useEffect(() => {
     setIsClient(true); // Ensure client-side rendering logic
@@ -42,7 +41,7 @@ const Topbar = () => {
 const changeLanguage = useCallback((lang: string) => {
   i18n.changeLanguage(lang); // Now this will exist
   localStorage.setItem("lang", lang);
-}, []);
+}, [i18n]);
 
   
 

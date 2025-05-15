@@ -29,36 +29,41 @@ export default async function CoursePage({
   if (course == null) return NotFoundPage()
 
   return (
-    <div className="container mx-auto px-6 lg:px-12 py-12 w-full">
-      {/* Course Header */}
-      <div className="relative bg-gradient-to-r from-gray-100 to-gray-200 dark:from-[#1e1e2e] dark:to-[#313244] p-10 rounded-xl shadow-xl transition-colors duration-300">
-        <div className="absolute inset-0 bg-black/10 dark:bg-black/20 rounded-xl" />
-
-        <div className="relative z-10 text-center lg:text-left">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{course.name}</h1>
-            <div className="flex items-center justify-center gap-4 text-gray-600 dark:text-gray-400 text-sm mt-2">
-              <span>{lessonCount} lessons</span>
-              <span>Beginner</span>
-            </div>
-            <p className="mt-4 text-gray-700 dark:text-gray-300">{course.description}</p>
-            <Button className="mt-6 bg-green-500 hover:bg-green-600 text-white">
-              START COURSE
-            </Button>
-          </div>
-        </div>
+   <div className="container mx-auto px-12 lg:px-24 py-20 w-full max-w-screen-2xl">
+  {/* Course Header */}
+  <div className="relative bg-gradient-to-r from-indigo-50 to-indigo-100 dark:from-[#13131d] dark:to-[#15161f] p-16 rounded-3xl shadow-2xl transition-colors duration-500">
+    <div className="absolute inset-0 bg-gradient-to-tr from-indigo-300 via-indigo-600 to-indigo-400 opacity-20 dark:opacity-30 rounded-3xl blur-xl" />
+    <div className="relative z-10 text-center lg:text-left max-w-6xl mx-auto">
+      <h1 className="text-5xl lg:text-6xl font-extrabold text-indigo-900 dark:text-indigo-200 tracking-tight">
+        {course.name}
+      </h1>
+      <div className="flex items-center justify-center lg:justify-start gap-8 text-indigo-600 dark:text-indigo-400 text-base lg:text-lg mt-4 font-medium uppercase tracking-wider">
+        <span>{lessonCount} lessons</span>
+        <span>Beginner</span>
       </div>
-
-      {/* Course Content */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-12">
-        {/* Main Lessons Section */}
-        <div className="lg:col-span-2">
-          <Suspense fallback={<CoursePageClient course={mapCourse(course, [])} />}>
-            <SuspenseBoundary course={course} />
-          </Suspense>
-        </div>
-      </div>
+      <p className="mt-8 text-indigo-800 dark:text-indigo-300 max-w-4xl mx-auto lg:mx-0 leading-relaxed text-lg lg:text-xl">
+        {course.description}
+      </p>
+      <Button
+        asChild
+        className="mt-10 px-10 py-5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-xl transition duration-300 text-lg"
+      >
+        <a href="#">START COURSE</a>
+      </Button>
     </div>
+  </div>
+
+  {/* Course Content */}
+  <div className="grid grid-cols-1 lg:grid-cols-4 gap-12 mt-20">
+    {/* Main Lessons Section */}
+    <div className="lg:col-span-3 bg-white dark:bg-[#25273c] rounded-2xl shadow-xl p-12 transition-colors duration-300 min-h-[600px]">
+      <Suspense fallback={<CoursePageClient course={mapCourse(course, [])} />}>
+        <SuspenseBoundary course={course} />
+      </Suspense>
+    </div>
+  </div>
+</div>
+
 
   )
 }
@@ -155,3 +160,4 @@ function mapCourse(
     }),
   }
 }
+

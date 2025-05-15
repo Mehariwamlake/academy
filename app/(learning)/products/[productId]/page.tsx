@@ -93,71 +93,93 @@ export default async function ProductPage({
         </div>
 
       </div>
-      <div className="grid grid-cols-1 gap-8 mt-8 items-start">
-        {product.courses.map(course => (
-          <Card key={course.id}>
-            <CardHeader>
-              <CardTitle>{course.name}</CardTitle>
-              <CardDescription>
-                {formatPlural(course.courseSections.length, {
-                  plural: "sections",
-                  singular: "section",
-                })}{" "}
-                •{" "}
-                {formatPlural(
-                  sumArray(course.courseSections, s => s.lessons.length),
-                  {
-                    plural: "lessons",
-                    singular: "lesson",
-                  }
-                )}
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Accordion type="multiple">
-                {course.courseSections.map(section => (
-                  <AccordionItem key={section.id} value={section.id}>
-                    <AccordionTrigger className="flex gap-2">
-                      <div className="flex flex-col flex-grow">
-                        <span className="text-lg">{section.name}</span>
-                        <span className="text-muted-foreground">
-                          {formatPlural(section.lessons.length, {
-                            plural: "lessons",
-                            singular: "lesson",
-                          })}
-                        </span>
-                      </div>
-                    </AccordionTrigger>
-                    <AccordionContent className="flex flex-col gap-2">
-                      {section.lessons.map(lesson => (
-                        <div
-                          key={lesson.id}
-                          className="flex items-center gap-4 text-base"
-                        >
-                          <VideoIcon className="size-4" />
+      <div className="flex flex-col md:flex-row md:flex-wrap gap-8 mt-10 relative">
+        {product.courses.map((course, index) => {
+          const isFirstCourse = index === 0
+          const isLast = index === product.courses.length - 1
 
-                          {lesson.status === "preview" ? (
-                            <Link
-                              href={`/courses/${course.id}/lessons/${lesson.id}`}
-                              className="underline text-accent"
-                            >
-                              <p className="text-black dark:text-white">
-                                {lesson.name} <Badge variant="first"> SAMPLE</Badge>
-                              </p>
-                            </Link>
-                          ) : (
-                            <p>{lesson.name}<Badge variant="secondary"> Locked</Badge></p>
-                          )}
-                        </div>
-                      ))}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </CardContent>
-          </Card>
-        ))}
+          const firstSectionId = isFirstCourse ? course.courseSections[0]?.id : undefined
+
+          return (
+            <div key={course.id} className="relative w-full md:w-[320px]">
+              {!isLast && (
+                <div className="hidden md:block absolute right-[-32px] top-1/2 transform -translate-y-1/2 text-muted-foreground">
+                  →
+                </div>
+              )}
+
+              <Card className="shadow-sm border-muted bg-background transition-all hover:shadow-md hover:border-primary">
+                <CardHeader className="pb-2 relative">
+                  <Badge variant="outline" className="absolute top-2 right-2 text-xs">
+                    Step {index + 1}
+                  </Badge>
+                  <CardTitle className="text-xl font-semibold text-foreground">
+                    {course.name}
+                  </CardTitle>
+                  <CardDescription className="text-sm mt-1 text-muted-foreground">
+                    {formatPlural(course.courseSections.length, {
+                      plural: "sections",
+                      singular: "section",
+                    })}{" "}
+                    •{" "}
+                    {formatPlural(
+                      sumArray(course.courseSections, s => s.lessons.length),
+                      {
+                        plural: "lessons",
+                        singular: "lesson",
+                      }
+                    )}
+                  </CardDescription>
+                </CardHeader>
+
+                <CardContent className="pt-0">
+                  <Accordion type="multiple" defaultValue={firstSectionId ? [firstSectionId] : []} className="space-y-2">
+                    {course.courseSections.map(section => (
+                      <AccordionItem key={section.id} value={section.id} className="rounded-lg border bg-muted/30">
+                        <AccordionTrigger className="flex justify-between px-4 py-2 text-left hover:bg-muted rounded-t-lg transition">
+                          <div className="flex flex-col">
+                            <span className="text-base font-medium text-foreground">{section.name}</span>
+                            <span className="text-xs text-muted-foreground">
+                              {formatPlural(section.lessons.length, {
+                                plural: "lessons",
+                                singular: "lesson",
+                              })}
+                            </span>
+                          </div>
+                        </AccordionTrigger>
+                        <AccordionContent className="px-4 py-2 space-y-2">
+                          {section.lessons.map(lesson => (
+                            <div key={lesson.id} className="flex items-center gap-3 text-sm">
+                              <VideoIcon className="size-4 text-muted-foreground" />
+                              {lesson.status === "preview" ? (
+                                <Link
+                                  href={`/courses/${course.id}/lessons/${lesson.id}`}
+                                  className="text-foreground hover:underline"
+                                >
+                                  {lesson.name}{" "}
+                                  <Badge variant="first" className="ml-2">Sample</Badge>
+                                </Link>
+                              ) : (
+                                <span className="text-muted-foreground">
+                                  {lesson.name}
+                                  <Badge variant="secondary" className="ml-2">Locked</Badge>
+                                </span>
+                              )}
+                            </div>
+                          ))}
+                        </AccordionContent>
+                      </AccordionItem>
+                    ))}
+                  </Accordion>
+                </CardContent>
+              </Card>
+            </div>
+          )
+        })}
+
       </div>
+
+
     </div>
   )
 }
@@ -173,7 +195,7 @@ async function Price({ price }: { price: number }) {
   return (
     <div className="flex gap-2 items-baseline">
       <div className="line-through text-sm opacity-50">
-        {formatPrice(price)}
+        {formatPrice(price * 2)}
       </div>
       <div className="text-xl">
         {formatPrice(price)}
