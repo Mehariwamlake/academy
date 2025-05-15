@@ -4,8 +4,8 @@ import React from "react";
 
 export default function Page() {
   return (
-    <div className="min-h-screen w-full bg-transparent flex items-center justify-center px-4 sm:px-6 lg:px-16 xl:px-24">
-      <div className="relative w-full max-w-[1400px] mx-auto px-4 sm:px-6 py-20 lg:py-24 mt-24 sm:mt-36 lg:mt-48">
+    <div className="min-h-screen w-full bg-transparent flex items-center justify-center lg:px-16 xl:px-24">
+      <div className="relative w-full max-w-[1400px] mx-auto px-4 sm:px-2 lg:py-24 ">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20 lg:mb-24">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-blue-500/10 to-purple-500/10 text-sm text-gray-400 mb-6">
@@ -38,19 +38,19 @@ export default function Page() {
           </div>
 
           {/* Filters Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            {/* Filter tag */}
-            <div className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-[#1e1e2e] rounded-lg ring-1 ring-gray-300 dark:ring-gray-800 w-full sm:w-auto">
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="flex items-center gap-2 px-2 py-2 bg-gray-100 dark:bg-[#1e1e2e] rounded-lg ring-1 ring-gray-300 dark:ring-gray-800">
               <Tag className="w-4 h-4 text-gray-500 dark:text-gray-400" />
               <span className="text-sm text-gray-600 dark:text-gray-400">Languages:</span>
             </div>
 
-            {/* Filter controls */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
-              <span className="text-sm text-gray-600 dark:text-gray-400 text-center sm:text-left">
+            <div className="ml-auto flex items-center gap-3">
+              <span className="text-sm text-gray-600 dark:text-gray-400">
                 Product found
               </span>
-              <div className="flex items-center gap-1 p-1 bg-gray-100 dark:bg-[#1e1e2e] rounded-lg ring-1 ring-gray-300 dark:ring-gray-800 justify-center">
+
+              {/* View Toggle */}
+              <div className="flex items-center gap-1 p-1 bg-gray-100 dark:bg-[#1e1e2e] rounded-lg ring-1 ring-gray-300 dark:ring-gray-800">
                 <button>
                   <Grid className="w-4 h-4 text-gray-600 dark:text-gray-300" />
                 </button>

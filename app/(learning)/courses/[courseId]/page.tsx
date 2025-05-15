@@ -29,7 +29,7 @@ export default async function CoursePage({
   if (course == null) return NotFoundPage()
 
   return (
-   <div className="container mx-auto px-12 lg:px-24 py-20 w-full max-w-screen-2xl">
+   <div className="container mx-auto px-4 py-10 w-full max-w-screen-2xl">
   {/* Course Header */}
   <div className="relative bg-gradient-to-r from-indigo-50 to-indigo-100 dark:from-[#13131d] dark:to-[#15161f] p-16 rounded-3xl shadow-2xl transition-colors duration-500">
     <div className="absolute inset-0 bg-gradient-to-tr from-indigo-300 via-indigo-600 to-indigo-400 opacity-20 dark:opacity-30 rounded-3xl blur-xl" />

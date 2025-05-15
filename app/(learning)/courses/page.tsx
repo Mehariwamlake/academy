@@ -45,7 +45,7 @@ type Course = {
 export default function CoursesPage() {
   return (
     <div className="h-screen w-full bg-transparent flex items-center justify-center px-8 lg:px-16 xl:px-24">
-      <div className="relative w-full max-w-[1400px] mx-auto px-8 py-20 lg:py-24 mt-[900px] lg:mt-48">
+      <div className="relative w-full max-w-[1400px] mx-auto px-8 py-24 lg:py-24 mt-[900px] lg:mt-48">
         <div className="text-center max-w-3xl mx-auto mb-20 lg:mb-24">
           <div
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r
