@@ -67,7 +67,7 @@ async function SuspenseBoundary({
   }
   courseId: string
 }) {
-    const user = await getCurrentUser()
+  const user = await getCurrentUser()
   const userId = user?.id
   const role = user?.role
   const isLessonComplete =
@@ -147,7 +147,16 @@ async function SuspenseBoundary({
         {canView ? (
           lesson.description && <Preview value={lesson.description!} />
         ) : (
+          <>
           <p>This lesson is locked. Please purchase the course to view it.</p>
+
+            <Link href={"/home"}>
+              <Button>
+                To Purchase Move To Home
+              </Button>
+
+            </Link>
+            </>
         )}
       </div>
     </div>
@@ -301,7 +310,7 @@ async function getIsLessonComplete({
   userId: string
   lessonId: string
 }) {
- 
+
 
   const data = await db.query.UserLessonCompleteTable.findFirst({
     where: and(

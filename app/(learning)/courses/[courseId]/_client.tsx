@@ -62,7 +62,7 @@ export function CoursePageClient({
                   <VideoIcon />
                   {lesson.name}
                   {lesson.isComplete && (
-                    <CheckCircle2Icon className="ml-auto" />
+                    <CheckCircle2Icon className="ml-auto text-green-500" />
                   )}
                 </Link>
               </Button>

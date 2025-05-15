@@ -1,9 +1,11 @@
 'use client'
-import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { scholarSchema } from "../schemas/scholar"
-import { Input } from "@/components/ui/input"
-import { z } from "zod"
+
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { scholarSchema } from "../schemas/scholar";
+import { Input } from "@/components/ui/input";
+import { z } from "zod";
 import {
     Form,
     FormControl,
@@ -11,21 +13,22 @@ import {
     FormItem,
     FormLabel,
     FormMessage,
-} from "@/components/ui/form"
-import { Button } from "@/components/ui/button"
+} from "@/components/ui/form";
+import { Button } from "@/components/ui/button";
 import {
     Select,
     SelectItem,
     SelectTrigger,
     SelectValue,
     SelectContent,
-} from "@/components/ui/select"
-import { interstedPrograms, scheduleOptions } from "@/drizzle/schema"
-import { createScholar } from "../actions/scholar"
-import { actionToast } from "@/hooks/use-toast"
+} from "@/components/ui/select";
+import { interstedPrograms, scheduleOptions } from "@/drizzle/schema";
+import { createScholar } from "../actions/scholar";
+import { actionToast } from "@/hooks/use-toast";
 
 export function ScholarForm({
     scholar,
+    onSuccess,
 }: {
     scholar?: {
         id: string;
@@ -34,10 +37,11 @@ export function ScholarForm({
         Email: string;
         interstedProgram: typeof interstedPrograms[number];
         schedule: typeof scheduleOptions[number];
-    },
-    onSuccess?: () => void
-
+    };
+    onSuccess?: () => void;
 }) {
+    const [isSubmitted, setIsSubmitted] = useState(false);
+
     const form = useForm<z.infer<typeof scholarSchema>>({
         resolver: zodResolver(scholarSchema),
         defaultValues: scholar ?? {
@@ -46,17 +50,27 @@ export function ScholarForm({
             email: "",
             interstedProgram: undefined,
             schedule: undefined,
-
         },
-    })
+    });
 
     async function onSubmit(values: z.infer<typeof scholarSchema>) {
-        const action = createScholar.bind(null)
-        const data = await action(values)
-        actionToast({ actionData: data })
-        
-        
-        
+    const data = await createScholar(values);
+    actionToast({ actionData: data });
+
+    if (!data.error) {
+        setIsSubmitted(true); // ✅ Show "waiting for review"
+        if (onSuccess) onSuccess();
+    }
+}
+
+
+    // ✅ Show message after submission
+    if (isSubmitted) {
+        return (
+            <div className="p-6 bg-green-100 text-green-800 rounded-lg shadow-md text-center">
+                🎉 Your application has been submitted and is under review!
+            </div>
+        );
     }
 
     return (
@@ -64,17 +78,13 @@ export function ScholarForm({
             <form
                 onSubmit={form.handleSubmit(onSubmit)}
                 className="flex gap-6 flex-col"
-
             >
                 <FormField
                     control={form.control}
                     name="name"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>
-
-                                Name
-                            </FormLabel>
+                            <FormLabel>Name</FormLabel>
                             <FormControl>
                                 <Input {...field} />
                             </FormControl>
@@ -87,10 +97,7 @@ export function ScholarForm({
                     name="email"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>
-
-                                Email
-                            </FormLabel>
+                            <FormLabel>Email</FormLabel>
                             <FormControl>
                                 <Input {...field} />
                             </FormControl>
@@ -103,10 +110,7 @@ export function ScholarForm({
                     name="PhoneNumber"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>
-
-                                phoneNumber
-                            </FormLabel>
+                            <FormLabel>Phone Number</FormLabel>
                             <FormControl>
                                 <Input {...field} />
                             </FormControl>
@@ -119,72 +123,61 @@ export function ScholarForm({
                     name="interstedProgram"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>
-
-                                Intersted Program
-                            </FormLabel>
+                            <FormLabel>Interested Program</FormLabel>
                             <Select
                                 onValueChange={field.onChange}
                                 defaultValue={field.value}
                             >
                                 <FormControl>
                                     <SelectTrigger>
-                                        <SelectValue />
+                                        <SelectValue placeholder="Select a program" />
                                     </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
-                                    {interstedPrograms.map(status => (
+                                    {interstedPrograms.map((status) => (
                                         <SelectItem key={status} value={status}>
                                             {status}
                                         </SelectItem>
                                     ))}
                                 </SelectContent>
                             </Select>
-
                             <FormMessage />
                         </FormItem>
                     )}
                 />
-
                 <FormField
                     control={form.control}
                     name="schedule"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>
-
-                                schadual
-                            </FormLabel>
+                            <FormLabel>Schedule</FormLabel>
                             <Select
                                 onValueChange={field.onChange}
                                 defaultValue={field.value}
                             >
                                 <FormControl>
                                     <SelectTrigger>
-                                        <SelectValue />
+                                        <SelectValue placeholder="Select schedule" />
                                     </SelectTrigger>
                                 </FormControl>
                                 <SelectContent>
-                                    {scheduleOptions.map(status => (
+                                    {scheduleOptions.map((status) => (
                                         <SelectItem key={status} value={status}>
                                             {status}
                                         </SelectItem>
                                     ))}
                                 </SelectContent>
                             </Select>
-
                             <FormMessage />
                         </FormItem>
                     )}
                 />
                 <div className="self-end">
                     <Button disabled={form.formState.isSubmitting} type="submit">
-                        Submit
+                        {form.formState.isSubmitting ? "Submitting..." : "Submit"}
                     </Button>
                 </div>
-
             </form>
         </Form>
-    )
+    );
 }
-

@@ -1,11 +1,11 @@
-'use client'
+'use client';
 
-import { useEffect, useState } from "react"
-import { useForm } from "react-hook-form"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { z } from "zod"
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 
-import { Input } from "@/components/ui/input"
+import { Input } from "@/components/ui/input";
 import {
     Form,
     FormControl,
@@ -13,17 +13,17 @@ import {
     FormItem,
     FormLabel,
     FormMessage,
-} from "@/components/ui/form"
-import { Button } from "@/components/ui/button"
-import { actionToast } from "@/hooks/use-toast"
-import { purchasePendingSchema } from "../schema/purchaseSchema"
+} from "@/components/ui/form";
+import { Button } from "@/components/ui/button";
+import { actionToast } from "@/hooks/use-toast";
+import { purchasePendingSchema } from "../schema/purchaseSchema";
 
 type PurchaseFormProps = {
-    price: number
-    userId: string
-    productId: string
-    onSuccess?: () => void
-}
+    price: number;
+    userId: string;
+    productId: string;
+    onSuccess?: () => void;
+};
 
 export function PurchaseForm({
     price,
@@ -31,7 +31,9 @@ export function PurchaseForm({
     productId,
     onSuccess
 }: PurchaseFormProps) {
-    const [isSubmitted, setIsSubmitted] = useState(false)
+    const [isSubmitted, setIsSubmitted] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
+
     const form = useForm<z.infer<typeof purchasePendingSchema>>({
         resolver: zodResolver(purchasePendingSchema),
         defaultValues: {
@@ -40,84 +42,114 @@ export function PurchaseForm({
             productId,
             trx: "",
         },
-    })
+    });
 
     useEffect(() => {
-        form.setValue("price", price)
-        form.setValue("userId", userId)
-        form.setValue("productId", productId)
-    }, [price, userId, productId, form])
+        form.setValue("price", price);
+        form.setValue("userId", userId);
+        form.setValue("productId", productId);
+    }, [price, userId, productId, form]);
 
     async function onSubmit(values: z.infer<typeof purchasePendingSchema>) {
-        if (isSubmitted) return // prevent double submit
+        if (isSubmitted || isLoading) return;
 
-        const valuesWithStatus = { ...values, status: "pending" }
+        const valuesWithStatus = { ...values, status: "pending" };
 
         try {
+            setIsLoading(true);
+
             const response = await fetch("/api/createPurchasePending", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(valuesWithStatus),
-            })
+            });
 
-            const data = await response.json()
+            const data = await response.json();
 
             if (data?.success) {
-                setIsSubmitted(true)
-                actionToast({ actionData: data })
-                onSuccess?.()
+                setIsSubmitted(true);
+                actionToast({ actionData: data });
+                onSuccess?.();
             } else {
                 actionToast({
-                    actionData: { error: true, message: data?.message || "Purchase failed" }
-                })
+                    actionData: { error: true, message: data?.message || "Purchase failed" },
+                });
             }
         } catch (error) {
-            console.error("Error during purchase:", error)
+            console.error("Error during purchase:", error);
             actionToast({
-                actionData: { error: true, message: "Something went wrong" }
-            })
+                actionData: { error: true, message: "Something went wrong" },
+            });
+        } finally {
+            setIsLoading(false);
         }
     }
 
+
+
     return (
-        <Form {...form}>
+        <div className="max-w-xl mx-auto p-6 bg-white dark:bg-zinc-900 shadow-xl rounded-2xl border border-muted items-center ml-8 mr-8">
+            <h2 className="text-2xl font-semibold mb-2 text-center text-zinc-800 dark:text-white">🛒 Complete Your Purchase</h2>
+            <p className="text-muted-foreground text-center mb-6">
+                Follow the instructions below to confirm your payment.
+            </p>
+
             {isSubmitted ? (
-                <div className="text-green-600 font-semibold">
-                    ✅ Your payment was submitted successfully.
-                    we will verfiy it after 24hr. if your purchase is not verfiy after 24hr please contact us using our telegram communty.
+                <div className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 p-4 rounded-lg font-medium text-center">
+                    ✅ Your payment was submitted successfully. <br />
+                    We’ll verify it within 24 hours. If not verified, please contact us via our Telegram community.
                 </div>
             ) : (
-                <form onSubmit={form.handleSubmit(onSubmit)} className="flex gap-6 flex-col">
-                    <p>
-                        To complete your purchase, please transfer the payment via Telebirr to the number +251-936-977-299 (Name: Amlake).
-                        After the transfer, enter your transaction number below and submit the form to confirm your payment.
-                    </p>
-                    <p>Price: <strong>{price} Birr</strong></p>
-                    <p>Payment Method: <strong>Telebirr</strong></p>
-                    <p>Send to: <strong>+251-936-977-299</strong></p>
-                    <p>Name: <strong>Amlake</strong></p>
+                <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                        <div className="bg-blue-50 dark:bg-blue-900/30 border border-blue-300 dark:border-blue-700 text-blue-800 dark:text-blue-200 rounded-lg p-4 space-y-2">
+                            <p><strong>Price:</strong> {price} Birr</p>
+                            <p><strong>Payment Method:</strong> Telebirr</p>
+                            <p><strong>Send to:</strong> +251-936-977-299</p>
+                            <p><strong>Name:</strong> Amlake</p>
+                        </div>
 
-                    <FormField
-                        control={form.control}
-                        name="trx"
-                        render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>Transaction No</FormLabel>
-                                <FormControl>
-                                    <Input {...field} placeholder="Enter your Telebirr transaction number" />
-                                </FormControl>
-                                <FormMessage />
-                            </FormItem>
-                        )}
-                    />
+                        <FormField
+                            control={form.control}
+                            name="trx"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel className="text-zinc-700 dark:text-white">Telebirr Transaction Number</FormLabel>
+                                    <FormControl>
+                                        <Input
+                                            {...field}
+                                            placeholder="E.g CED1AJ9CJ7"
+                                            className="focus:ring-2 focus:ring-blue-500"
+                                        />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
 
-                    <div className="self-end">
-                        <Button type="submit" disabled={isSubmitted}>
-                            Submit
-                        </Button>
-                    </div>
-                </form>
+                        <div className="text-right">
+                            <Button
+                                type="submit"
+                                disabled={isSubmitted || isLoading}
+                                className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-700 hover:to-indigo-700"
+                            >
+                                {isLoading ? (
+                                    <div className="flex items-center gap-2">
+                                        <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24">
+                                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="white" strokeWidth="4" fill="none" />
+                                            <path className="opacity-75" fill="white" d="M4 12a8 8 0 018-8v8z" />
+                                        </svg>
+                                        Submitting...
+                                    </div>
+                                ) : (
+                                    "Submit"
+                                )}
+                            </Button>
+
+                        </div>
+                    </form>
+                </Form>
             )}
-        </Form>
-    )
+        </div>
+    );
 }

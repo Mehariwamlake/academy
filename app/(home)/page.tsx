@@ -37,12 +37,12 @@ export default function Home() {
         <Skill_gain />
         <Encryption />
 
-        <LearingPlatform />
-        <h1 className="text-[40px] font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 py-20">
+
+        <h1 className="text-[40px] font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 py-20 text-center">
           Courses
         </h1>
         <Products />
-
+        <LearingPlatform />
         <FaqList />
         <JoinOver />
         <SyncUserButton />

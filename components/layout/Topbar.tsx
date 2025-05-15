@@ -28,20 +28,22 @@ import { Switch } from "@/components/ui/switch"
 import { useTheme } from "next-themes";
 import { useTranslation } from "react-i18next";
 
-
+import i18n from "./il8n"; //
 const Topbar = () => {
-  const {  i18n } = useTranslation("translation");
+  const {  t} = useTranslation("translation");
   const [isClient, setIsClient] = useState(false);
+  console.log(t)
+  console.log(isClient)
   useEffect(() => {
     setIsClient(true); // Ensure client-side rendering logic
   }, []);
-  console.log(isClient)
 
   // Function to change language
-  const changeLanguage = useCallback((lang: string) => {
-    i18n.changeLanguage(lang);
-    localStorage.setItem("lang", lang);
-  }, [i18n]);
+const changeLanguage = useCallback((lang: string) => {
+  i18n.changeLanguage(lang); // Now this will exist
+  localStorage.setItem("lang", lang);
+}, []);
+
   
 
   // Load saved language preference
@@ -81,7 +83,6 @@ const Topbar = () => {
     { label: "Home", path: "/" },
     { label: "About", path: "/about-us" },
     { label: "Contact Us", path: "/contact-us" },
-    { label: "Scholarship", path: "/scholarship" },
     { label: "Courses", path: "/courses" },
 
   ];
@@ -89,7 +90,7 @@ const Topbar = () => {
 
 
   return (
-    <div className="w-full h-[65px] fixed top-0 shadow-lg shadow-[#2A0E61]/50 bg-[#03001417] backdrop-blur-md z-50 px-10">
+    <div className="w-full h-[65px] fixed top-0 shadow-lg shadow-[#2A0E61]/50 bg-[#03001417] backdrop-blur-md z-50 px-10 ">
       <div className="w-full h-full flex flex-row items-center justify-between m-auto px-[10px]">
         {/* Logo */}
 
@@ -104,15 +105,15 @@ const Topbar = () => {
         </Link>
 
         {/* Right Side Icons and Menu */}
-        <div className="w-[600px] h-full flex flex-row items-center justify-between md:mr-20">
-          <div className="flex items-center justify-between w-full h-auto border border-[#7042f861] bg-[#0300145e] mr-[15px] px-[20px] py-[10px] rounded-full text-gray-200">
+        <div className="w-[500px] h-full flex flex-row items-center justify-between ">
+          <div className="flex items-center justify-between w-full h-auto border border-[#7042f861] dark:bg-[#0300145e] bg-slate-300 mr-[15px] px-[20px] py-[10px] rounded-full dark:text-gray-200 text-gray-700">
             {/* Desktop Links (Hidden on mobile) */}
-            <div className="hidden sm:flex w-[600px] h-full items-center justify-between md:mr-20">
+            <div className="hidden sm:flex w-[500px] h-full items-center justify-between ">
               {topRoutes.map((route) => (
                 <Link
                   href={route.path}
                   key={route.path}
-                  className="text-lg font-medium text-white dark:text-gray-300 hover:text-[#00d38d] dark:hover:text-[#00d38d]"
+                  className="text-lg font-medium text-gray-700 dark:text-gray-300 hover:text-[#00d38d] dark:hover:text-[#00d38d]"
                 >
                   {route.label}
                 </Link>

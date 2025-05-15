@@ -1,7 +1,6 @@
 "use client"
 import { logOut } from "@/features/auth/nextjs/actions";
 import {
-  BadgeCheck,
   Bell,
   ChevronsUpDown,
   CreditCard,
@@ -9,6 +8,7 @@ import {
   Sparkles,
 } from "lucide-react"
 
+import { useTheme } from "next-themes";
 
 import {
   DropdownMenu,
@@ -33,7 +33,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/components/ui/Avatar";
-
+import { Switch } from "@/components/ui/switch"
 export function NavUser() {
   const { user, setUser, clearUser } = useUserStore();
 
@@ -56,6 +56,7 @@ export function NavUser() {
   }, [user, setUser, clearUser]);
 
   const { isMobile } = useSidebar()
+  const { theme, setTheme } = useTheme();
 
   return (
     <SidebarMenu>
@@ -67,7 +68,7 @@ export function NavUser() {
               className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
               <Avatar className="h-8 w-8 rounded-lg">
-                
+
                 <AvatarFallback className="rounded-lg">CN</AvatarFallback>
               </Avatar>
               <div className="grid flex-1 text-left text-sm leading-tight">
@@ -105,8 +106,12 @@ export function NavUser() {
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
               <DropdownMenuItem>
-                <BadgeCheck />
-                Account
+                <span>🌞</span>
+                <Switch
+                  checked={theme === "dark"}
+                  onCheckedChange={(checked) => setTheme(checked ? "dark" : "light")}
+                />
+                <span>🌙</span>
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <CreditCard />
@@ -118,8 +123,8 @@ export function NavUser() {
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <LogOut onClick={async () => await logOut()} />
+            <DropdownMenuItem onClick={async () => await logOut()} >
+              <LogOut />
               Log out
             </DropdownMenuItem>
           </DropdownMenuContent>

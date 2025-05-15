@@ -51,7 +51,7 @@ const ContactPage = () => {
       animate={{ y: "0%" }}
       transition={{ duration: 1 }}
     >
-      <div className="min-h-screen flex flex-col lg:flex-row px-4 sm:px-8 md:px-12 lg:px-20 xl:px-48">
+      <div className="min-h-screen flex flex-col lg:flex-row px-4 sm:px-8 md:px-12 lg:px-20 xl:px-48 mt-8">
         {/* TEXT CONTAINER */}
         <div className="lg:w-1/2 flex items-center justify-center text-4xl sm:text-5xl lg:text-6xl font-bold text-center lg:text-left text-gray-800 dark:text-gray-200">
           <div>

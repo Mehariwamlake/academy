@@ -1,0 +1,30 @@
+en: {
+        translation: {
+          "Home": "Home",
+          "About": "About",
+          "Contact": "Contact Us",
+          "Scholarship": "Scholarship",
+          "Courses": "Courses",
+          "My Account": "My Account",
+          "Profile": "Profile",
+          "Billing": "Billing",
+          "Sign Out": "Sign Out",
+          "Sign In": "Sign In"
+        }
+      },
+      am: {
+        translation: {
+          "Home": "መነሻ",
+          "About": "ስለእኛ",
+          "Contact": "አግኙን",
+          "Scholarship": "ስኮላርሺፕ",
+          "Courses": "ኮርሶች",
+          "My Account": "መለያዬ",
+          "Profile": "መገለጫ",
+          "Billing": "ክፍያ",
+          "Sign Out": "ውጣ",
+          "Sign In": "ግባ"
+        }
+      }
+    }
+  });

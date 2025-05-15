@@ -9,8 +9,7 @@ import {
   Accessibility,
   Plus,
   Minus,
-  User2,
-  Command,
+ 
 
 
 } from "lucide-react"
@@ -30,6 +29,7 @@ import {
   SidebarHeader,
 
 } from "@/components/ui/sidebar"
+import Image from "next/image";
 
 import {
   Collapsible,
@@ -71,11 +71,7 @@ const data = {
           url: "/workspaces/snippets",
           icon: Inbox,
         },
-        {
-          title: "Profile",
-          url: "/workspaces/profile",
-          icon: User2,
-        },
+
       ],
     },
 
@@ -134,34 +130,41 @@ export function LearningSidebar() {
   );
 
   return (
-    <Sidebar>
+    <Sidebar className="text-green-500 dark:bg-[#1e1e2e] dark:text-white transition-colors duration-300">
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
-              <Link href="/">
-                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                  <Command className="size-4" />
+              <Link href="/" className="flex items-center gap-3">
+                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-gray-100 dark:bg-sidebar-primary text-sidebar-primary-foreground">
+                  <Image
+                    src="/Tech Vision Logomark.png"
+                    height={70}
+                    width={150}
+                    alt="logo"
+                    className="object-contain max-h-12 sm:max-h-16"
+                  />
                 </div>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-semibold">Tech Vision</span>
-                  <span className="truncate text-xs">Enterprise</span>
+                  <span className="truncate font-semibold text-green-500 dark:text-green-400">Tech Vision</span>
+                  <span className="truncate text-xs text-green-400 dark:text-gray-300">Enterprise</span>
                 </div>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
-      <SidebarContent>
+
+      <SidebarContent className="text-green-400 dark:text-white">
         <SidebarGroup>
-          <SidebarGroupLabel>
+          <SidebarGroupLabel className=" ">
             Platform
           </SidebarGroupLabel>
-          <SidebarGroupContent>
+
+          <SidebarGroupContent >
             <SidebarMenu>
-              {filteredItems.map((item, index) => {
-                
-                return item.items?.length ? ( // If item has sub-items, make it collapsible
+              {filteredItems.map((item, index) =>
+                item.items?.length ? (
                   <Collapsible key={item.title} defaultOpen={index === 1} className="group/collapsible">
                     <SidebarMenuItem>
                       <CollapsibleTrigger asChild>
@@ -172,6 +175,7 @@ export function LearningSidebar() {
                           <Minus className="ml-auto group-data-[state=closed]/collapsible:hidden" />
                         </SidebarMenuButton>
                       </CollapsibleTrigger>
+
                       <CollapsibleContent>
                         <SidebarMenuSub>
                           {item.items.map((subItem) => (
@@ -189,26 +193,24 @@ export function LearningSidebar() {
                     </SidebarMenuItem>
                   </Collapsible>
                 ) : (
-                  // If the item has no sub-items, it should be a clickable link
-                  <SidebarMenuItem key={item.title} >
+                  <SidebarMenuItem key={item.title}>
                     <SidebarMenuButton asChild>
-                      <Link href={item.url} >
+                      <Link href={item.url}>
                         <item.icon />
                         {item.title}
                       </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
-                );
-              })}
+                )
+              )}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
-
-
       </SidebarContent>
-      <NavUser />
 
+      <NavUser />
     </Sidebar>
+
   );
 };
 

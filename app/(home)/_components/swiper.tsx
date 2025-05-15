@@ -58,7 +58,6 @@ const Cardswiper: React.FC = ()=> {
       >
         {courses.map((course) => (
             <SwiperSlide key={course.title}>
-                console.log(course.title)
                 <h1>{course.title}</h1>
             </SwiperSlide>
         ))}
