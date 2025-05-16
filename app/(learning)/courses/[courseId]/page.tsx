@@ -10,7 +10,6 @@ import { CoursePageClient } from "./_client"
 import { wherePublicCourseSections } from "@/features/courseSections/permissions/sections"
 import { wherePublicLessons } from "@/features/lessons/permissions/lessons"
 import { getCurrentUser } from "@/features/auth/nextjs/currentUser"
-import { Button } from "@/components/ui/button"
 import { sumArray } from "@/lib/sumArray"
 import { notFound } from "next/navigation"
 
@@ -29,7 +28,7 @@ export default async function CoursePage({
   if (course == null) return NotFoundPage()
 
   return (
-   <div className="container mx-auto px-4 py-10 w-full max-w-screen-2xl">
+   <div className="container mx-auto px-4 py-16 lg:py-10 w-full max-w-screen-2xl">
   {/* Course Header */}
   <div className="relative bg-gradient-to-r from-indigo-50 to-indigo-100 dark:from-[#13131d] dark:to-[#15161f] p-16 rounded-3xl shadow-2xl transition-colors duration-500">
     <div className="absolute inset-0 bg-gradient-to-tr from-indigo-300 via-indigo-600 to-indigo-400 opacity-20 dark:opacity-30 rounded-3xl blur-xl" />
@@ -44,12 +43,7 @@ export default async function CoursePage({
       <p className="mt-8 text-indigo-800 dark:text-indigo-300 max-w-4xl mx-auto lg:mx-0 leading-relaxed text-lg lg:text-xl">
         {course.description}
       </p>
-      <Button
-        asChild
-        className="mt-10 px-10 py-5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-xl transition duration-300 text-lg"
-      >
-        <a href="#">START COURSE</a>
-      </Button>
+      
     </div>
   </div>
 

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { LANGUAGE_CONFIG } from "../db/local";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
-import { ChevronDownIcon, Lock, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import useMounted from "@/hooks/useMounted";
 
 function LanguageSelector() {
@@ -66,10 +66,6 @@ function LanguageSelector() {
           {currentLanguageObj.label}
         </span>
 
-        <ChevronDownIcon
-          className={`size-4 text-gray-400 transition-all duration-300 group-hover:text-gray-300
-            ${isOpen ? "rotate-180" : ""}`}
-        />
       </motion.button>
 
       <AnimatePresence>

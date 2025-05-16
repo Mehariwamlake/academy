@@ -82,7 +82,8 @@ async function SuspenseBoundary({
 
   return (
     <div className="my-4 flex flex-col gap-4">
-      <div className="aspect-video">
+      {/* Video Section */}
+      <div className="relative w-full aspect-video rounded-lg overflow-hidden">
         {canView ? (
           <YouTubeVideoPlayer
             videoId={lesson.youtubeVideoId}
@@ -93,15 +94,21 @@ async function SuspenseBoundary({
             }
           />
         ) : (
-          <div className="flex items-center justify-center bg-primary text-primary-foreground h-full w-full">
+          <div className="absolute inset-0 flex items-center justify-center bg-primary text-primary-foreground">
             <LockIcon className="size-16" />
           </div>
         )}
       </div>
-      <div className="flex flex-col gap-2">
-        <div className="flex justify-between items-start gap-4">
+
+
+      {/* Lesson Content */}
+      <div className="flex flex-col gap-4">
+        {/* Header with title and buttons */}
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <h1 className="text-2xl font-semibold">{lesson.name}</h1>
-          <div className="flex gap-2 justify-end">
+
+          <div className="flex flex-wrap gap-2 justify-end w-full sm:w-auto">
+            {/* Previous Button */}
             <Suspense fallback={<SkeletonButton />}>
               <ToLessonButton
                 lesson={lesson}
@@ -111,13 +118,11 @@ async function SuspenseBoundary({
                 Previous
               </ToLessonButton>
             </Suspense>
+
+            {/* Mark Complete/Incomplete */}
             {canUpdateCompletionStatus && (
               <ActionButton
-                action={updateLessonCompleteStatus.bind(
-                  null,
-                  lesson.id,
-                  !isLessonComplete
-                )}
+                action={updateLessonCompleteStatus.bind(null, lesson.id, !isLessonComplete)}
                 variant="outline"
               >
                 <div className="flex gap-2 items-center">
@@ -133,6 +138,8 @@ async function SuspenseBoundary({
                 </div>
               </ActionButton>
             )}
+
+            {/* Next Button */}
             <Suspense fallback={<SkeletonButton />}>
               <ToLessonButton
                 lesson={lesson}
@@ -144,22 +151,21 @@ async function SuspenseBoundary({
             </Suspense>
           </div>
         </div>
+
+        {/* Lesson Description or Locked Message */}
         {canView ? (
           lesson.description && <Preview value={lesson.description!} />
         ) : (
-          <>
-          <p>This lesson is locked. Please purchase the course to view it.</p>
-
-            <Link href={"/home"}>
-              <Button>
-                To Purchase Move To Home
-              </Button>
-
+          <div className="text-center flex flex-col items-center gap-4">
+            <p>This lesson is locked. Please purchase the course to view it.</p>
+            <Link href="/home">
+              <Button>To Purchase Move To Home</Button>
             </Link>
-            </>
+          </div>
         )}
       </div>
     </div>
+
   )
 }
 

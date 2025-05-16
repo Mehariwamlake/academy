@@ -3,14 +3,13 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useCodeEditorStore } from '../db/local/useCodeEditorStore';
 import useMounted from '@/hooks/useMounted';
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDownIcon } from 'lucide-react';
 import { CODE_QUESTIONS } from '../db/local';
 function CodeQuestionSelector() {
     const [isOpen, setIsOpen] = useState(false);
     const mounted = useMounted();
     const { codeQuestion, setQuestions } = useCodeEditorStore();
     const dropdownRef = useRef<HTMLDivElement>(null);
-    const CurrentQuestionObj  = CODE_QUESTIONS[codeQuestion] || { label: "" };
+    const CurrentQuestionObj = CODE_QUESTIONS[codeQuestion] || { label: "" };
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -54,10 +53,7 @@ function CodeQuestionSelector() {
                     {codeQuestion}
                 </span>
 
-                <ChevronDownIcon
-                    className={`size-4 text-gray-400 transition-all duration-300 group-hover:text-gray-300
-          ${isOpen ? "rotate-180" : ""}`}
-                />
+                
             </motion.button>
 
             <AnimatePresence>
@@ -76,7 +72,7 @@ function CodeQuestionSelector() {
 
                         <div className="max-h-[280px] overflow-y-auto overflow-x-hidden">
                             {Object.values(CODE_QUESTIONS).map((question, index) => {
-                                
+
 
                                 return (
                                     <motion.div
@@ -111,7 +107,7 @@ function CodeQuestionSelector() {
                                                     className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-purple-500/10 rounded-lg 
                       opacity-0 group-hover:opacity-100 transition-opacity"
                                                 />
-                                                
+
                                             </div>
 
                                             <span className="flex-1 text-left group-hover:text-white transition-colors">
@@ -130,7 +126,7 @@ function CodeQuestionSelector() {
                                                 />
                                             )}
 
-                                            
+
                                         </button>
                                     </motion.div>
                                 );
