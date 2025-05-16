@@ -35,7 +35,7 @@ export default function SlidesPerView() {
   const selectedCourse = courses[selectedIndex];
 
   return (
-    <div className="p-6 mt-12 text-gray-900 dark:text-gray-100">
+    <div className="p-6 mt-0 lg:mt-12 text-gray-900 dark:text-gray-100">
       {/* Buttons */}
       <div className="flex flex-wrap justify-center gap-4 mb-6">
         {["Beginner", "Intermediate", "Advanced"].map((level, index) => (

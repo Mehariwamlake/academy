@@ -27,21 +27,19 @@ export default function Home() {
         >
           <source src="/home/blackhole.webm" type="video/webm" />
         </video>
-        <div className="pt-20 z-30">
+        <div className="pt-0 lg:pt-20 z-30">
           <HeroContent />
-
+          
 
         </div>
 
+        <Products />
         <SlidesPerView />
         <Skill_gain />
         <Encryption />
 
 
-        <h1 className="text-[40px] font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 py-20 text-center">
-          Courses
-        </h1>
-        <Products />
+
         <LearingPlatform />
         <FaqList />
         <JoinOver />
