@@ -95,7 +95,7 @@ const changeLanguage = useCallback((lang: string) => {
 
         <Link href="/" className="flex-shrink-0">
           <Image
-            src="/logo.png"
+            src="/Tech Vision Combination Mark Green.png"
             height={70}
             width={150}
             alt="logo"

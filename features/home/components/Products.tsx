@@ -9,8 +9,6 @@ import {
   Carousel,
   CarouselContent,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from "@/components/ui/carousel";
 
 export default async function Products() {
@@ -24,8 +22,7 @@ export default async function Products() {
         }}
         className="w-full px-4 sm:px-6 lg:px-8"
       >
-        {/* Hide Prev button on small screens */}
-        <CarouselPrevious className="hidden sm:flex" />
+      
         
         <CarouselContent>
           {products.map((product) => (
@@ -38,8 +35,6 @@ export default async function Products() {
           ))}
         </CarouselContent>
 
-        {/* Hide Next button on small screens */}
-        <CarouselNext className="hidden sm:flex" />
       </Carousel>
     </div>
   );

@@ -136,17 +136,17 @@ export function LearningSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <Link href="/" className="flex items-center gap-3">
-                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-gray-100 dark:bg-sidebar-primary text-sidebar-primary-foreground">
+                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-transparent dark:bg-sidebar-primary text-sidebar-primary-foreground">
                   <Image
-                    src="/Tech Vision Logomark.png"
-                    height={70}
-                    width={150}
+                    src="/Tech Vision Brandmark Green.png"
+                    height={30}
+                    width={80}
                     alt="logo"
-                    className="object-contain max-h-12 sm:max-h-16"
+                    className="object-contain max-h-8 sm:max-h-16"
                   />
                 </div>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-semibold text-green-500 dark:text-green-400">Tech Vision</span>
+                  <span className="truncate font-semibold text-green-500 dark:text-green-400 text-xl">Tech Vision</span>
                   <span className="truncate text-xs text-green-400 dark:text-gray-300">Enterprise</span>
                 </div>
               </Link>
