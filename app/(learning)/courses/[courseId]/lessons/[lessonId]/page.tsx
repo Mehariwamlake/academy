@@ -128,11 +128,11 @@ async function SuspenseBoundary({
                 <div className="flex gap-2 items-center">
                   {isLessonComplete ? (
                     <>
-                      <CheckSquare2Icon /> Mark Incomplete
+                      <CheckSquare2Icon /> Incomplete
                     </>
                   ) : (
                     <>
-                      <XSquareIcon /> Mark Complete
+                      <XSquareIcon /> Complete
                     </>
                   )}
                 </div>

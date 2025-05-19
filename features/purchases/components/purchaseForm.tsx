@@ -17,6 +17,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { actionToast } from "@/hooks/use-toast";
 import { purchasePendingSchema } from "../schema/purchaseSchema";
+import Link from "next/link";
+import { Users } from "lucide-react";
 
 type PurchaseFormProps = {
     price: number;
@@ -97,7 +99,15 @@ export function PurchaseForm({
             {isSubmitted ? (
                 <div className="bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200 p-4 rounded-lg font-medium text-center">
                     ✅ Your payment was submitted successfully. <br />
-                    We’ll verify it within 24 hours. If not verified, please contact us via our Telegram community.
+                    We will verify it within 24 hours. If not verified, please contact us via our Telegram community.
+
+                    <Link href="https://t.me/Techvision_eth">
+                            <button
+                              className="inline-flex items-center justify-center overflow-hidden text-sm font-medium text-white rounded-md px-6 py-2.5 bg-gradient-to-r from-cyan-500 via-cyan-600 to-cyan-700 shadow-lg shadow-cyan-500/30 hover:shadow-cyan-700/40 transition-all duration-300"
+                            >
+                             <Users/> Join Our Community
+                            </button>
+                          </Link>
                 </div>
             ) : (
                 <Form {...form}>

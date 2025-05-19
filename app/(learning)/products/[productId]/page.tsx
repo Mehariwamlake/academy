@@ -25,7 +25,7 @@ import { formatPlural, formatPrice } from "@/lib/formats"
 import { sumArray } from "@/lib/sumArray"
 
 import { and, asc, eq } from "drizzle-orm"
-import { VideoIcon } from "lucide-react"
+import { VideoIcon, Lock } from "lucide-react"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
@@ -162,7 +162,9 @@ export default async function ProductPage({
                               ) : (
                                 <span className="text-muted-foreground">
                                   {lesson.name}
-                                  <Badge variant="secondary" className="ml-2">Locked</Badge>
+                                  <Badge variant="secondary" className="p-1">
+                                    <Lock className="size-3" />
+                                  </Badge>
                                 </span>
                               )}
                             </div>

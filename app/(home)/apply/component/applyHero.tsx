@@ -71,7 +71,19 @@ export default function ApplyPage() {
                     ))}
                 </div>
             </section>
+            <section className="text-center max-w-3xl mx-auto">
+                <h2 className="text-2xl font-semibold mb-6 text-gray-800 dark:text-white">
+                    Frontend Carer Path Program Details
+                </h2>
+                <div className="bg-white dark:bg-[#1e1e2e] shadow-md rounded-xl p-6 space-y-4 text-gray-700 dark:text-gray-300">
+                    <p><strong>Schedule:</strong> Tuesday, Friday & Saturday</p>
+                    <p><strong>Time:</strong> 1:00 PM – 3:00 PM <span className="text-green-600 dark:text-green-400 font-semibold">For 2 hr</span></p>
+                    <p><strong>Duration:</strong> 6 months</p>
+                    <p><strong>Price:</strong> 1000 ETB / month</p>
+                    <p><strong>Mode:</strong> <span className="text-green-600 dark:text-green-400 font-semibold">Only Online Learning is Available</span></p>
 
+                </div>
+            </section>
             {/* Benefits Section */}
             <section>
                 <h2 className="text-2xl font-semibold text-center mb-10 text-gray-800 dark:text-white">
@@ -116,8 +128,8 @@ export default function ApplyPage() {
                 </h2>
                 <ol className="text-left space-y-4 text-gray-700 dark:text-gray-300 list-decimal list-inside">
                     <li>Fill out the online application form.</li>
-                    <li>Submit a short essay or video explaining your goals.</li>
-                    <li>Wait for review — selected applicants will be notified via email.</li>
+                    <li>Wait for review — selected applicants will be notified via email or phone call.</li>
+                    <li>Attend a short online interview to assess readiness and motivation.</li>
                 </ol>
                 <Dialog>
                     <DialogTrigger asChild>
