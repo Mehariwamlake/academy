@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
+import { sendEmail } from "@/app/actions/sendEmail";
 
 const ContactPage = () => {
   const [success, setSuccess] = useState(false);
@@ -10,39 +10,10 @@ const ContactPage = () => {
   const text = "Say Hello";
 
   const form = useRef<HTMLFormElement>(null);
-  const template = process.env.NEXT_PUBLIC_TEMPLATE_ID || "";
+ 
 
   // Email Validation Function
-  const validateEmail = (email: string): boolean => {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-  };
 
-  const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setError(false);
-    setSuccess(false);
-
-    const emailInput = form.current?.elements.namedItem("user_email") as HTMLInputElement;
-
-    if (!validateEmail(emailInput.value)) {
-      setEmailError(true); // Set email validation error
-      return;
-    }
-    setEmailError(false); // Clear email validation error
-
-    emailjs
-      .sendForm("service_bg1i3hs", template, form.current!, "blXx3o1nsRGktMsZ9")
-      .then(
-        () => {
-          setSuccess(true);
-          if (form.current) form.current.reset();
-        },
-        () => {
-          setError(true);
-        }
-      );
-  };
 
   return (
     <motion.div
@@ -87,7 +58,9 @@ const ContactPage = () => {
 
         {/* FORM CONTAINER */}
         <form
-          onSubmit={sendEmail}
+          action={async (formData) => {
+            await sendEmail(formData);
+          }}
           ref={form}
           className="lg:w-1/2 bg-white dark:bg-gray-900 rounded-xl shadow-lg p-8 md:p-12 flex flex-col gap-6"
         >
