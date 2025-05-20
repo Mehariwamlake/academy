@@ -25,6 +25,7 @@ import {
 import { interstedPrograms, scheduleOptions } from "@/drizzle/schema";
 import { createScholar } from "../actions/scholar";
 import { actionToast } from "@/hooks/use-toast";
+import { sendEmailApply } from "@/app/actions/sendEmailApply";
 
 export function ScholarForm({
     scholar,
@@ -53,15 +54,30 @@ export function ScholarForm({
         },
     });
 
-    async function onSubmit(values: z.infer<typeof scholarSchema>) {
+   async function onSubmit(values: z.infer<typeof scholarSchema>) {
     const data = await createScholar(values);
     actionToast({ actionData: data });
 
     if (!data.error) {
-        setIsSubmitted(true); // ✅ Show "waiting for review"
+        setIsSubmitted(true);
         if (onSuccess) onSuccess();
+
+        // 📨 Send email notification
+        const formData = new FormData();
+        formData.append("user_email", values.email);
+        formData.append("user_message", `.\nPhone: ${values.PhoneNumber}\nInterested in: ${values.interstedProgram}\nSchedule: ${values.schedule}`);
+        formData.append("user_name", values.name);
+
+        try {
+            await sendEmailApply(formData);
+        } catch (e) {
+            console.error("Email sending failed:", e);
+           
+            
+        }
     }
 }
+
 
 
     // ✅ Show message after submission

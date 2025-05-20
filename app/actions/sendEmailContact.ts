@@ -2,12 +2,12 @@
 
 import { Resend } from 'resend';
 import * as React from 'react';
-import { EmailTemplate } from '@/components/email-template';
+import { ContactUsEmail } from '@/components/emailTemplet/contactUsEmail';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 
-export const sendEmail = async (formData: FormData) => {
+export const sendEmailContact = async (formData: FormData) => {
     const senderEmail = formData.get('user_email')
     const message = formData.get('user_message')
 
@@ -22,6 +22,6 @@ export const sendEmail = async (formData: FormData) => {
         to: ['mehariwamlake@gmail.com'],
         subject: message,
         replyTo: senderEmail as string,
-        react: EmailTemplate({ firstName: "John", email: senderEmail, message: message }) as React.ReactElement,
+        react: ContactUsEmail({ firstName: "John", email: senderEmail, message: message }) as React.ReactElement,
     })
 }

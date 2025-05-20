@@ -1,12 +1,12 @@
 import * as React from 'react';
 
-interface EmailTemplateProps {
+interface ContactUsEmailProps {
   firstName: string;
   email: string;
   message: string;
 }
 
-export const EmailTemplate: React.FC<Readonly<EmailTemplateProps>> = ({
+export const ContactUsEmail: React.FC<Readonly<ContactUsEmailProps>> = ({
   firstName,email, message
 }) => (
   <div>
