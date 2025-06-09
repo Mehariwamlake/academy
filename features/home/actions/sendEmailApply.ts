@@ -25,7 +25,7 @@ export const sendEmailApply = async (formData: FormData) => {
         const data = await resend.emails.send({
             from: 'TechVision <onboarding@resend.dev>', // replace with a verified sender domain
             to: senderEmail, // or your own admin/test email
-            subject: `New Application from ${name}`,
+            subject: `Confirm Your Seat – Pay via Telebirr Now`,
             replyTo: senderEmail,
             react: ApplyEmail({
                 firstName: name,
