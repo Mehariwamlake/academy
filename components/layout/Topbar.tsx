@@ -33,7 +33,7 @@ import "./il8n"; // or wherever your i18n.ts is located
 const Topbar = () => {
   const { i18n } = useTranslation("translation");
   const [isClient, setIsClient] = useState(false);
-  console.log(isClient)
+  
   useEffect(() => {
     setIsClient(true); // Ensure client-side rendering logic
   }, []);
