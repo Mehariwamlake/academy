@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
-import { sendEmailContact } from "@/app/actions/sendEmailContact";
+import { sendEmailContact } from "@/features/home/actions/sendEmailContact";
 
 const ContactPage = () => {
   const [success, setSuccess] = useState(false);

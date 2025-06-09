@@ -5,7 +5,6 @@ const nextConfig = {
       remotePatterns: [
         { hostname: 'utfs.io'},
         { hostname: 'images.pexels.com'},
-        
         {
           protocol: 'https',
           hostname: 'img.clerk.com',

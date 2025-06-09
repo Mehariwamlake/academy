@@ -95,8 +95,8 @@ export default function AboutUsComponent() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           <TeamMember name="Mehariw Amlake" role="Co-Founder & CEO" image="/5x5.jpg" hoverEffect={teamCardHover} />
-          <TeamMember name="John Smith" role="Head of Curriculum" image="/avatar_placeholder.jpg" hoverEffect={teamCardHover} />
-          <TeamMember name="Alice Johnson" role="Software Engineer" image="/avatar_placeholder.jpg" hoverEffect={teamCardHover} />
+          <TeamMember name="Leul Belay" role="Head of Curriculum" image="/leul_belay.jpg" hoverEffect={teamCardHover} />
+          <TeamMember name="Alazer Johnson" role="Software Engineer" image="/alazer.jpg" hoverEffect={teamCardHover} />
           <TeamMember name="Yared Taku" role="UI/UX Designer" image="/avatar_placeholder.jpg" hoverEffect={teamCardHover} />
         </div>
       </motion.section>

@@ -9,11 +9,11 @@ import { Button } from "../ui/button";
 import { useCallback, useEffect, useState } from "react";
 import { useUserStore } from "@/features/auth/store/userStore";
 import { fetchUser } from "@/features/auth/fetchUser";
-import { 
+import {
   Avatar,
   AvatarFallback,
   AvatarImage,
- } from "@/components/ui/Avatar";
+} from "@/components/ui/Avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,10 +27,11 @@ import { Switch } from "@/components/ui/switch"
 
 import { useTheme } from "next-themes";
 import { useTranslation } from "react-i18next";
+import "./il8n"; // or wherever your i18n.ts is located
 
 
 const Topbar = () => {
-  const {  i18n} = useTranslation("translation");
+  const { i18n } = useTranslation("translation");
   const [isClient, setIsClient] = useState(false);
   console.log(isClient)
   useEffect(() => {
@@ -38,12 +39,12 @@ const Topbar = () => {
   }, []);
 
   // Function to change language
-const changeLanguage = useCallback((lang: string) => {
-  i18n.changeLanguage(lang); // Now this will exist
-  localStorage.setItem("lang", lang);
-}, [i18n]);
+  const changeLanguage = useCallback((lang: string) => {
+    i18n.changeLanguage(lang); // Now this will exist
+    localStorage.setItem("lang", lang);
+  }, [i18n]);
 
-  
+
 
   // Load saved language preference
   useEffect(() => {
@@ -52,7 +53,7 @@ const changeLanguage = useCallback((lang: string) => {
       changeLanguage(savedLang);
     }
   }, [changeLanguage]); // ✅ Now depends on memoized function
-  
+
 
   const { user, setUser, clearUser } = useUserStore();
   useEffect(() => {
@@ -169,14 +170,17 @@ const changeLanguage = useCallback((lang: string) => {
                     />
                     <span>🌙</span>
                   </DropdownMenuItem>
-                  <DropdownMenuItem>
-                    <span className="mr-2">EN</span>
-                    <Switch
-                      checked={i18n.language === "am"} // Toggle based on language
-                      onCheckedChange={(checked) => changeLanguage(checked ? "am" : "en")}
-                    />
-                    <span className="ml-2">AM</span>
-                  </DropdownMenuItem>
+                  {isClient && (
+                    <DropdownMenuItem>
+                      <span className="mr-2">EN</span>
+                      <Switch
+                        checked={i18n.language === "am"} // Toggle based on language
+                        onCheckedChange={(checked) => changeLanguage(checked ? "am" : "en")}
+                      />
+                      <span className="ml-2">AM</span>
+                    </DropdownMenuItem>
+                  )}
+
                   <DropdownMenuItem onClick={async () => await logOut()}>
                     Sign Out
                   </DropdownMenuItem>

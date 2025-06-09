@@ -25,7 +25,7 @@ import {
 import { interstedPrograms, scheduleOptions } from "@/drizzle/schema";
 import { createScholar } from "../actions/scholar";
 import { actionToast } from "@/hooks/use-toast";
-import { sendEmailApply } from "@/app/actions/sendEmailApply";
+import { sendEmailApply } from "@/features/home/actions/sendEmailApply";
 
 export function ScholarForm({
     scholar,
