@@ -110,7 +110,6 @@ body,
   min-height: 48px;
 }
 
-@import "@uploadthing/react/styles.css";
 
 /* Mobile responsiveness */
 @media (max-width: 768px) {

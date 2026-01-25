@@ -17,6 +17,7 @@ import { getOAuthClient } from "../core/oauth/base"
 
 export async function signIn(unsafeData: z.infer<typeof signInSchema>) {
   const { success, data } = signInSchema.safeParse(unsafeData)
+  console.log(data, success)
 
   if (!success) return "Unable to log you in"
 
@@ -24,9 +25,10 @@ export async function signIn(unsafeData: z.infer<typeof signInSchema>) {
     columns: { password: true, salt: true, id: true, email: true, role: true, name: true, },
     where: eq(UserTable.email, data.email),
   })
+  console.log(user)
 
   if (user == null || user.password == null || user.salt == null) {
-    return "Unable to log you in"
+    return "Unable to log you in null" 
   }
 
   const isCorrectPassword = await comparePasswords({
@@ -35,7 +37,7 @@ export async function signIn(unsafeData: z.infer<typeof signInSchema>) {
     salt: user.salt,
   })
 
-  if (!isCorrectPassword) return "Unable to log you in"
+  if (!isCorrectPassword) return "Unable to log incorrect password"
 
   await createUserSession(user, await cookies())
 
